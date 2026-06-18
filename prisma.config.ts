@@ -10,7 +10,8 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url:               process.env["DATABASE_URL"],
-    shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"],
+    // Neon pooler URL — used by CLI (migrate deploy, db push, studio)
+    // For migrate dev, add DIRECT_URL (non-pooler endpoint) and set url to that instead.
+    url: process.env["DATABASE_URL"],
   },
 });
