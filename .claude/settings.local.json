@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\projects\\\\timeflow-pro\\\\prisma\\\\seeds\")",
+      "Bash(node -e \"const p = require\\('@prisma/client'\\); console.log\\(Object.keys\\(p\\).slice\\(0, 10\\)\\)\")"
+    ]
+  }
+}
