@@ -1,39 +1,56 @@
-import {
-  UserRole,
-  UserStatus,
-} from "@prisma/client";
-
 import { z } from "zod";
 
 export const userSchema = z.object({
-  firstName: z
-    .string()
-    .min(2),
+  employeeCode: z.string().min(1),
 
-  lastName: z
-    .string()
-    .min(2),
+  firstName: z.string().min(2),
 
-  email: z
-    .string()
-    .email(),
+  lastName: z.string().min(2),
 
-  employeeCode: z
-    .string()
-    .min(1),
+  email: z.email(),
 
-  designation: z
-    .string()
-    .min(1),
+  designation: z.string().optional(),
 
-  role: z.nativeEnum(UserRole),
+  role: z.enum([
+    "ADMIN",
+    "FINANCE_MANAGER",
+    "PROJECT_MANAGER",
+    "TEAM_LEAD",
+    "EMPLOYEE",
+  ]),
 
-  status: z.nativeEnum(UserStatus),
+  status: z.enum([
+    "ACTIVE",
+    "INACTIVE",
+    "SUSPENDED",
+  ]),
 
-  departmentId: z
-    .string()
-    .optional(),
+  departmentId: z.string().optional(),
 });
+
+export const createUserSchema = z
+  .object({
+    firstName: z.string().min(2),
+    lastName: z.string().min(2),
+    email: z.email(),
+    phone: z.string().optional(),
+    role: z.string(),
+    department: z.string().optional(),
+    status: z.boolean(),
+    password: z.string().min(8),
+    confirmPassword: z.string(),
+  })
+  .refine(
+    (data) => data.password === data.confirmPassword,
+    {
+      path: ["confirmPassword"],
+      message: "Passwords do not match",
+    }
+  );
+
 
 export type UserFormValues =
   z.infer<typeof userSchema>;
+
+  export type CreateUserForm =
+  z.infer<typeof createUserSchema>;

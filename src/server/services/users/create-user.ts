@@ -2,47 +2,48 @@ import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/prisma";
 
-import { UserFormValues } from "@/features/users/schemas/user.schema";
+import type { UserFormValues } from "@/features/users/schemas/user.schema";
 
-const SALT_ROUNDS = 12;
+const TEMP_PASSWORD = "Temp@123";
 
 export async function createUser(
   data: UserFormValues,
+  currentUserId: string,
 ) {
-  const temporaryPassword =
-    "Welcome@123";
+  const passwordHash = await bcrypt.hash(
+    TEMP_PASSWORD,
+    12,
+  );
 
   return prisma.user.create({
     data: {
-      employeeCode:
-        data.employeeCode,
+      employeeCode: data.employeeCode,
 
-      firstName:
-        data.firstName,
+      firstName: data.firstName,
 
-      lastName:
-        data.lastName,
+      lastName: data.lastName,
 
-      email:
-        data.email,
+      email: data.email,
 
-      designation:
-        data.designation,
+      designation: data.designation,
 
-      role:
-        data.role,
+      role: data.role,
 
-      status:
-        data.status,
+      status: data.status,
 
-      passwordHash:
-        await bcrypt.hash(
-          temporaryPassword,
-          SALT_ROUNDS,
-        ),
+      passwordHash,
 
-      departmentId:
-        data.departmentId,
+      department: data.departmentId
+        ? {
+            connect: {
+              id: data.departmentId,
+            },
+          }
+        : undefined,
+
+      createdBy: currentUserId,
+
+      updatedBy: currentUserId,
     },
   });
 }

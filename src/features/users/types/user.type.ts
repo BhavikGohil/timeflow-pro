@@ -1,3 +1,9 @@
+export type UserRole =
+  | "ADMIN"
+  | "HR"
+  | "PROJECT_MANAGER"
+  | "EMPLOYEE";
+
 export interface User {
   id: string;
 
@@ -5,19 +11,14 @@ export interface User {
   lastName: string;
 
   email: string;
+  phone?: string;
 
-  role: string;
+  role: UserRole;
 
-  departmentId?: string | null;
+  department?: string;
 
-  avatarUrl?: string | null;
-  avatarPublicId?: string | null;
-
-  isActive: boolean;
+  status: boolean;
 
   createdAt: string;
   updatedAt: string;
-
-  createdBy?: string | null;
-  updatedBy?: string | null;
 }
