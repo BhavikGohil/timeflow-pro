@@ -1,20 +1,12 @@
-"use client";
-
 import { useQuery } from "@tanstack/react-query";
-
 import { getUser } from "../services/get-user";
-import { userKeys } from "../services/query-keys";
 
-export function useUser(
-  id: string,
-) {
+export const useUser = (id?: string) => {
   return useQuery({
-    queryKey:
-      userKeys.detail(id),
+    queryKey: ["user", id],
 
-    queryFn: () =>
-      getUser(id),
+    queryFn: () => getUser(id!),
 
     enabled: !!id,
   });
-}
+};

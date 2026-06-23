@@ -10,7 +10,9 @@ export async function updateUser(
   const response =
     await api.patch<
       ApiResponse<User>
-    >(`/users/${id}`, data);
+    >(`/user/${id}`, data);
+
+    console.log("updateUser response:", response.data);
 
   if (!response.data.success) {
     throw new Error(

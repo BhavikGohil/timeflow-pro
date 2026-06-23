@@ -1,8 +1,4 @@
-import {
-  Prisma,
-  UserRole,
-} from "@prisma/client";
-
+import { Prisma, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 interface UserFilters {
@@ -13,14 +9,14 @@ interface UserFilters {
   limit?: number;
 }
 
-export async function getUsers(
-  filters: UserFilters,
-) {
+export async function getUsers(filters: UserFilters) {
   const page = filters.page ?? 1;
   const limit = filters.limit ?? 10;
   const skip = (page - 1) * limit;
 
   const where: Prisma.UserWhereInput = {
+    deletedAt: null,
+
     ...(filters.search && {
       OR: [
         {
@@ -52,22 +48,20 @@ export async function getUsers(
       departmentId: filters.departmentId,
     }),
   };
+  const [items, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: {
+        createdAt: "desc",
+      },
+    }),
 
-  const [items, total] =
-    await Promise.all([
-      prisma.user.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: {
-          createdAt: "desc",
-        },
-      }),
-
-      prisma.user.count({
-        where,
-      }),
-    ]);
+    prisma.user.count({
+      where,
+    }),
+  ]);
 
   return {
     items,

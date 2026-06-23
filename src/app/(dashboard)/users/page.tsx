@@ -1,6 +1,7 @@
 import { UserTable } from "@/features/users/components/user-table";
 
 export default function UsersPage() {
+  
   return (
     <div
       className="

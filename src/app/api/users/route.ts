@@ -6,7 +6,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { userSchema } from "@/features/users/schemas/user.schema";
 
 import { createUser } from "@/server/services/users/create-user";
-import { getUsers } from "@/features/users/services/get-users";
+import { getUsers } from "@/server/services/users/get-users";
 
 // TODO: Replace with Auth.js session
 const getCurrentUser = async () => {
