@@ -1,0 +1,41 @@
+"use client";
+
+import { Table } from "@tanstack/react-table";
+
+import { Button } from "@/components/ui/button";
+
+interface Props<TData> {
+  table: Table<TData>;
+}
+
+export function DataTablePagination<TData>({
+  table,
+}: Props<TData>) {
+  return (
+    <div className="flex justify-end gap-2 py-4">
+      <Button
+        variant="outline"
+        onClick={() =>
+          table.previousPage()
+        }
+        disabled={
+          !table.getCanPreviousPage()
+        }
+      >
+        Previous
+      </Button>
+
+      <Button
+        variant="outline"
+        onClick={() =>
+          table.nextPage()
+        }
+        disabled={
+          !table.getCanNextPage()
+        }
+      >
+        Next
+      </Button>
+    </div>
+  );
+}
