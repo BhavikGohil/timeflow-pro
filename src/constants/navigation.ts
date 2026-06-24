@@ -1,42 +1,61 @@
+import { UserRole } from "@prisma/client";
+
 import {
   LayoutDashboard,
   Users,
   Building2,
   FolderKanban,
-  ClipboardList,
-  Clock3,
   CheckSquare,
-  BarChart3,
+  Clock,
+  FileBarChart,
+  Receipt,
   Settings,
 } from "lucide-react";
 
-import { NavigationItem } from "@/types/navigation";
+import { NavigationGroup } from "@/types/navigation";
 
-export const navigation: NavigationItem[] = [
+export const navigation: NavigationGroup[] = [
   {
     title: "Dashboard",
+
     href: "/dashboard",
+
     icon: LayoutDashboard,
+
+    allowedRoles: Object.values(
+      UserRole,
+    ),
   },
 
   {
-    title: "Management",
+    title: "Administration",
 
     children: [
       {
         title: "Users",
+
         href: "/users",
+
         icon: Users,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.FINANCE_MANAGER,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+        ],
       },
+
       {
         title: "Departments",
+
         href: "/departments",
+
         icon: Building2,
-      },
-      {
-        title: "Clients",
-        href: "/clients",
-        icon: Building2,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+        ],
       },
     ],
   },
@@ -47,49 +66,91 @@ export const navigation: NavigationItem[] = [
     children: [
       {
         title: "Projects",
+
         href: "/projects",
+
         icon: FolderKanban,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+          UserRole.EMPLOYEE,
+        ],
       },
+
       {
         title: "Tasks",
+
         href: "/tasks",
-        icon: ClipboardList,
+
+        icon: CheckSquare,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+          UserRole.EMPLOYEE,
+        ],
       },
     ],
   },
 
   {
-    title: "Timesheets",
+    title: "Operations",
 
     children: [
       {
         title: "Timesheets",
+
         href: "/timesheets",
-        icon: Clock3,
-      },
-      {
-        title: "Approvals",
-        href: "/approvals",
-        icon: CheckSquare,
-      },
-    ],
-  },
 
-  {
-    title: "Reports",
+        icon: Clock,
 
-    children: [
+        allowedRoles: Object.values(
+          UserRole,
+        ),
+      },
+
       {
         title: "Reports",
+
         href: "/reports",
-        icon: BarChart3,
+
+        icon: FileBarChart,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.FINANCE_MANAGER,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+        ],
+      },
+
+      {
+        title: "Billing",
+
+        href: "/billing",
+
+        icon: Receipt,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.FINANCE_MANAGER,
+        ],
       },
     ],
   },
 
   {
     title: "Settings",
+
     href: "/settings",
+
     icon: Settings,
+
+    allowedRoles: [
+      UserRole.ADMIN,
+    ],
   },
 ];

@@ -1,9 +1,17 @@
+import { UserRole } from "@prisma/client";
 import { LucideIcon } from "lucide-react";
 
-export interface NavigationItem {
+export interface NavigationChild {
+  title: string;
+  href: string;
+  icon?: LucideIcon;
+  allowedRoles?: UserRole[];
+}
+
+export interface NavigationGroup {
   title: string;
   href?: string;
   icon?: LucideIcon;
-  roles?: string[];
-  children?: NavigationItem[];
+  allowedRoles?: UserRole[];
+  children?: NavigationChild[];
 }

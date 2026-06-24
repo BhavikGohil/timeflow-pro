@@ -24,19 +24,15 @@ export default function UserEditDialog({
   const { data } = useUser(id);
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Edit User
-          </DialogTitle>
+          <DialogTitle>Edit User</DialogTitle>
         </DialogHeader>
 
         {data && (
           <UserForm
+            userId={id}
             defaultValues={{
               employeeCode: data.employeeCode,
               firstName: data.firstName,
@@ -47,9 +43,7 @@ export default function UserEditDialog({
               role: data.role,
               status: data.status,
             }}
-            onSuccess={() =>
-              onOpenChange(false)
-            }
+            onSuccess={() => onOpenChange(false)}
           />
         )}
       </DialogContent>

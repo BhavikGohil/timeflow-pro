@@ -1,12 +1,21 @@
 import { prisma } from "@/lib/prisma";
 
-export async function getUser(
-  id: string,
-) {
-  return prisma.user.findFirst({
+export async function getUser(id: string) {
+  return prisma.user.findUnique({
     where: {
       id,
-      deletedAt: null,
+    },
+
+    include: {
+      department: true,
+
+      projectMemberships: {
+        include: {
+          project: true,
+        },
+      },
+
+      assignedTasks: true,
     },
   });
 }

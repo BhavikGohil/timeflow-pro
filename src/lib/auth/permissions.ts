@@ -1,56 +1,133 @@
 import { UserRole } from "@prisma/client";
 
-const { ADMIN, FINANCE_MANAGER, PROJECT_MANAGER, TEAM_LEAD, EMPLOYEE } = UserRole;
+const {
+  ADMIN,
+  FINANCE_MANAGER,
+  PROJECT_MANAGER,
+  TEAM_LEAD,
+  EMPLOYEE,
+} = UserRole;
 
-// ── Users & Departments ────────────────────────────────────────────
-export const canManageUsers       = (role: UserRole) => role === ADMIN;
-export const canManageDepartments = (role: UserRole) => role === ADMIN;
+export const permissions = {
+  users: {
+    view: [
+      ADMIN,
+      FINANCE_MANAGER,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
 
-// ── Projects ───────────────────────────────────────────────────────
-export const canManageProjects = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER] as UserRole[]).includes(role);
+    create: [ADMIN],
 
-export const canViewProjects = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER, TEAM_LEAD, EMPLOYEE] as UserRole[]).includes(role);
+    update: [ADMIN],
 
-// ── Tasks ──────────────────────────────────────────────────────────
-export const canManageTasks = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER, TEAM_LEAD] as UserRole[]).includes(role);
+    delete: [ADMIN],
 
-export const canViewTasks = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER, TEAM_LEAD, EMPLOYEE] as UserRole[]).includes(role);
+    export: [
+      ADMIN,
+      FINANCE_MANAGER,
+    ],
 
-// ── Timesheets ─────────────────────────────────────────────────────
-export const canApproveTimesheets = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER, TEAM_LEAD] as UserRole[]).includes(role);
+    activity: [
+      ADMIN,
+      PROJECT_MANAGER,
+    ],
 
-export const canViewAllTimesheets = (role: UserRole) =>
-  ([ADMIN, FINANCE_MANAGER, PROJECT_MANAGER] as UserRole[]).includes(role);
+    audit: [ADMIN],
+  },
 
-export const canViewTeamTimesheets = (role: UserRole) =>
-  ([ADMIN, FINANCE_MANAGER, PROJECT_MANAGER, TEAM_LEAD] as UserRole[]).includes(role);
+  departments: {
+    manage: [ADMIN],
+  },
 
-// ── Reports ────────────────────────────────────────────────────────
-export const canViewAllReports    = (role: UserRole) => role === ADMIN;
-export const canViewFinanceReports = (role: UserRole) =>
-  ([ADMIN, FINANCE_MANAGER] as UserRole[]).includes(role);
-export const canViewTeamReports   = (role: UserRole) =>
-  ([ADMIN, FINANCE_MANAGER, PROJECT_MANAGER, TEAM_LEAD] as UserRole[]).includes(role);
+  projects: {
+    manage: [ADMIN, PROJECT_MANAGER],
 
-// ── Billing ────────────────────────────────────────────────────────
-export const canViewBilling = (role: UserRole) =>
-  ([UserRole.ADMIN, UserRole.FINANCE_MANAGER] as UserRole[]).includes(role);
-export const canManageBilling = (role: UserRole) =>
-  ([UserRole.ADMIN, UserRole.FINANCE_MANAGER] as UserRole[]).includes(role);
+    view: [
+      ADMIN,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+      EMPLOYEE,
+    ],
+  },
 
-// ── Approvals ──────────────────────────────────────────────────────
-export const canManageApprovals = (role: UserRole) =>
-  ([ADMIN, PROJECT_MANAGER, TEAM_LEAD] as UserRole[]).includes(role);
+  tasks: {
+    manage: [
+      ADMIN,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
 
-// ── Settings & Admin ───────────────────────────────────────────────
-export const canAccessSettings = (role: UserRole) => role === ADMIN;
-export const canViewAuditLog   = (role: UserRole) => role === ADMIN;
+    view: [
+      ADMIN,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+      EMPLOYEE,
+    ],
+  },
 
-// ── Generic helper ─────────────────────────────────────────────────
-export const hasRole = (role: UserRole, allowed: UserRole[]) =>
-  allowed.includes(role);
+  timesheets: {
+    approve: [
+      ADMIN,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
+
+    viewAll: [
+      ADMIN,
+      FINANCE_MANAGER,
+      PROJECT_MANAGER,
+    ],
+
+    viewTeam: [
+      ADMIN,
+      FINANCE_MANAGER,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
+  },
+
+  reports: {
+    viewAll: [ADMIN],
+
+    finance: [
+      ADMIN,
+      FINANCE_MANAGER,
+    ],
+
+    team: [
+      ADMIN,
+      FINANCE_MANAGER,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
+  },
+
+  billing: {
+    view: [
+      ADMIN,
+      FINANCE_MANAGER,
+    ],
+
+    manage: [
+      ADMIN,
+      FINANCE_MANAGER,
+    ],
+  },
+
+  approvals: {
+    manage: [
+      ADMIN,
+      PROJECT_MANAGER,
+      TEAM_LEAD,
+    ],
+  },
+
+  settings: {
+    access: [ADMIN],
+  },
+
+  auditLog: {
+    view: [ADMIN],
+  },
+} as const;

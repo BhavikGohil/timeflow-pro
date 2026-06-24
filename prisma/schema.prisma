@@ -135,6 +135,25 @@ model Task {
   @@map("tasks")
 }
 
+model ActivityLog {
+  id          String   @id @default(cuid())
+
+  entityType  String
+  entityId    String
+
+  action      String
+
+  description String?
+
+  performedBy String
+
+  createdAt   DateTime @default(now())
+
+  @@index([entityType])
+  @@index([entityId])
+
+  @@map("activity_logs")
+}
 enum UserRole {
   ADMIN
   FINANCE_MANAGER

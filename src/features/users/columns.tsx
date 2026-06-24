@@ -63,8 +63,16 @@ export const columns = ({
 
     cell: ({ row }) => {
       const user = row.original;
-
-      return <UserRowActions user={user} onEdit={onEdit} onDelete={onDelete} onView={onView} />;
+      return (
+        <>
+          <UserRowActions
+            user={user}
+            onEdit={onEdit}
+            onDelete={onDelete}
+            onView={onView}
+          />
+        </>
+      );
     },
   },
 ];
