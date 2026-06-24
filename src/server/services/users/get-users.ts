@@ -1,58 +1,116 @@
-import { Prisma, UserRole } from "@prisma/client";
+import { Prisma, UserRole, UserStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
-interface UserFilters {
-  search?: string;
-  role?: UserRole;
-  departmentId?: string;
+// interface UserFilters {
+//   search?: string;
+//   role?: UserRole;
+//   departmentId?: string;
+//   page?: number;
+//   limit?: number;
+// }
+
+export interface GetUsersParams {
   page?: number;
   limit?: number;
+  search?: string;
+  departmentId?: string;
+  role?: UserRole;
+  status?: UserStatus;
+  createdFrom?: string;
+  createdTo?: string;
 }
-
-export async function getUsers(filters: UserFilters) {
-  const page = filters.page ?? 1;
-  const limit = filters.limit ?? 10;
+export async function getUsers({
+  page = 1,
+  limit = 10,
+  search,
+  role,
+  departmentId,
+  status,
+  createdFrom,
+  createdTo,
+}: GetUsersParams) {
   const skip = (page - 1) * limit;
 
   const where: Prisma.UserWhereInput = {
     deletedAt: null,
-
-    ...(filters.search && {
-      OR: [
-        {
-          firstName: {
-            contains: filters.search,
-            mode: Prisma.QueryMode.insensitive,
-          },
-        },
-        {
-          lastName: {
-            contains: filters.search,
-            mode: Prisma.QueryMode.insensitive,
-          },
-        },
-        {
-          email: {
-            contains: filters.search,
-            mode: Prisma.QueryMode.insensitive,
-          },
-        },
-      ],
-    }),
-
-    ...(filters.role && {
-      role: filters.role,
-    }),
-
-    ...(filters.departmentId && {
-      departmentId: filters.departmentId,
-    }),
   };
-  const [items, total] = await Promise.all([
+
+  /*
+   * Search
+   */
+  if (search) {
+    where.OR = [
+      {
+        firstName: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+      {
+        lastName: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+      {
+        email: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+      {
+        employeeCode: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+    ];
+  }
+
+  /*
+   * Department
+   */
+  if (departmentId) {
+    where.departmentId = departmentId;
+  }
+
+  /*
+   * Role
+   */
+  if (role) {
+    where.role = role;
+  }
+
+  /*
+   * Status
+   */
+  if (status) {
+    where.status = status;
+  }
+
+  /*
+   * Created Date
+   */
+  if (createdFrom || createdTo) {
+    where.createdAt = {};
+
+    if (createdFrom) {
+      where.createdAt.gte = new Date(createdFrom);
+    }
+
+    if (createdTo) {
+      where.createdAt.lte = new Date(createdTo);
+    }
+  }
+
+  const [users, total] = await Promise.all([
     prisma.user.findMany({
       where,
       skip,
       take: limit,
+      include: {
+        department: true,
+      },
       orderBy: {
         createdAt: "desc",
       },
@@ -64,9 +122,10 @@ export async function getUsers(filters: UserFilters) {
   ]);
 
   return {
-    items,
+    users,
     total,
     page,
     limit,
+    totalPages: Math.ceil(total / limit),
   };
 }

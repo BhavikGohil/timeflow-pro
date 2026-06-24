@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { UserRole } from "@prisma/client";
+import { UserRole, UserStatus } from "@prisma/client";
 
 import { apiError, apiSuccess } from "@/lib/api-response";
 
@@ -16,38 +16,36 @@ export async function GET(request: NextRequest) {
   try {
     const session = await getCurrentUser();
 
-    authorize(
-      session.role,
-      permissions.users.view,
-    );
+    authorize(session.role, permissions.users.view);
 
     const { searchParams } = request.nextUrl;
 
-    const page = Number(
-      searchParams.get("page") ?? "1",
-    );
+    const page = Number(searchParams.get("page") ?? "1");
 
-    const limit = Number(
-      searchParams.get("limit") ?? "10",
-    );
+    const limit = Number(searchParams.get("limit") ?? "10");
 
-    const search =
-      searchParams.get("search") ?? undefined;
+    const search = searchParams.get("search") ?? undefined;
 
-    const departmentId =
-      searchParams.get("departmentId") ??
-      undefined;
+    const departmentId = searchParams.get("departmentId") ?? undefined;
 
-    const roleParam =
-      searchParams.get("role");
+    const roleParam = searchParams.get("role");
 
     const role =
-      roleParam &&
-      Object.values(UserRole).includes(
-        roleParam as UserRole,
-      )
+      roleParam && Object.values(UserRole).includes(roleParam as UserRole)
         ? (roleParam as UserRole)
         : undefined;
+
+    const statusParam = searchParams.get("status");
+
+    const status =
+      statusParam &&
+      Object.values(UserStatus).includes(statusParam as UserStatus)
+        ? (statusParam as UserStatus)
+        : undefined;
+
+    const createdFrom = searchParams.get("createdFrom") ?? undefined;
+
+    const createdTo = searchParams.get("createdTo") ?? undefined;
 
     const data = await getUsers({
       page,
@@ -55,6 +53,9 @@ export async function GET(request: NextRequest) {
       search,
       role,
       departmentId,
+      status,
+      createdFrom,
+      createdTo,
     });
 
     return apiSuccess(data);
@@ -69,42 +70,28 @@ export async function POST(request: Request) {
   try {
     const session = await getCurrentUser();
 
-    authorize(
-      session.role,
-      permissions.users.create,
-    );
+    authorize(session.role, permissions.users.create);
 
     const body = await request.json();
 
-    const validation =
-      userSchema.safeParse(body);
+    const validation = userSchema.safeParse(body);
 
     if (!validation.success) {
       return apiError(
-        validation.error.issues[0]?.message ??
-          "Validation failed",
+        validation.error.issues[0]?.message ?? "Validation failed",
         400,
       );
     }
 
-    const user = await createUser(
-      validation.data,
-      session.id,
-    );
+    const user = await createUser(validation.data, session.id);
 
-    return apiSuccess(
-      user,
-      "User created successfully",
-      201,
-    );
+    return apiSuccess(user, "User created successfully", 201);
   } catch (error) {
-  console.error("CREATE USER ERROR:", error);
+    console.error("CREATE USER ERROR:", error);
 
-  return apiError(
-    error instanceof Error
-      ? error.message
-      : "Failed to create user",
-    500,
-  );
-}
+    return apiError(
+      error instanceof Error ? error.message : "Failed to create user",
+      500,
+    );
+  }
 }
