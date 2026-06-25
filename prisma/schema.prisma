@@ -43,6 +43,7 @@ model User {
   assignedTasks      Task[]          @relation("AssignedTasks")
   createdTasks       Task[]          @relation("CreatedTasks")
   department         Department?     @relation(fields: [departmentId], references: [id])
+  activityLogs       ActivityLog[]
 
   @@index([email])
   @@index([departmentId])
@@ -136,24 +137,25 @@ model Task {
 }
 
 model ActivityLog {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
 
-  entityType  String
-  entityId    String
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id])
 
   action      String
+  entityType  String
+  entityId    String?
 
-  description String?
+  description String
 
-  performedBy String
+  metadata    Json?
 
-  createdAt   DateTime @default(now())
+  createdAt   DateTime  @default(now())
 
-  @@index([entityType])
-  @@index([entityId])
-
-  @@map("activity_logs")
+  @@index([userId])
+  @@index([createdAt])
 }
+
 enum UserRole {
   ADMIN
   FINANCE_MANAGER

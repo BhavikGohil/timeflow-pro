@@ -8,14 +8,6 @@ export async function updateUser(
   data: UserFormValues,
   currentUserId: string,
 ) {
-  const existingUser = await prisma.user.findUnique({
-    where: { id },
-  });
-
-  if (!existingUser) {
-    throw new Error("User not found");
-  }
-
   const duplicateUser = await prisma.user.findFirst({
     where: {
       id: {
@@ -36,33 +28,28 @@ export async function updateUser(
   });
 
   if (duplicateUser) {
-    if (
-      duplicateUser.employeeCode ===
-      data.employeeCode
-    ) {
-      throw new Error(
-        "Employee code already exists",
-      );
+    if (duplicateUser.employeeCode === data.employeeCode) {
+      throw new Error("Employee code already exists");
     }
 
-    if (
-      duplicateUser.email === data.email
-    ) {
-      throw new Error(
-        "Email already exists",
-      );
+    if (duplicateUser.email === data.email) {
+      throw new Error("Email already exists");
     }
   }
 
   return prisma.$transaction(async (tx) => {
-    const updatedUser = await tx.user.update({
-      where: {
-        id,
-      },
+    const existingUser = await tx.user.findUnique({
+      where: { id },
+    });
 
+    if (!existingUser) {
+      throw new Error("User not found");
+    }
+
+    const updatedUser = await tx.user.update({
+      where: { id },
       data: {
         ...data,
-
         updatedBy: currentUserId,
       },
     });
@@ -70,13 +57,9 @@ export async function updateUser(
     await tx.activityLog.create({
       data: {
         entityType: "USER",
-
         entityId: updatedUser.id,
-
         action: ActivityAction.USER_UPDATED,
-
         description: `Updated user ${updatedUser.firstName} ${updatedUser.lastName}`,
-
         performedBy: currentUserId,
       },
     });
@@ -85,13 +68,9 @@ export async function updateUser(
       await tx.activityLog.create({
         data: {
           entityType: "USER",
-
           entityId: updatedUser.id,
-
           action: ActivityAction.ROLE_CHANGED,
-
           description: `Role changed from ${existingUser.role} to ${data.role}`,
-
           performedBy: currentUserId,
         },
       });
@@ -101,13 +80,9 @@ export async function updateUser(
       await tx.activityLog.create({
         data: {
           entityType: "USER",
-
           entityId: updatedUser.id,
-
           action: ActivityAction.STATUS_CHANGED,
-
           description: `Status changed from ${existingUser.status} to ${data.status}`,
-
           performedBy: currentUserId,
         },
       });

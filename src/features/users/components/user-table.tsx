@@ -85,7 +85,7 @@ export function UserTable() {
   const bulkStatusMutation = useBulkUpdateUserStatus();
   const clearSelection = () => setRowSelection({});
   const selectedUsers = (data?.users ?? []).filter(
-    (user) => rowSelection[user.id],
+    (user: User) => rowSelection[user.id],
   );
   return (
     <>

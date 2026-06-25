@@ -6,17 +6,17 @@ export async function deleteUser(
   id: string,
   currentUserId: string,
 ) {
-  const user = await prisma.user.findUnique({
-    where: {
-      id,
-    },
-  });
-
-  if (!user) {
-    throw new Error("User not found");
-  }
-
   return prisma.$transaction(async (tx) => {
+    const user = await tx.user.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
     const deletedUser = await tx.user.update({
       where: {
         id,
@@ -27,9 +27,11 @@ export async function deleteUser(
 
         updatedBy: currentUserId,
 
-        employeeCode: `${user.employeeCode}_DELETED_${Date.now()}`,
+        employeeCode:
+          `${user.employeeCode}_DELETED_${Date.now()}`,
 
-        email: `${Date.now()}_${user.email}`,
+        email:
+          `${Date.now()}_${user.email}`,
       },
     });
 
@@ -39,9 +41,11 @@ export async function deleteUser(
 
         entityId: user.id,
 
-        action: ActivityAction.USER_DELETED,
+        action:
+          ActivityAction.USER_DELETED,
 
-        description: `Deleted user ${user.firstName} ${user.lastName}`,
+        description:
+          `Deleted user ${user.firstName} ${user.lastName}`,
 
         performedBy: currentUserId,
       },
