@@ -17,8 +17,11 @@ import UserEditDialog from "./user-edit-dialog";
 
 import type { User } from "../types/user.type";
 import UserViewDialog from "./user-view-dialog";
+import { useUserFilters } from "../hooks/use-user-filters";
 
 export function UserTable() {
+  const filters = useUserFilters();
+
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -32,17 +35,18 @@ export function UserTable() {
 
   const { data, isLoading } = useUsers({
     page: pagination.pageIndex + 1,
-
     limit: pagination.pageSize,
-
-    search: globalFilter,
+    search: filters.search || globalFilter,
+    role: filters.role,
+    status: filters.status,
+    departmentId: filters.departmentId,
+    createdFrom: filters.createdFrom,
+    createdTo: filters.createdTo,
   });
 
   const [editUser, setEditUser] = useState<User | null>(null);
 
-  const [deleteUser, setDeleteUser] = useState<User | null>(
-    null,
-  );
+  const [deleteUser, setDeleteUser] = useState<User | null>(null);
   const [viewUser, setViewUser] = useState<User | null>(null);
   const userColumns = columns({
     onView: (user) => {
@@ -57,12 +61,12 @@ export function UserTable() {
       setDeleteUser(user);
     },
   });
-
+  console.log("userColumns", userColumns);
   return (
     <>
       <DataTable
         columns={userColumns}
-        data={data?.items ?? []}
+        data={data?.users ?? []}
         loading={isLoading}
         totalCount={data?.total ?? 0}
         pagination={pagination}

@@ -1,11 +1,10 @@
 export interface UserFilters {
-  search?: string;
-
-  role?: string;
-
-  departmentId?: string;
-
   page?: number;
-
   limit?: number;
+  search?: string;
+  role?: string;
+  status?: string;
+  departmentId?: string;
+  createdFrom?: string;
+  createdTo?: string;
 }
