@@ -12,4 +12,6 @@ export interface UserFilters {
   departmentId?: string;
   createdFrom?: string;
   createdTo?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
 }

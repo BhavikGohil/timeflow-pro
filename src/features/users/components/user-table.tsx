@@ -6,6 +6,7 @@ import type {
   ColumnFiltersState,
   PaginationState,
   SortingState,
+  VisibilityState,
 } from "@tanstack/react-table";
 
 import { DataTable } from "@/components/tables/data-table";
@@ -39,22 +40,18 @@ export function UserTable() {
   const [deleteUser, setDeleteUser] = useState<User | null>(null);
 
   const [viewUser, setViewUser] = useState<User | null>(null);
-
+  const currentSort = sorting[0];
   const { data, isLoading } = useUsers({
     page: pagination.pageIndex + 1,
     limit: pagination.pageSize,
-
     search: filters.search || globalFilter,
-
     role: filters.role,
-
     status: filters.status,
-
     departmentId: filters.departmentId,
-
     createdFrom: filters.createdFrom,
-
     createdTo: filters.createdTo,
+    sortBy: currentSort?.id,
+    sortOrder: currentSort?.desc ? "desc" : "asc",
   });
 
   const userColumns = columns({
@@ -70,7 +67,9 @@ export function UserTable() {
       setDeleteUser(user);
     },
   });
-
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
+    createdAt: false,
+  });
   return (
     <>
       <DataTable
@@ -84,10 +83,11 @@ export function UserTable() {
         onSortingChange={setSorting}
         columnFilters={columnFilters}
         onColumnFiltersChange={setColumnFilters}
+        columnVisibility={columnVisibility}
+        onColumnVisibilityChange={setColumnVisibility}
         globalFilter={globalFilter}
         onGlobalFilterChange={setGlobalFilter}
       />
-
       <UserEditDialog
         id={editUser?.id}
         open={!!editUser}

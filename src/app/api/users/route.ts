@@ -46,6 +46,9 @@ export async function GET(request: NextRequest) {
     const createdFrom = searchParams.get("createdFrom") ?? undefined;
 
     const createdTo = searchParams.get("createdTo") ?? undefined;
+    const sortBy = searchParams.get("sortBy") ?? undefined;
+
+    const sortOrder = searchParams.get("sortOrder") === "asc" ? "asc" : "desc";
 
     const data = await getUsers({
       page,
@@ -56,6 +59,8 @@ export async function GET(request: NextRequest) {
       status,
       createdFrom,
       createdTo,
+      sortBy,
+      sortOrder,
     });
 
     return apiSuccess(data);

@@ -1,8 +1,6 @@
 "use client";
 // "use no memo";
 
-
-
 import {
   Table,
   TableBody,
@@ -16,8 +14,18 @@ import { DataTableToolbar } from "./data-table-toolbar";
 import { DataTablePagination } from "./data-table-pagination";
 import { EmptyState } from "@/states/empty-state";
 import { LoadingState } from "@/states/loading-state";
-import { ColumnDef, PaginationState, OnChangeFn, SortingState, ColumnFiltersState, useReactTable, getCoreRowModel, flexRender } from "@tanstack/react-table";
-  
+import {
+  ColumnDef,
+  PaginationState,
+  OnChangeFn,
+  SortingState,
+  ColumnFiltersState,
+  useReactTable,
+  getCoreRowModel,
+  flexRender,
+  VisibilityState,
+} from "@tanstack/react-table";
+
 interface Props<TData> {
   columns: ColumnDef<TData>[];
 
@@ -27,20 +35,20 @@ interface Props<TData> {
 
   totalCount: number;
 
- pagination: PaginationState;
+  pagination: PaginationState;
 
-onPaginationChange:
-  OnChangeFn<PaginationState>;
+  onPaginationChange: OnChangeFn<PaginationState>;
 
-sorting: SortingState;
+  sorting: SortingState;
 
-onSortingChange:
-  OnChangeFn<SortingState>;
+  onSortingChange: OnChangeFn<SortingState>;
 
-columnFilters: ColumnFiltersState;
+  columnFilters: ColumnFiltersState;
 
-onColumnFiltersChange:
-  OnChangeFn<ColumnFiltersState>;
+  onColumnFiltersChange: OnChangeFn<ColumnFiltersState>;
+
+  columnVisibility: VisibilityState;
+  onColumnVisibilityChange: OnChangeFn<VisibilityState>;
 
   globalFilter: string;
 
@@ -65,6 +73,8 @@ export function DataTable<TData>({
 
   globalFilter,
   onGlobalFilterChange,
+  columnVisibility,
+  onColumnVisibilityChange,
 }: Props<TData>) {
   const table = useReactTable({
     data,
@@ -76,6 +86,7 @@ export function DataTable<TData>({
       pagination,
       sorting,
       columnFilters,
+      columnVisibility,
       globalFilter,
     },
 
@@ -92,6 +103,7 @@ export function DataTable<TData>({
     onSortingChange,
 
     onColumnFiltersChange,
+    onColumnVisibilityChange,
 
     onGlobalFilterChange,
 

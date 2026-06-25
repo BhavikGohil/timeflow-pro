@@ -1,14 +1,6 @@
 import { Prisma, UserRole, UserStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
-// interface UserFilters {
-//   search?: string;
-//   role?: UserRole;
-//   departmentId?: string;
-//   page?: number;
-//   limit?: number;
-// }
-
 export interface GetUsersParams {
   page?: number;
   limit?: number;
@@ -18,6 +10,8 @@ export interface GetUsersParams {
   status?: UserStatus;
   createdFrom?: string;
   createdTo?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
 }
 export async function getUsers({
   page = 1,
@@ -28,9 +22,24 @@ export async function getUsers({
   status,
   createdFrom,
   createdTo,
+  sortBy = "createdAt",
+  sortOrder = "desc",
 }: GetUsersParams) {
   const skip = (page - 1) * limit;
-
+  const allowedSortFields = [
+    "firstName",
+    "lastName",
+    "email",
+    "employeeCode",
+    "role",
+    "status",
+    "createdAt",
+  ] as const;
+  const sortField = allowedSortFields.includes(
+    sortBy as (typeof allowedSortFields)[number],
+  )
+    ? sortBy
+    : "createdAt";
   const where: Prisma.UserWhereInput = {
     deletedAt: null,
   };
@@ -112,7 +121,7 @@ export async function getUsers({
         department: true,
       },
       orderBy: {
-        createdAt: "desc",
+         [sortField]: sortOrder,
       },
     }),
 
