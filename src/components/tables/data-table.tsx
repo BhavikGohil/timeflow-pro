@@ -24,6 +24,7 @@ import {
   getCoreRowModel,
   flexRender,
   VisibilityState,
+  RowSelectionState,
 } from "@tanstack/react-table";
 
 interface Props<TData> {
@@ -53,33 +54,35 @@ interface Props<TData> {
   globalFilter: string;
 
   onGlobalFilterChange: (value: string) => void;
+  rowSelection: RowSelectionState;
+
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
 }
 
-export function DataTable<TData>({
+export function DataTable<
+  TData extends { id: string }
+>({
   columns,
   data,
   loading,
-
   totalCount,
-
   pagination,
   onPaginationChange,
-
   sorting,
   onSortingChange,
-
   columnFilters,
   onColumnFiltersChange,
-
   globalFilter,
   onGlobalFilterChange,
   columnVisibility,
   onColumnVisibilityChange,
+  rowSelection,
+  onRowSelectionChange,
 }: Props<TData>) {
   const table = useReactTable({
     data,
     columns,
-
+   getRowId: (row) => row.id,
     pageCount: Math.ceil(totalCount / pagination.pageSize),
 
     state: {
@@ -88,6 +91,7 @@ export function DataTable<TData>({
       columnFilters,
       columnVisibility,
       globalFilter,
+      rowSelection,
     },
 
     manualPagination: true,
@@ -97,7 +101,7 @@ export function DataTable<TData>({
     manualFiltering: true,
 
     enableRowSelection: true,
-
+    onRowSelectionChange,
     onPaginationChange,
 
     onSortingChange,

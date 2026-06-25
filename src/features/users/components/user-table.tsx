@@ -5,6 +5,7 @@ import { useState } from "react";
 import type {
   ColumnFiltersState,
   PaginationState,
+  RowSelectionState,
   SortingState,
   VisibilityState,
 } from "@tanstack/react-table";
@@ -20,6 +21,8 @@ import UserEditDialog from "./user-edit-dialog";
 import UserViewDialog from "./user-view-dialog";
 
 import type { User } from "../types/user.type";
+import { UserBulkActions } from "./user-bulk-actions";
+import { useBulkDeleteUsers } from "../hooks/use-bulk-delete-users";
 
 export function UserTable() {
   const filters = useUserFilters();
@@ -70,8 +73,32 @@ export function UserTable() {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
     createdAt: false,
   });
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const selectedIds = Object.keys(rowSelection).filter(
+    (key) => rowSelection[key],
+  );
+  const bulkDeleteMutation = useBulkDeleteUsers();
   return (
     <>
+      <UserBulkActions
+        selectedCount={selectedIds.length}
+        onActivate={() => {
+          console.log("Activate", selectedIds);
+        }}
+        onDeactivate={() => {
+          console.log("Deactivate", selectedIds);
+        }}
+        onDelete={() => {
+          const confirmed = window.confirm(
+            `Delete ${selectedIds.length} users?`,
+          );
+
+          if (!confirmed) return;
+
+          bulkDeleteMutation.mutate(selectedIds);
+          setRowSelection({});
+        }}
+      />
       <DataTable
         columns={userColumns}
         data={data?.users ?? []}
@@ -87,6 +114,8 @@ export function UserTable() {
         onColumnVisibilityChange={setColumnVisibility}
         globalFilter={globalFilter}
         onGlobalFilterChange={setGlobalFilter}
+        rowSelection={rowSelection}
+        onRowSelectionChange={setRowSelection}
       />
       <UserEditDialog
         id={editUser?.id}
