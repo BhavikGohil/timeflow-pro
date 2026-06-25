@@ -25,6 +25,8 @@ import { UserBulkActions } from "./user-bulk-actions";
 import { useBulkDeleteUsers } from "../hooks/use-bulk-delete-users";
 import { useBulkUpdateUserStatus } from "../hooks/use-bulk-update-user-status";
 import { UserStatus } from "@prisma/client";
+import { exportUsersCsv, exportUsersExcel } from "../utils/export-users";
+import { UserExportActions } from "./user-export-actions";
 
 export function UserTable() {
   const filters = useUserFilters();
@@ -82,6 +84,9 @@ export function UserTable() {
   const bulkDeleteMutation = useBulkDeleteUsers();
   const bulkStatusMutation = useBulkUpdateUserStatus();
   const clearSelection = () => setRowSelection({});
+  const selectedUsers = (data?.users ?? []).filter(
+    (user) => rowSelection[user.id],
+  );
   return (
     <>
       <UserBulkActions
@@ -119,6 +124,18 @@ export function UserTable() {
             onSuccess: clearSelection,
           });
         }}
+      />
+      <UserExportActions
+        onCsv={() =>
+          exportUsersCsv(
+            selectedUsers.length ? selectedUsers : (data?.users ?? []),
+          )
+        }
+        onExcel={() =>
+          exportUsersExcel(
+            selectedUsers.length ? selectedUsers : (data?.users ?? []),
+          )
+        }
       />
       <DataTable
         columns={userColumns}
