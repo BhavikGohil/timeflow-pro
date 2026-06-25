@@ -2,9 +2,9 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { UserRole, UserStatus } from "@prisma/client";
-
 import { useUserFilters } from "../hooks/use-user-filters";
 
 export function UserFilters() {
@@ -18,9 +18,37 @@ export function UserFilters() {
     setFilters,
     clearFilters,
   } = useUserFilters();
+  const activeFilterCount = [
+    search,
+    role,
+    status,
+    departmentId,
+    createdFrom,
+    createdTo,
+  ].filter(Boolean).length;
 
   return (
     <div className="rounded-lg border bg-card p-4">
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm font-medium">Filters</h3>
+
+          {activeFilterCount > 0 && (
+            <Badge variant="secondary">{activeFilterCount}</Badge>
+          )}
+        </div>
+
+        {activeFilterCount > 0 && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={clearFilters}
+          >
+            Clear Filters
+          </Button>
+        )}
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {/* Search */}
         <div className="space-y-2">
@@ -61,7 +89,7 @@ export function UserFilters() {
             value={role ?? ""}
             onChange={(e) =>
               setFilters({
-                role: e.target.value || undefined,
+                role: e.target.value ? (e.target.value as UserRole) : undefined,
               })
             }
           >
@@ -84,7 +112,9 @@ export function UserFilters() {
             value={status ?? ""}
             onChange={(e) =>
               setFilters({
-                status: e.target.value || undefined,
+                status: e.target.value
+                  ? (e.target.value as UserStatus)
+                  : undefined,
               })
             }
           >
@@ -127,16 +157,6 @@ export function UserFilters() {
             }
           />
         </div>
-      </div>
-
-      <div className="mt-4 flex justify-end">
-        <button
-          type="button"
-          onClick={clearFilters}
-          className="rounded-md border px-4 py-2 text-sm"
-        >
-          Clear Filters
-        </button>
       </div>
     </div>
   );

@@ -1,11 +1,16 @@
 import { create } from "zustand";
 
+import type {
+  UserRole,
+  UserStatus,
+} from "@prisma/client";
+
 interface UserFilters {
   search: string;
 
-  role?: string;
+  role?: UserRole;
 
-  status?: string;
+  status?: UserStatus;
 
   departmentId?: string;
 

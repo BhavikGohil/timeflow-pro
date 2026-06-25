@@ -1,9 +1,14 @@
+import type {
+  UserRole,
+  UserStatus,
+} from "@prisma/client";
+
 export interface UserFilters {
   page?: number;
   limit?: number;
   search?: string;
-  role?: string;
-  status?: string;
+  role?: UserRole;
+  status?: UserStatus;
   departmentId?: string;
   createdFrom?: string;
   createdTo?: string;

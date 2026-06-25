@@ -1,9 +1,5 @@
 "use client";
 
-import { useUsers } from "../hooks/use-users";
-import { columns } from "../columns";
-import { DataTable } from "@/components/tables/data-table";
-
 import { useState } from "react";
 
 import type {
@@ -12,12 +8,17 @@ import type {
   SortingState,
 } from "@tanstack/react-table";
 
+import { DataTable } from "@/components/tables/data-table";
+
+import { columns } from "../columns";
+import { useUsers } from "../hooks/use-users";
+import { useUserFilters } from "../hooks/use-user-filters";
+
 import UserDeleteDialog from "./user-delete-dialog";
 import UserEditDialog from "./user-edit-dialog";
+import UserViewDialog from "./user-view-dialog";
 
 import type { User } from "../types/user.type";
-import UserViewDialog from "./user-view-dialog";
-import { useUserFilters } from "../hooks/use-user-filters";
 
 export function UserTable() {
   const filters = useUserFilters();
@@ -33,21 +34,29 @@ export function UserTable() {
     pageSize: 10,
   });
 
-  const { data, isLoading } = useUsers({
-    page: pagination.pageIndex + 1,
-    limit: pagination.pageSize,
-    search: filters.search || globalFilter,
-    role: filters.role,
-    status: filters.status,
-    departmentId: filters.departmentId,
-    createdFrom: filters.createdFrom,
-    createdTo: filters.createdTo,
-  });
-
   const [editUser, setEditUser] = useState<User | null>(null);
 
   const [deleteUser, setDeleteUser] = useState<User | null>(null);
+
   const [viewUser, setViewUser] = useState<User | null>(null);
+
+  const { data, isLoading } = useUsers({
+    page: pagination.pageIndex + 1,
+    limit: pagination.pageSize,
+
+    search: filters.search || globalFilter,
+
+    role: filters.role,
+
+    status: filters.status,
+
+    departmentId: filters.departmentId,
+
+    createdFrom: filters.createdFrom,
+
+    createdTo: filters.createdTo,
+  });
+
   const userColumns = columns({
     onView: (user) => {
       setViewUser(user);
@@ -61,7 +70,7 @@ export function UserTable() {
       setDeleteUser(user);
     },
   });
-  console.log("userColumns", userColumns);
+
   return (
     <>
       <DataTable
@@ -90,6 +99,7 @@ export function UserTable() {
         open={!!deleteUser}
         onOpenChange={() => setDeleteUser(null)}
       />
+
       <UserViewDialog
         id={viewUser?.id}
         open={!!viewUser}
