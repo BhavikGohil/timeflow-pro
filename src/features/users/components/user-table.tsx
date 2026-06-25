@@ -23,6 +23,8 @@ import UserViewDialog from "./user-view-dialog";
 import type { User } from "../types/user.type";
 import { UserBulkActions } from "./user-bulk-actions";
 import { useBulkDeleteUsers } from "../hooks/use-bulk-delete-users";
+import { useBulkUpdateUserStatus } from "../hooks/use-bulk-update-user-status";
+import { UserStatus } from "@prisma/client";
 
 export function UserTable() {
   const filters = useUserFilters();
@@ -78,15 +80,33 @@ export function UserTable() {
     (key) => rowSelection[key],
   );
   const bulkDeleteMutation = useBulkDeleteUsers();
+  const bulkStatusMutation = useBulkUpdateUserStatus();
+  const clearSelection = () => setRowSelection({});
   return (
     <>
       <UserBulkActions
         selectedCount={selectedIds.length}
         onActivate={() => {
-          console.log("Activate", selectedIds);
+          bulkStatusMutation.mutate(
+            {
+              ids: selectedIds,
+              status: UserStatus.ACTIVE,
+            },
+            {
+              onSuccess: clearSelection,
+            },
+          );
         }}
         onDeactivate={() => {
-          console.log("Deactivate", selectedIds);
+          bulkStatusMutation.mutate(
+            {
+              ids: selectedIds,
+              status: UserStatus.INACTIVE,
+            },
+            {
+              onSuccess: clearSelection,
+            },
+          );
         }}
         onDelete={() => {
           const confirmed = window.confirm(
@@ -95,8 +115,9 @@ export function UserTable() {
 
           if (!confirmed) return;
 
-          bulkDeleteMutation.mutate(selectedIds);
-          setRowSelection({});
+          bulkDeleteMutation.mutate(selectedIds, {
+            onSuccess: clearSelection,
+          });
         }}
       />
       <DataTable

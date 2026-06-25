@@ -4,14 +4,10 @@ import { Button } from "@/components/ui/button";
 
 interface Props {
   selectedCount: number;
-
   onActivate: () => void;
-
   onDeactivate: () => void;
-
   onDelete: () => void;
 }
-
 export function UserBulkActions({
   selectedCount,
   onActivate,
@@ -29,26 +25,15 @@ export function UserBulkActions({
       </div>
 
       <div className="flex gap-2">
-        <Button
-          size="sm"
-          onClick={onActivate}
-        >
+        <Button size="sm" onClick={onActivate}>
           Activate
         </Button>
 
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={onDeactivate}
-        >
+        <Button size="sm" variant="secondary" onClick={onDeactivate}>
           Deactivate
         </Button>
 
-        <Button
-          size="sm"
-          variant="destructive"
-          onClick={onDelete}
-        >
+        <Button size="sm" variant="destructive" onClick={onDelete}>
           Delete
         </Button>
       </div>
