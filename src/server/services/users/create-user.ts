@@ -11,14 +11,8 @@ const TEMP_PASSWORD = "Temp@123";
 export async function createUser(data: UserFormValues, currentUserId: string) {
   const existingUser = await prisma.user.findFirst({
     where: {
-      OR: [
-        {
-          employeeCode: data.employeeCode,
-        },
-        {
-          email: data.email,
-        },
-      ],
+      deletedAt: null,
+      OR: [{ employeeCode: data.employeeCode }, { email: data.email }],
     },
   });
 
@@ -66,19 +60,16 @@ export async function createUser(data: UserFormValues, currentUserId: string) {
         updatedBy: currentUserId,
       },
     });
-    console.log({
-      entityType: "USER",
-      entityId: user.id,
-      action: ActivityAction.USER_CREATED,
-      description: `Created user ${user.firstName} ${user.lastName}`,
-      userId: currentUserId,
-    });
     await tx.activityLog.create({
       data: {
         userId: currentUserId,
+        performedBy: currentUserId,
+
         entityType: "USER",
         entityId: user.id,
+
         action: ActivityAction.USER_CREATED,
+
         description: `Created user ${user.firstName} ${user.lastName}`,
       },
     });

@@ -33,12 +33,12 @@ export async function deleteUser(id: string, currentUserId: string) {
     await tx.activityLog.create({
       data: {
         userId: currentUserId,
-
-        action: ActivityAction.USER_DELETED,
+        performedBy: currentUserId,
 
         entityType: "USER",
-
         entityId: user.id,
+
+        action: ActivityAction.USER_DELETED,
 
         description: `Deleted user ${user.firstName} ${user.lastName}`,
       },

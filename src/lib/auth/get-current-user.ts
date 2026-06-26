@@ -2,7 +2,7 @@ import { UserRole } from "@prisma/client";
 
 export async function getCurrentUser() {
   return {
-    id: "admin-user-id",
+    id: "cmqjhmqew0005lgj7fblt3poa",
     role: UserRole.ADMIN,
   };
 }

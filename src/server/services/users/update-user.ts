@@ -55,7 +55,7 @@ export async function updateUser(
     await tx.activityLog.create({
       data: {
         userId: currentUserId,
-
+        performedBy: currentUserId,
         action: ActivityAction.USER_UPDATED,
 
         entityType: "USER",
@@ -70,7 +70,7 @@ export async function updateUser(
       await tx.activityLog.create({
         data: {
           userId: currentUserId,
-
+          performedBy: currentUserId,
           action: ActivityAction.ROLE_CHANGED,
 
           entityType: "USER",
@@ -78,7 +78,6 @@ export async function updateUser(
           entityId: updatedUser.id,
 
           description: `Role changed from ${existingUser.role} to ${data.role}`,
-         
         },
       });
     }
@@ -87,7 +86,7 @@ export async function updateUser(
       await tx.activityLog.create({
         data: {
           userId: currentUserId,
-
+          performedBy: currentUserId,
           action: ActivityAction.STATUS_CHANGED,
 
           entityType: "USER",
@@ -95,8 +94,6 @@ export async function updateUser(
           entityId: updatedUser.id,
 
           description: `Status changed from ${existingUser.status} to ${data.status}`,
-
-         
         },
       });
     }

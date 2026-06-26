@@ -36,9 +36,32 @@ export const permissions = {
     audit: [ADMIN],
   },
 
-  departments: {
-    manage: [ADMIN],
-  },
+departments: {
+  view: [
+    ADMIN,
+    FINANCE_MANAGER,
+    PROJECT_MANAGER,
+    TEAM_LEAD,
+  ],
+
+  create: [ADMIN],
+
+  update: [ADMIN],
+
+  delete: [ADMIN],
+
+  export: [
+    ADMIN,
+    FINANCE_MANAGER,
+  ],
+
+  activity: [
+    ADMIN,
+    PROJECT_MANAGER,
+  ],
+
+  audit: [ADMIN],
+},
 
   projects: {
     manage: [ADMIN, PROJECT_MANAGER],
