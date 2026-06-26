@@ -4,6 +4,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { authorize } from "@/lib/auth/authorize";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { permissions } from "@/lib/auth/permissions";
+import { deleteDepartment } from "@/server/services/departments/delete-department";
 
 import { getDepartment } from "@/server/services/departments/get-department";
 import { updateDepartment } from "@/server/services/departments/update-department";
@@ -78,6 +79,34 @@ export async function PATCH(
       error instanceof Error
         ? error.message
         : "Failed to update department",
+    );
+  }
+}
+
+export async function DELETE(
+  request: Request,
+  { params }: RouteContext,
+) {
+  try {
+    const session = await getCurrentUser();
+
+    authorize(session.role, permissions.departments.delete);
+
+    const { id } = await params;
+
+    await deleteDepartment(id, session.id);
+
+    return apiSuccess(
+      null,
+      "Department deleted successfully",
+    );
+  } catch (error) {
+    console.error("DELETE DEPARTMENT ERROR:", error);
+
+    return apiError(
+      error instanceof Error
+        ? error.message
+        : "Failed to delete department",
     );
   }
 }
