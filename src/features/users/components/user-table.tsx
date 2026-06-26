@@ -57,8 +57,9 @@ export function UserTable() {
     departmentId: filters.departmentId,
     createdFrom: filters.createdFrom,
     createdTo: filters.createdTo,
-    sortBy: currentSort?.id,
-    sortOrder: currentSort?.desc ? "desc" : "asc",
+    sortBy: currentSort?.id ?? "createdAt",
+    sortOrder:
+      currentSort === undefined ? "desc" : currentSort.desc ? "desc" : "asc",
   });
 
   const userColumns = columns({

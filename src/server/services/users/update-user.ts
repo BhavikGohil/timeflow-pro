@@ -14,8 +14,6 @@ export async function updateUser(
         not: id,
       },
 
-      deletedAt: null,
-
       OR: [
         {
           employeeCode: data.employeeCode,
@@ -56,22 +54,31 @@ export async function updateUser(
 
     await tx.activityLog.create({
       data: {
-        entityType: "USER",
-        entityId: updatedUser.id,
+        userId: currentUserId,
+
         action: ActivityAction.USER_UPDATED,
+
+        entityType: "USER",
+
+        entityId: updatedUser.id,
+
         description: `Updated user ${updatedUser.firstName} ${updatedUser.lastName}`,
-        performedBy: currentUserId,
       },
     });
 
     if (existingUser.role !== data.role) {
       await tx.activityLog.create({
         data: {
-          entityType: "USER",
-          entityId: updatedUser.id,
+          userId: currentUserId,
+
           action: ActivityAction.ROLE_CHANGED,
+
+          entityType: "USER",
+
+          entityId: updatedUser.id,
+
           description: `Role changed from ${existingUser.role} to ${data.role}`,
-          performedBy: currentUserId,
+         
         },
       });
     }
@@ -79,11 +86,17 @@ export async function updateUser(
     if (existingUser.status !== data.status) {
       await tx.activityLog.create({
         data: {
-          entityType: "USER",
-          entityId: updatedUser.id,
+          userId: currentUserId,
+
           action: ActivityAction.STATUS_CHANGED,
+
+          entityType: "USER",
+
+          entityId: updatedUser.id,
+
           description: `Status changed from ${existingUser.status} to ${data.status}`,
-          performedBy: currentUserId,
+
+         
         },
       });
     }
