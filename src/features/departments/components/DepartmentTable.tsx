@@ -22,6 +22,7 @@ import DepartmentEditDialog from "./EditDepartmentDialog";
 import DepartmentViewDialog from "./ViewDepartmentDialog";
 import { DepartmentBulkActions } from "./department-bulk-actions";
 import { useDepartments } from "../hooks/useDepartments";
+import DepartmentDeleteDialog from "./DeleteDepartmentDialog";
 
 export function DepartmentTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -138,7 +139,7 @@ export function DepartmentTable() {
         onOpenChange={() => setEditDepartment(null)}
       />
 
-      <DepartmentEditDialog
+      <DepartmentDeleteDialog
         id={deleteDepartment?.id}
         open={!!deleteDepartment}
         onOpenChange={() => setDeleteDepartment(null)}

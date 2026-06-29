@@ -59,9 +59,7 @@ interface Props<TData> {
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
 }
 
-export function DataTable<
-  TData extends { id: string }
->({
+export function DataTable<TData extends { id: string }>({
   columns,
   data,
   loading,
@@ -82,7 +80,7 @@ export function DataTable<
   const table = useReactTable({
     data,
     columns,
-   getRowId: (row) => row.id,
+    getRowId: (row) => row.id,
     pageCount: Math.ceil(totalCount / pagination.pageSize),
 
     state: {

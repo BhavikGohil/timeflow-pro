@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
 
     const search = searchParams.get("search") ?? undefined;
 
-    const departmentId = searchParams.get("departmentId") ?? undefined;
+    const departmentName = searchParams.get("departmentName") ?? undefined;
 
     const roleParam = searchParams.get("role");
 
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       limit,
       search,
       role,
-      departmentId,
+      departmentName,
       status,
       createdFrom,
       createdTo,

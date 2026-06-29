@@ -54,7 +54,7 @@ export function UserTable() {
     search: filters.search || globalFilter,
     role: filters.role,
     status: filters.status,
-    departmentId: filters.departmentId,
+    departmentName: filters.departmentName,
     createdFrom: filters.createdFrom,
     createdTo: filters.createdTo,
     sortBy: currentSort?.id ?? "createdAt",

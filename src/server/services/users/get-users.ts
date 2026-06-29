@@ -5,7 +5,7 @@ export interface GetUsersParams {
   page?: number;
   limit?: number;
   search?: string;
-  departmentId?: string;
+  departmentName?: string;
   role?: UserRole;
   status?: UserStatus;
   createdFrom?: string;
@@ -18,7 +18,7 @@ export async function getUsers({
   limit = 10,
   search,
   role,
-  departmentId,
+  departmentName,
   status,
   createdFrom,
   createdTo,
@@ -34,6 +34,7 @@ export async function getUsers({
     "role",
     "status",
     "createdAt",
+    "department",
   ] as const;
   const sortField = allowedSortFields.includes(
     sortBy as (typeof allowedSortFields)[number],
@@ -79,8 +80,15 @@ export async function getUsers({
   /*
    * Department
    */
-  if (departmentId) {
-    where.departmentId = departmentId;
+  if (departmentName) {
+    where.department = {
+      is: {
+        name: {
+          contains: departmentName,
+          mode: "insensitive",
+        },
+      },
+    };
   }
 
   /*
@@ -118,11 +126,24 @@ export async function getUsers({
       skip,
       take: limit,
       include: {
-        department: true,
+        department: {
+          select: {
+            id: true,
+            name: true,
+            code: true,
+          },
+        },
       },
-      orderBy: {
-         [sortField]: sortOrder,
-      },
+      orderBy:
+        sortField === "department"
+          ? {
+              department: {
+                name: sortOrder,
+              },
+            }
+          : {
+              [sortField]: sortOrder,
+            },
     }),
 
     prisma.user.count({

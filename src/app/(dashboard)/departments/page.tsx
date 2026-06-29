@@ -1,12 +1,9 @@
 "use client";
 
 import { useState } from "react";
-
 import { Button } from "@/components/ui/button";
-
 import { DepartmentTable } from "@/features/departments/components/DepartmentTable";
 import DepartmentCreateDialog from "@/features/departments/components/CreateDepartmentDialog";
-
 
 export default function DepartmentsPage() {
   const [openCreate, setOpenCreate] = useState(false);

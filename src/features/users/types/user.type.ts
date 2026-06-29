@@ -13,13 +13,15 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
-  designation: string;
+  designation?: string | null;
 
-  departmentId: string;
+  departmentId?: string | null;
+
   department?: {
     id: string;
     name: string;
-  };
+    code: string;
+  } | null;
 
   role: UserRole;
   status: UserStatus;

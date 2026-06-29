@@ -18,28 +18,38 @@ export default function DepartmentSelect({
 }: {
   control: Control<UserFormValues>;
 }) {
-  const { data: departments, isLoading } = useDepartments();
-
-  const departmentList = Array.isArray(departments) ? departments : [];
+  const { data: departmentList = [], isLoading } = useDepartments();
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium">Department</label>
+      <label className="text-sm font-medium">
+        Department
+      </label>
 
       <Controller
         control={control}
         name="departmentId"
         render={({ field }) => (
-          <Select value={field.value} onValueChange={field.onChange}>
-            <SelectTrigger>
+          <Select
+            value={field.value ?? ""}
+            onValueChange={field.onChange}
+          >
+            <SelectTrigger className="w-full">
               <SelectValue
-                placeholder={isLoading ? "Loading..." : "Select department"}
+                placeholder={
+                  isLoading
+                    ? "Loading departments..."
+                    : "Select department"
+                }
               />
             </SelectTrigger>
 
             <SelectContent>
               {departmentList.map((department) => (
-                <SelectItem key={department.id} value={department.id}>
+                <SelectItem
+                  key={department.id}
+                  value={department.id}
+                >
                   {department.name}
                 </SelectItem>
               ))}

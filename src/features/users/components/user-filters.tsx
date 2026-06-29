@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { UserRole, UserStatus } from "@prisma/client";
+
 import { useUserFilters } from "../hooks/use-user-filters";
 
 export function UserFilters() {
@@ -12,17 +13,18 @@ export function UserFilters() {
     search,
     role,
     status,
-    departmentId,
+    departmentName,
     createdFrom,
     createdTo,
     setFilters,
     clearFilters,
   } = useUserFilters();
+
   const activeFilterCount = [
     search,
     role,
     status,
-    departmentId,
+    departmentName,
     createdFrom,
     createdTo,
   ].filter(Boolean).length;
@@ -34,7 +36,9 @@ export function UserFilters() {
           <h3 className="text-sm font-medium">Filters</h3>
 
           {activeFilterCount > 0 && (
-            <Badge variant="secondary">{activeFilterCount}</Badge>
+            <Badge variant="secondary">
+              {activeFilterCount}
+            </Badge>
           )}
         </div>
 
@@ -49,32 +53,19 @@ export function UserFilters() {
           </Button>
         )}
       </div>
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {/* Search */}
-        <div className="space-y-2">
-          <Label>Search</Label>
-
-          <Input
-            placeholder="Search users..."
-            value={search}
-            onChange={(e) =>
-              setFilters({
-                search: e.target.value,
-              })
-            }
-          />
-        </div>
-
         {/* Department */}
         <div className="space-y-2">
           <Label>Department</Label>
 
           <Input
-            placeholder="Department Id"
-            value={departmentId ?? ""}
+            placeholder="Engineering"
+            value={departmentName ?? ""}
             onChange={(e) =>
               setFilters({
-                departmentId: e.target.value || undefined,
+                departmentName:
+                  e.target.value || undefined,
               })
             }
           />
@@ -89,7 +80,9 @@ export function UserFilters() {
             value={role ?? ""}
             onChange={(e) =>
               setFilters({
-                role: e.target.value ? (e.target.value as UserRole) : undefined,
+                role: e.target.value
+                  ? (e.target.value as UserRole)
+                  : undefined,
               })
             }
           >
@@ -128,7 +121,7 @@ export function UserFilters() {
           </select>
         </div>
 
-        {/* From Date */}
+        {/* Created From */}
         <div className="space-y-2">
           <Label>Created From</Label>
 
@@ -137,13 +130,14 @@ export function UserFilters() {
             value={createdFrom ?? ""}
             onChange={(e) =>
               setFilters({
-                createdFrom: e.target.value || undefined,
+                createdFrom:
+                  e.target.value || undefined,
               })
             }
           />
         </div>
 
-        {/* To Date */}
+        {/* Created To */}
         <div className="space-y-2">
           <Label>Created To</Label>
 
@@ -152,7 +146,8 @@ export function UserFilters() {
             value={createdTo ?? ""}
             onChange={(e) =>
               setFilters({
-                createdTo: e.target.value || undefined,
+                createdTo:
+                  e.target.value || undefined,
               })
             }
           />

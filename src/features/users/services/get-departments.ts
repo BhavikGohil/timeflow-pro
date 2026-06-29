@@ -1,8 +1,19 @@
 import { api } from "@/lib/api";
 
-export async function getDepartments() {
-  const response =
-    await api.get("/departments");
+interface Department {
+  id: string;
+  name: string;
+}
 
-  return response.data.data;
+export async function getDepartments() {
+  const response = await api.get("/departments", {
+    params: {
+      page: 1,
+      limit: 1000,
+      sortBy: "name",
+      sortOrder: "asc",
+    },
+  });
+
+  return response.data.data.items as Department[];
 }

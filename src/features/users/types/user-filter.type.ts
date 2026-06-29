@@ -9,7 +9,7 @@ export interface UserFilters {
   search?: string;
   role?: UserRole;
   status?: UserStatus;
-  departmentId?: string;
+  departmentName?: string;
   createdFrom?: string;
   createdTo?: string;
   sortBy?: string;
