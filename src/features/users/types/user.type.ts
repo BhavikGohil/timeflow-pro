@@ -16,18 +16,16 @@ export interface User {
 
   email: string;
 
-  designation: string | null;
+  designation?: string | null;
 
-  departmentId: string | null;
+  avatarUrl?: string | null;
+  avatarFileName?: string | null;
 
-  department: Department | null;
+  departmentId?: string | null;
+  department?: Department | null;
 
   role: UserRole;
-
   status: UserStatus;
-
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 export type CreateUserPayload = {

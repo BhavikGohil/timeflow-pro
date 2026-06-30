@@ -17,6 +17,7 @@ import UserAuditTab from "@/features/users/components/user-audit-tab";
 import { getUserProjects } from "@/server/services/users/get-user-projects";
 import { getUserTasks } from "@/server/services/users/get-user-tasks";
 import { getUserSummary } from "@/server/services/users/get-user-summary";
+import UserLoginHistoryTab from "@/features/users/components/user-login-history-tab";
 
 interface Props {
   params: Promise<{
@@ -63,6 +64,12 @@ export default async function UserPage({ params }: Props) {
     getUserSummary(user.id),
   ]);
 
+  const projectList = projects.map((membership) => ({
+    ...membership.project,
+    budget: membership.project.budget
+      ? Number(membership.project.budget)
+      : null,
+  }));
   return (
     <div className="space-y-6">
       <Button asChild variant="outline">
@@ -82,6 +89,7 @@ export default async function UserPage({ params }: Props) {
           <TabsTrigger value="tasks">Tasks</TabsTrigger>
 
           <TabsTrigger value="audit">Audit</TabsTrigger>
+          <TabsTrigger value="login-history">Login History</TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
@@ -89,7 +97,7 @@ export default async function UserPage({ params }: Props) {
         </TabsContent>
 
         <TabsContent value="projects">
-          <UserProjectsTab projects={projects.map((p) => p.project)} />
+          <UserProjectsTab projects={projectList} />
         </TabsContent>
 
         <TabsContent value="tasks">
@@ -102,6 +110,9 @@ export default async function UserPage({ params }: Props) {
 
         <TabsContent value="audit">
           <UserAuditTab activities={activities} />
+        </TabsContent>
+        <TabsContent value="login-history">
+          <UserLoginHistoryTab userId={user.id} />
         </TabsContent>
       </Tabs>
     </div>

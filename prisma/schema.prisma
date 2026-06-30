@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -8,46 +9,45 @@ datasource db {
 
 model Department {
   id          String    @id @default(cuid())
-
-  name        String    @unique
+  name        String
   code        String    @unique
   description String?
-
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
-
   createdBy   String?
   updatedBy   String?
-
   users       User[]
 
   @@index([deletedAt])
-
   @@map("departments")
 }
+
 model User {
-  id                 String          @id @default(cuid())
-  employeeCode       String          @unique
-  firstName          String
-  lastName           String
-  email              String          @unique
-  passwordHash       String
-  designation        String?
-  avatarUrl          String?
-  role               UserRole        @default(EMPLOYEE)
-  status             UserStatus      @default(ACTIVE)
-  departmentId       String?
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
-  deletedAt          DateTime?
-  createdBy          String?
-  updatedBy          String?
-  projectMemberships ProjectMember[]
-  assignedTasks      Task[]          @relation("AssignedTasks")
-  createdTasks       Task[]          @relation("CreatedTasks")
-  department         Department?     @relation(fields: [departmentId], references: [id])
-  activityLogs       ActivityLog[]
+  id                  String             @id @default(cuid())
+  employeeCode        String             @unique
+  firstName           String
+  lastName            String
+  email               String             @unique
+  passwordHash        String
+  designation         String?
+  avatarUrl           String?
+  avatarFileName      String?
+  role                UserRole           @default(EMPLOYEE)
+  status              UserStatus         @default(ACTIVE)
+  departmentId        String?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  deletedAt           DateTime?
+  createdBy           String?
+  updatedBy           String?
+  forcePasswordChange Boolean            @default(false)
+  activityLogs        activity_logs[]
+  projectMemberships  ProjectMember[]
+  assignedTasks       Task[]             @relation("AssignedTasks")
+  createdTasks        Task[]             @relation("CreatedTasks")
+  loginHistory        UserLoginHistory[]
+  department          Department?        @relation(fields: [departmentId], references: [id])
 
   @@index([email])
   @@index([departmentId])
@@ -140,22 +140,36 @@ model Task {
   @@map("tasks")
 }
 
-model ActivityLog {
-  id     String  @id @default(cuid())
-  userId String?
-  user   User?   @relation(fields: [userId], references: [id])
-
+model activity_logs {
+  id          String   @id @default(cuid())
   entityType  String
   entityId    String?
   action      String
   description String?
   performedBy String
-
-  createdAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
 
   @@index([userId])
   @@index([createdAt])
   @@map("activity_logs")
+}
+
+model UserLoginHistory {
+  id        String    @id @default(cuid())
+  userId    String
+  loginAt   DateTime  @default(now())
+  logoutAt  DateTime?
+  ipAddress String?
+  browser   String?
+  device    String?
+  country   String?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([loginAt])
+  @@map("user_login_history")
 }
 
 enum UserRole {

@@ -1,11 +1,15 @@
-import type { UserFilters } from "../types/user-filter.type";
+import { UserFilters } from "../types/user-filter.type";
 
 export const userKeys = {
   all: ["users"] as const,
 
-  list: (filters?: UserFilters) =>
-    [...userKeys.all, "list", filters] as const,
+  lists: () => [...userKeys.all, "list"] as const,
 
-  detail: (id: string) =>
-    [...userKeys.all, "detail", id] as const,
+  list: (filters?: UserFilters) => [...userKeys.lists(), filters] as const,
+
+  details: () => [...userKeys.all, "detail"] as const,
+
+  detail: (id: string) => [...userKeys.details(), id] as const,
+  loginHistory: (id: string) =>
+    [...userKeys.detail(id), "login-history"] as const,
 };

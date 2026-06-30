@@ -3,12 +3,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { bulkUpdateStatus }
-  from "../services/bulk-update-status";
+import { bulkUpdateStatus } from "../services/bulk-update-status";
 
 export function useBulkUpdateStatus() {
-  const queryClient =
-    useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -16,14 +14,8 @@ export function useBulkUpdateStatus() {
       status,
     }: {
       ids: string[];
-      status:
-        | "ACTIVE"
-        | "INACTIVE";
-    }) =>
-      bulkUpdateStatus(
-        ids,
-        status,
-      ),
+      status: "ACTIVE" | "INACTIVE";
+    }) => bulkUpdateStatus(ids, status),
 
     onSuccess: () => {
       queryClient.invalidateQueries({
