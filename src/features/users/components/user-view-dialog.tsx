@@ -7,16 +7,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import { Badge } from "@/components/ui/badge";
+
 import { useUser } from "../hooks/use-user";
 
 interface Props {
   id?: string;
-
   open: boolean;
-
-  onOpenChange: (
-    open: boolean,
-  ) => void;
+  onOpenChange: (open: boolean) => void;
 }
 
 export default function UserViewDialog({
@@ -24,52 +22,119 @@ export default function UserViewDialog({
   open,
   onOpenChange,
 }: Props) {
-  const { data, isLoading } =
-    useUser(id);
+  const { data: user, isLoading } = useUser(id);
 
   return (
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
     >
-      <DialogContent>
+      <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>
-            User Details
-          </DialogTitle>
+          <DialogTitle>User Details</DialogTitle>
         </DialogHeader>
 
-        {isLoading && (
-          <p>Loading...</p>
-        )}
+        {isLoading ? (
+          <div className="py-8 text-center">
+            Loading...
+          </div>
+        ) : !user ? (
+          <div className="py-8 text-center text-muted-foreground">
+            User not found.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Employee Code
+              </p>
 
-        {data && (
-          <div className="space-y-2">
-            <p>
-              <strong>Code:</strong>{" "}
-              {data.employeeCode}
-            </p>
+              <p>{user.employeeCode}</p>
+            </div>
 
-            <p>
-              <strong>Name:</strong>{" "}
-              {data.firstName}{" "}
-              {data.lastName}
-            </p>
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Full Name
+              </p>
 
-            <p>
-              <strong>Email:</strong>{" "}
-              {data.email}
-            </p>
+              <p>
+                {user.firstName} {user.lastName}
+              </p>
+            </div>
 
-            <p>
-              <strong>Role:</strong>{" "}
-              {data.role}
-            </p>
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Email
+              </p>
 
-            <p>
-              <strong>Status:</strong>{" "}
-              {data.status}
-            </p>
+              <p>{user.email}</p>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Designation
+              </p>
+
+              <p>{user.designation || "-"}</p>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Department
+              </p>
+
+              <p>{user.department?.name ?? "-"}</p>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Role
+              </p>
+
+              <Badge variant="secondary">
+                {user.role}
+              </Badge>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Status
+              </p>
+
+              <Badge
+                variant={
+                  user.status === "ACTIVE"
+                    ? "default"
+                    : "secondary"
+                }
+              >
+                {user.status}
+              </Badge>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Created
+              </p>
+
+              <p>
+                {new Date(
+                  user.createdAt,
+                ).toLocaleString()}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-medium text-muted-foreground">
+                Updated
+              </p>
+
+              <p>
+                {new Date(
+                  user.updatedAt,
+                ).toLocaleString()}
+              </p>
+            </div>
           </div>
         )}
       </DialogContent>

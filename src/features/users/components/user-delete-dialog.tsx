@@ -5,6 +5,7 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
@@ -14,57 +15,40 @@ import { useDeleteUser } from "../hooks/use-delete-user";
 
 interface Props {
   id?: string;
-
   open: boolean;
-
-  onOpenChange: (
-    open: boolean,
-  ) => void;
+  onOpenChange: (open: boolean) => void;
 }
 
-export default function UserDeleteDialog({
-  id,
-  open,
-  onOpenChange,
-}: Props) {
-  const mutation =
-    useDeleteUser();
+export default function UserDeleteDialog({ id, open, onOpenChange }: Props) {
+  const deleteMutation = useDeleteUser();
 
-  const handleDelete =
-    async () => {
-      if (!id) return;
+  const handleDelete = async () => {
+    if (!id) return;
 
-      await mutation.mutateAsync(id);
+    await deleteMutation.mutateAsync(id);
 
-      onOpenChange(false);
-    };
+    onOpenChange(false);
+  };
 
   return (
-    <AlertDialog
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            Delete User?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Delete User</AlertDialogTitle>
+
+          <AlertDialogDescription>
+            This action cannot be undone.
+          </AlertDialogDescription>
         </AlertDialogHeader>
 
-        <p>
-          This action cannot be
-          undone.
-        </p>
-
         <AlertDialogFooter>
-          <AlertDialogCancel>
-            Cancel
-          </AlertDialogCancel>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
 
           <AlertDialogAction
             onClick={handleDelete}
+            disabled={deleteMutation.isPending}
           >
-            Delete
+            {deleteMutation.isPending ? "Deleting..." : "Delete"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

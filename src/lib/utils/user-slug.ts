@@ -3,8 +3,9 @@ export function getUserSlug(
   firstName: string,
   lastName: string,
 ) {
-  return `${employeeCode}-${firstName}-${lastName}`
+  const name = `${firstName}-${lastName}`
     .toLowerCase()
     .replace(/\s+/g, "-");
-}
 
+  return `${employeeCode}-${name}`;
+}

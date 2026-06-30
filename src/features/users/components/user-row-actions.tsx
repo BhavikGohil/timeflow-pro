@@ -25,7 +25,6 @@ interface Props {
 }
 
 export function UserRowActions({ user, onView, onEdit, onDelete }: Props) {
-  
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

@@ -1,42 +1,44 @@
-export type UserStatus = "ACTIVE" | "INACTIVE";
+import { UserRole, UserStatus } from "@prisma/client";
 
-export type UserRole =
-  | "ADMIN"
-  | "FINANCE_MANAGER"
-  | "PROJECT_MANAGER"
-  | "TEAM_LEAD"
-  | "EMPLOYEE";
+export interface Department {
+  id: string;
+  name: string;
+  code: string;
+}
 
 export interface User {
   id: string;
+
+  employeeCode: string;
+
+  firstName: string;
+  lastName: string;
+
+  email: string;
+
+  designation: string | null;
+
+  departmentId: string | null;
+
+  department: Department | null;
+
+  role: UserRole;
+
+  status: UserStatus;
+
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type CreateUserPayload = {
   employeeCode: string;
   firstName: string;
   lastName: string;
   email: string;
   designation?: string | null;
-
   departmentId?: string | null;
-
-  department?: {
-    id: string;
-    name: string;
-    code: string;
-  } | null;
-
   role: UserRole;
   status: UserStatus;
-
-  createdAt: string;
-  updatedAt: string;
-}
-export interface Department {
-  id: string;
-  name: string;
-}
-
-export type CreateUserPayload = Omit<
-  User,
-  "id" | "department" | "createdAt" | "updatedAt"
->;
+};
 
 export type UpdateUserPayload = Partial<CreateUserPayload>;
