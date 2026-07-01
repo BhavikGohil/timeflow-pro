@@ -1,7 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { UserRole, UserStatus } from "@prisma/client";
+import { UserStatus } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/features/auth/schemas/login.schema";
@@ -25,42 +25,38 @@ export const authOptions: NextAuthOptions = {
       },
 
       async authorize(credentials) {
-        const parsed =
-          loginSchema.safeParse(credentials);
+        const parsed = loginSchema.safeParse(credentials);
 
         if (!parsed.success) {
           return null;
         }
 
-        const user =
-          await prisma.user.findFirst({
-            where: {
-              email: parsed.data.email,
-              deletedAt: null,
-            },
-            select: {
-              id: true,
-              email: true,
-              passwordHash: true,
-              firstName: true,
-              lastName: true,
-              role: true,
-              status: true,
-            },
-          });
+        const user = await prisma.user.findFirst({
+          where: {
+            email: parsed.data.email,
+            deletedAt: null,
+          },
+          select: {
+            id: true,
+            employeeCode: true,
+            email: true,
+            passwordHash: true,
+            firstName: true,
+            lastName: true,
+            avatarUrl: true,
+            role: true,
+            status: true,
+          },
+        });
 
-        if (
-          !user ||
-          user.status !== UserStatus.ACTIVE
-        ) {
+        if (!user || user.status !== UserStatus.ACTIVE) {
           return null;
         }
 
-        const isValid =
-          await bcrypt.compare(
-            parsed.data.password,
-            user.passwordHash,
-          );
+        const isValid = await bcrypt.compare(
+          parsed.data.password,
+          user.passwordHash,
+        );
 
         if (!isValid) {
           return null;
@@ -68,10 +64,12 @@ export const authOptions: NextAuthOptions = {
 
         return {
           id: user.id,
+          employeeCode: user.employeeCode,
           email: user.email,
-          role: user.role,
           firstName: user.firstName,
           lastName: user.lastName,
+          avatarUrl: user.avatarUrl,
+          role: user.role,
         };
       },
     }),
@@ -87,38 +85,26 @@ export const authOptions: NextAuthOptions = {
   },
 
   callbacks: {
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.role = (
-          user as {
-            role: UserRole;
-          }
-        ).role;
-
-        token.firstName = (
-          user as {
-            firstName: string;
-          }
-        ).firstName;
-
-        token.lastName = (
-          user as {
-            lastName: string;
-          }
-        ).lastName;
+        token.employeeCode = user.employeeCode;
+        token.role = user.role;
+        token.firstName = user.firstName;
+        token.lastName = user.lastName;
+        token.avatarUrl = user.avatarUrl;
       }
 
       return token;
     },
 
-    session({ session, token }) {
+    async session({ session, token }) {
       session.user.id = token.id;
+      session.user.employeeCode = token.employeeCode;
       session.user.role = token.role;
-      session.user.firstName =
-        token.firstName;
-      session.user.lastName =
-        token.lastName;
+      session.user.firstName = token.firstName;
+      session.user.lastName = token.lastName;
+      session.user.avatarUrl = token.avatarUrl;
 
       return session;
     },

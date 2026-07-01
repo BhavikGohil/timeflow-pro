@@ -1,33 +1,35 @@
-import { DefaultSession } from "next-auth";
-// import { JWT } from "next-auth/jwt";
+import { DefaultSession, DefaultUser } from "next-auth";
 import { UserRole } from "@prisma/client";
 
 declare module "next-auth" {
-  interface Session {
-    user: {
-      id: string;
-      role: UserRole;
-      firstName: string;
-      lastName: string;
-      avatarUrl?: string | null;
-    } & DefaultSession["user"];
-  }
-
-  interface User {
+  interface User extends DefaultUser {
     id: string;
-    role: UserRole;
+    employeeCode: string;
     firstName: string;
     lastName: string;
     avatarUrl?: string | null;
+    role: UserRole;
+  }
+
+  interface Session {
+    user: {
+      id: string;
+      employeeCode: string;
+      firstName: string;
+      lastName: string;
+      avatarUrl?: string | null;
+      role: UserRole;
+    } & DefaultSession["user"];
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
     id: string;
-    role: UserRole;
+    employeeCode: string;
     firstName: string;
     lastName: string;
     avatarUrl?: string | null;
+    role: UserRole;
   }
 }

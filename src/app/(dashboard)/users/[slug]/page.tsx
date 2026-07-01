@@ -18,15 +18,23 @@ import { getUserProjects } from "@/server/services/users/get-user-projects";
 import { getUserTasks } from "@/server/services/users/get-user-tasks";
 import { getUserSummary } from "@/server/services/users/get-user-summary";
 import UserLoginHistoryTab from "@/features/users/components/user-login-history-tab";
+import UserResetPasswordForm from "@/features/users/components/user-reset-password-form";
 
 interface Props {
   params: Promise<{
     slug: string;
   }>;
+
+  searchParams: Promise<{
+    tab?: string;
+  }>;
 }
 
-export default async function UserPage({ params }: Props) {
+export default async function UserPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { tab } = await searchParams;
+
+  const activeTab = tab ?? "profile";
 
   const employeeCode = slug.split("-").slice(0, 2).join("-").toUpperCase();
 
@@ -42,28 +50,13 @@ export default async function UserPage({ params }: Props) {
   if (!user) {
     notFound();
   }
-
-  // const activities = await getUserActivity(user.id);
-  // const projects: {
-  //   id: string;
-  //   name: string;
-  //   status: string;
-  // }[] = [];
-
-  // const tasks: {
-  //   id: string;
-  //   title: string;
-  //   status: string;
-  //   priority: string;
-  // }[] = [];
-
   const [activities, projects, tasks, summary] = await Promise.all([
     getUserActivity(user.id),
     getUserProjects(user.id),
     getUserTasks(user.id),
     getUserSummary(user.id),
+    // getUserLoginHistory(user.id),
   ]);
-
   const projectList = projects.map((membership) => ({
     ...membership.project,
     budget: membership.project.budget
@@ -78,7 +71,7 @@ export default async function UserPage({ params }: Props) {
 
       <UserProfileHeader user={user} />
 
-      <Tabs defaultValue="profile" className="space-y-4">
+      <Tabs defaultValue={activeTab} className="space-y-4">
         <TabsList>
           <TabsTrigger value="profile">Profile</TabsTrigger>
 
@@ -90,6 +83,8 @@ export default async function UserPage({ params }: Props) {
 
           <TabsTrigger value="audit">Audit</TabsTrigger>
           <TabsTrigger value="login-history">Login History</TabsTrigger>
+
+          <TabsTrigger value="security">Security</TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
@@ -110,6 +105,10 @@ export default async function UserPage({ params }: Props) {
 
         <TabsContent value="audit">
           <UserAuditTab activities={activities} />
+        </TabsContent>
+
+        <TabsContent value="security">
+          <UserResetPasswordForm userId={user.id} />
         </TabsContent>
         <TabsContent value="login-history">
           <UserLoginHistoryTab userId={user.id} />
