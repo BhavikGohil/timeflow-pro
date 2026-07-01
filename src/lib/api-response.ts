@@ -15,10 +15,7 @@ export const apiSuccess = (
   );
 };
 
-export const apiError = (
-  message = "Something went wrong",
-  status = 500,
-) => {
+export const apiError = (message = "Something went wrong", status = 500) => {
   return NextResponse.json(
     {
       success: false,

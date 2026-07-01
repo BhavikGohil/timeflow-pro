@@ -53,7 +53,7 @@ export async function createClient({
       },
     });
 
-    await tx.activityLog.create({
+    await tx.activity_logs.create({
       data: {
         entityType: "CLIENT",
         entityId: client.id,
