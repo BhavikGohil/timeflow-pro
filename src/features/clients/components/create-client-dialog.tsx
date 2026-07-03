@@ -15,29 +15,17 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-export default function CreateClientDialog({
-  open,
-  onOpenChange,
-}: Props) {
+export default function CreateClientDialog({ open, onOpenChange }: Props) {
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>
-            Create Client
-          </DialogTitle>
+          <DialogTitle>Create Client</DialogTitle>
 
-          <DialogDescription>
-            Add a new client.
-          </DialogDescription>
+          <DialogDescription>Add a new client.</DialogDescription>
         </DialogHeader>
 
-        <ClientForm
-          onSuccess={() => onOpenChange(false)}
-        />
+        <ClientForm onSuccess={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   );

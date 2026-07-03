@@ -24,7 +24,6 @@ import ViewClientDialog from "./view-client-dialog";
 import DeleteClientDialog from "./delete-client-dialog";
 import { ClientBulkActions } from "./client-bulk-actions";
 
-
 export function ClientTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
 

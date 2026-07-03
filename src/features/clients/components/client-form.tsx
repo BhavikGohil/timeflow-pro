@@ -57,53 +57,32 @@ export default function ClientForm({
     onSuccess?.();
   }
 
-  const isSubmitting =
-    createMutation.isPending ||
-    updateMutation.isPending;
+  const isSubmitting = createMutation.isPending || updateMutation.isPending;
 
   return (
-    <form
-      onSubmit={handleSubmit(submit)}
-      className="space-y-4"
-    >
+    <form onSubmit={handleSubmit(submit)} className="space-y-4">
       <div>
-        <label className="text-sm font-medium">
-          Client Name
-        </label>
+        <label className="text-sm font-medium">Client Name</label>
 
-        <Input
-          {...register("name")}
-          placeholder="Acme Inc."
-        />
+        <Input {...register("name")} placeholder="Acme Inc." />
 
         {errors.name && (
-          <p className="text-sm text-red-500">
-            {errors.name.message}
-          </p>
+          <p className="text-sm text-red-500">{errors.name.message}</p>
         )}
       </div>
 
       <div>
-        <label className="text-sm font-medium">
-          Contact Person
-        </label>
+        <label className="text-sm font-medium">Contact Person</label>
 
-        <Input
-          {...register("contactPerson")}
-          placeholder="John Doe"
-        />
+        <Input {...register("contactPerson")} placeholder="John Doe" />
 
         {errors.contactPerson && (
-          <p className="text-sm text-red-500">
-            {errors.contactPerson.message}
-          </p>
+          <p className="text-sm text-red-500">{errors.contactPerson.message}</p>
         )}
       </div>
 
       <div>
-        <label className="text-sm font-medium">
-          Email
-        </label>
+        <label className="text-sm font-medium">Email</label>
 
         <Input
           type="email"
@@ -112,33 +91,21 @@ export default function ClientForm({
         />
 
         {errors.email && (
-          <p className="text-sm text-red-500">
-            {errors.email.message}
-          </p>
+          <p className="text-sm text-red-500">{errors.email.message}</p>
         )}
       </div>
 
       <div>
-        <label className="text-sm font-medium">
-          Phone
-        </label>
+        <label className="text-sm font-medium">Phone</label>
 
-        <Input
-          {...register("phone")}
-          placeholder="+91 9876543210"
-        />
+        <Input {...register("phone")} placeholder="+91 9876543210" />
 
         {errors.phone && (
-          <p className="text-sm text-red-500">
-            {errors.phone.message}
-          </p>
+          <p className="text-sm text-red-500">{errors.phone.message}</p>
         )}
       </div>
 
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-      >
+      <Button type="submit" disabled={isSubmitting}>
         {isSubmitting
           ? "Saving..."
           : isEditMode

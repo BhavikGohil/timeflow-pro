@@ -23,23 +23,15 @@ export default function EditClientDialog({
   open,
   onOpenChange,
 }: Props) {
-  const { data: client, isLoading } =
-    useClient(clientId);
+  const { data: client, isLoading } = useClient(clientId);
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-    >
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>
-            Edit Client
-          </DialogTitle>
+          <DialogTitle>Edit Client</DialogTitle>
 
-          <DialogDescription>
-            Update client information.
-          </DialogDescription>
+          <DialogDescription>Update client information.</DialogDescription>
         </DialogHeader>
 
         {isLoading ? (
@@ -49,14 +41,11 @@ export default function EditClientDialog({
             clientId={client.id}
             defaultValues={{
               name: client.name,
-              contactPerson:
-                client.contactPerson ?? "",
+              contactPerson: client.contactPerson ?? "",
               email: client.email ?? "",
               phone: client.phone ?? "",
             }}
-            onSuccess={() =>
-              onOpenChange(false)
-            }
+            onSuccess={() => onOpenChange(false)}
           />
         ) : null}
       </DialogContent>
