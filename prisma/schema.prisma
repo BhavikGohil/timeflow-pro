@@ -44,6 +44,8 @@ model User {
   forcePasswordChange Boolean            @default(false)
   activityLogs        activity_logs[]
   projectMemberships  ProjectMember[]
+  uploadedAttachments TaskAttachment[]
+  taskComments        TaskComment[]
   assignedTasks       Task[]             @relation("AssignedTasks")
   createdTasks        Task[]             @relation("CreatedTasks")
   loginHistory        UserLoginHistory[]
@@ -116,40 +118,32 @@ model ProjectMember {
 }
 
 model Task {
-  id             String       @id @default(cuid())
-
+  id             String           @id @default(cuid())
   projectId      String
-  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
   name           String
   description    String?
-
-  status         TaskStatus   @default(TODO)
-  priority       TaskPriority @default(MEDIUM)
-
+  status         TaskStatus       @default(TODO)
+  priority       TaskPriority     @default(MEDIUM)
   startDate      DateTime?
   dueDate        DateTime?
   completedAt    DateTime?
-
   estimatedHours Int?
   actualHours    Int?
-
-  progress       Int          @default(0)
-
-  displayOrder   Int          @default(0)
-
+  progress       Int              @default(0)
+  displayOrder   Int              @default(0)
   assignedToId   String?
-  assignedTo     User?        @relation("AssignedTasks", fields: [assignedToId], references: [id])
-
   createdById    String?
-  createdBy      User?        @relation("CreatedTasks", fields: [createdById], references: [id])
-
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
   updatedBy      String?
-
   deletedAt      DateTime?
+  activities     TaskActivity[]
+  attachments    TaskAttachment[]
+  checklists     TaskChecklist[]
+  comments       TaskComment[]
+  assignedTo     User?            @relation("AssignedTasks", fields: [assignedToId], references: [id])
+  createdBy      User?            @relation("CreatedTasks", fields: [createdById], references: [id])
+  project        Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@index([projectId])
   @@index([assignedToId])
@@ -158,8 +152,79 @@ model Task {
   @@index([dueDate])
   @@index([displayOrder])
   @@index([deletedAt])
-
   @@map("tasks")
+}
+
+model TaskComment {
+  id        String    @id @default(cuid())
+  taskId    String
+  userId    String
+  comment   String
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([taskId])
+  @@index([userId])
+  @@index([deletedAt])
+  @@map("task_comments")
+}
+
+model TaskAttachment {
+  id           String    @id @default(cuid())
+  taskId       String
+  fileName     String
+  fileUrl      String
+  fileSize     Int?
+  uploadedById String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+  task         Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  uploadedBy   User?     @relation(fields: [uploadedById], references: [id])
+
+  @@index([taskId])
+  @@index([uploadedById])
+  @@index([deletedAt])
+  @@map("task_attachments")
+}
+
+model TaskActivity {
+  id        String   @id @default(cuid())
+  taskId    String
+  userId    String?
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("task_activity")
+}
+
+model TaskChecklist {
+  id          String    @id @default(cuid())
+  taskId      String
+  title       String
+  completed   Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  createdBy   String?
+  updatedAt   DateTime  @updatedAt
+  updatedBy   String?
+  deletedAt   DateTime?
+  task        Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+  @@index([deletedAt])
+  @@map("task_checklists")
 }
 
 model activity_logs {
