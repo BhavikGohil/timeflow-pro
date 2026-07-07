@@ -5,11 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Project } from "../types/project.type";
 
 import OverviewTab from "./tabs/overview-tab";
-import MembersTab from "./tabs/members-tab";
 import TasksTab from "./tabs/tasks-tab";
 import ActivityTab from "./tabs/activity-tab";
 import DocumentsTab from "./tabs/documents-tab";
 import BudgetTab from "./tabs/budget-tab";
+
+import ProjectMembersTab from "@/features/projects-members/components/project-members-tab";
 
 interface Props {
   project: Project;
@@ -37,7 +38,7 @@ export default function ProjectTabs({ project }: Props) {
       </TabsContent>
 
       <TabsContent value="members">
-        <MembersTab />
+        <ProjectMembersTab projectId={project.id} />
       </TabsContent>
 
       <TabsContent value="tasks">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,12 +11,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ProjectDetails } from "../types/project.type";
+
+import type { ProjectDetails } from "../types/project.type";
 
 interface Props {
   project: ProjectDetails;
-
-  onView: (project: ProjectDetails) => void;
 
   onEdit: (project: ProjectDetails) => void;
 
@@ -24,10 +24,11 @@ interface Props {
 
 export function ProjectRowActions({
   project,
-  onView,
   onEdit,
   onDelete,
 }: Props) {
+  const router = useRouter();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -37,8 +38,10 @@ export function ProjectRowActions({
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => onView(project)}>
-          View
+        <DropdownMenuItem
+          onClick={() => router.push(`/projects/${project.id}`)}
+        >
+          View Details
         </DropdownMenuItem>
 
         <DropdownMenuItem onClick={() => onEdit(project)}>
