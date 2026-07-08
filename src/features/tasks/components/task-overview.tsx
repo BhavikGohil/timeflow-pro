@@ -7,16 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { useTask } from "@/features/tasks/hooks/use-task";
 import TaskCommentsCard from "@/features/task-comments/components/task-comments-card";
+import TaskAttachments from "./task-attachments";
 
 interface Props {
   projectId: string;
   taskId: string;
 }
 
-export default function TaskOverview({
-  projectId,
-  taskId,
-}: Props) {
+export default function TaskOverview({ projectId, taskId }: Props) {
   const { data: task, isLoading } = useTask({
     projectId,
     taskId,
@@ -31,11 +29,7 @@ export default function TaskOverview({
   }
 
   if (!task) {
-    return (
-      <p className="text-muted-foreground">
-        Task not found.
-      </p>
-    );
+    return <p className="text-muted-foreground">Task not found.</p>;
   }
 
   return (
@@ -49,15 +43,11 @@ export default function TaskOverview({
           <div className="flex gap-3">
             <Badge>{task.status}</Badge>
 
-            <Badge variant="secondary">
-              {task.priority}
-            </Badge>
+            <Badge variant="secondary">{task.priority}</Badge>
           </div>
 
           <div>
-            <h3 className="mb-2 font-medium">
-              Description
-            </h3>
+            <h3 className="mb-2 font-medium">Description</h3>
 
             <p className="whitespace-pre-wrap text-muted-foreground">
               {task.description || "-"}
@@ -66,9 +56,7 @@ export default function TaskOverview({
 
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
             <div>
-              <p className="text-sm text-muted-foreground">
-                Assigned To
-              </p>
+              <p className="text-sm text-muted-foreground">Assigned To</p>
 
               <p>
                 {task.assignedTo
@@ -78,33 +66,25 @@ export default function TaskOverview({
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">
-                Progress
-              </p>
+              <p className="text-sm text-muted-foreground">Progress</p>
 
               <p>{task.progress}%</p>
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">
-                Estimated Hours
-              </p>
+              <p className="text-sm text-muted-foreground">Estimated Hours</p>
 
               <p>{task.estimatedHours ?? "-"}</p>
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">
-                Actual Hours
-              </p>
+              <p className="text-sm text-muted-foreground">Actual Hours</p>
 
               <p>{task.actualHours ?? "-"}</p>
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">
-                Start Date
-              </p>
+              <p className="text-sm text-muted-foreground">Start Date</p>
 
               <p>
                 {task.startDate
@@ -114,9 +94,7 @@ export default function TaskOverview({
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">
-                Due Date
-              </p>
+              <p className="text-sm text-muted-foreground">Due Date</p>
 
               <p>
                 {task.dueDate
@@ -127,6 +105,8 @@ export default function TaskOverview({
           </div>
         </CardContent>
       </Card>
+
+      <TaskAttachments taskId={taskId} />
 
       <TaskCommentsCard taskId={taskId} />
     </div>

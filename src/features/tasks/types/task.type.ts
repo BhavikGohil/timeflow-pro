@@ -15,7 +15,9 @@ export interface TaskAttachment {
   id: string;
   fileName: string;
   fileUrl: string;
-  fileSize?: number | null;
+  fileSize: number | null;
+  uploadedById: string | null;
+  createdAt: string;
 }
 
 export interface TaskChecklist {

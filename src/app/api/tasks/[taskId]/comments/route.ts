@@ -2,10 +2,11 @@ import { NextRequest } from "next/server";
 
 import { apiError, apiSuccess } from "@/lib/api-response";
 
-import { getTaskComments } from "@/server/services/task-comments/get-task-comments";
-import { createTaskComment } from "@/server/services/task-comments/create-task-comment";
+import { getTaskComments } from "@/server/services/tasks/get-task-comments";
+import { createTaskComment } from "@/server/services/tasks/create-task-comment";
 
-import { commentSchema } from "@/features/task-comments/schemas/comment-schema";
+import { taskCommentSchema } from "@/features/tasks/schemas/task-comment-schema";
+import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
   params: Promise<{
@@ -13,7 +14,7 @@ interface RouteContext {
   }>;
 }
 
-export async function GET(_: NextRequest, { params }: RouteContext) {
+export async function GET(request: NextRequest, { params }: RouteContext) {
   try {
     const { taskId } = await params;
 
@@ -24,7 +25,8 @@ export async function GET(_: NextRequest, { params }: RouteContext) {
     return apiSuccess(comments);
   } catch (error) {
     return apiError(
-      error instanceof Error ? error.message : "Something went wrong",
+      error instanceof Error ? error.message : "Failed to load comments",
+      400,
     );
   }
 }
@@ -35,10 +37,24 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
 
     const body = await request.json();
 
-    const data = commentSchema.parse(body);
+    const data = taskCommentSchema.parse(body);
 
-    // Replace with authenticated user later
-    const userId = "TEMP_USER_ID";
+    // TODO:
+    // Replace with authenticated user's id
+    const user = await prisma.user.findFirst({
+      where: {
+        deletedAt: null,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!user) {
+      throw new Error("No user found.");
+    }
+
+    const userId = user.id;
 
     const comment = await createTaskComment({
       taskId,
@@ -49,7 +65,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     return apiSuccess(comment, "Comment added successfully.");
   } catch (error) {
     return apiError(
-      error instanceof Error ? error.message : "Something went wrong",
+      error instanceof Error ? error.message : "Failed to add comment",
       400,
     );
   }

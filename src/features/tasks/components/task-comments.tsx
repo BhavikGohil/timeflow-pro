@@ -1,52 +1,47 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-interface Comment {
-  id: string;
-  comment: string;
-  createdAt: string;
-
-  user: {
-    id: string;
-    firstName: string;
-    lastName: string;
-    avatarUrl?: string | null;
-  };
-}
+import type { TaskComment } from "../types/task.type";
+import TaskCommentForm from "./task-comment-form";
 
 interface Props {
-  comments: Comment[];
+  taskId: string;
+  comments: TaskComment[];
 }
 
-export default function TaskComments({ comments }: Props) {
+export default function TaskComments({ taskId, comments }: Props) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Comments</CardTitle>
-      </CardHeader>
+    <div className="space-y-6 rounded-lg border p-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold">Comments ({comments.length})</h2>
+      </div>
 
-      <CardContent className="space-y-4">
-        {comments.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No comments yet.</p>
-        ) : (
-          comments.map((comment) => (
+      <TaskCommentForm taskId={taskId} />
+
+      {comments.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No comments yet.</p>
+      ) : (
+        <div className="space-y-4">
+          {comments.map((comment) => (
             <div key={comment.id} className="rounded-md border p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <div className="font-medium">
-                  {comment.user.firstName} {comment.user.lastName}
-                </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium">
+                    {comment.user.firstName} {comment.user.lastName}
+                  </p>
 
-                <div className="text-xs text-muted-foreground">
-                  {new Date(comment.createdAt).toLocaleString()}
+                  <p className="text-xs text-muted-foreground">
+                    {new Date(comment.createdAt).toLocaleString()}
+                  </p>
                 </div>
               </div>
 
-              <p className="whitespace-pre-wrap text-sm">{comment.comment}</p>
+              <p className="mt-3 whitespace-pre-wrap text-sm">
+                {comment.comment}
+              </p>
             </div>
-          ))
-        )}
-      </CardContent>
-    </Card>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
