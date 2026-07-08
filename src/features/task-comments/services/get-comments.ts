@@ -1,0 +1,17 @@
+import { api } from "@/lib/api";
+
+import type { ApiResponse } from "@/types/api-response";
+
+import type { TaskComment } from "../types/comment.type";
+
+export async function getComments(taskId: string) {
+  const response = await api.get<ApiResponse<TaskComment[]>>(
+    `/tasks/${taskId}/comments`,
+  );
+
+  if (!response.data.success) {
+    throw new Error(response.data.message);
+  }
+
+  return response.data.data;
+}

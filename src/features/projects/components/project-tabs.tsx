@@ -42,7 +42,7 @@ export default function ProjectTabs({ project }: Props) {
       </TabsContent>
 
       <TabsContent value="tasks">
-        <TasksTab />
+        <TasksTab projectId={project.id} />
       </TabsContent>
 
       <TabsContent value="activity">

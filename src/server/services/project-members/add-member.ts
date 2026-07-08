@@ -4,31 +4,29 @@ import type { MemberFormData } from "@/features/projects-members/schemas/member-
 
 interface Props {
   projectId: string;
-
   data: MemberFormData;
 }
 
 export async function addMember({ projectId, data }: Props) {
-  const exists = await prisma.projectMember.findFirst({
+  const existing = await prisma.projectMember.findUnique({
     where: {
-      projectId,
-      userId: data.userId,
+      projectId_userId: {
+        projectId,
+        userId: data.userId,
+      },
     },
   });
 
-  if (exists) {
-    throw new Error("Member already exists in this project.");
+  if (existing) {
+    throw new Error("User is already a project member.");
   }
 
   return prisma.projectMember.create({
     data: {
       projectId,
-
       userId: data.userId,
-
       allocationPercentage: data.allocationPercentage,
     },
-
     include: {
       user: {
         select: {

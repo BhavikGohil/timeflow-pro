@@ -6,7 +6,10 @@ interface GetTaskOptions {
 }
 
 export async function getTask({ projectId, taskId }: GetTaskOptions) {
-  return prisma.task.findFirst({
+  console.log("Project ID:", projectId);
+  console.log("Task ID:", taskId);
+
+  const task = await prisma.task.findFirst({
     where: {
       id: taskId,
       projectId,
@@ -16,14 +19,17 @@ export async function getTask({ projectId, taskId }: GetTaskOptions) {
       assignedTo: {
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
+          avatarUrl: true,
         },
       },
       createdBy: {
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
         },
       },
@@ -33,6 +39,28 @@ export async function getTask({ projectId, taskId }: GetTaskOptions) {
           name: true,
         },
       },
+      comments: {
+        where: {
+          deletedAt: null,
+        },
+        orderBy: {
+          createdAt: "asc",
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              avatarUrl: true,
+            },
+          },
+        },
+      },
     },
   });
+
+  console.log("Task Found:", task);
+
+  return task;
 }
