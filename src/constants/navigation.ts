@@ -18,11 +18,33 @@ export const navigation: NavigationGroup[] = [
   {
     title: "Dashboard",
 
-    href: "/dashboard",
-
     icon: LayoutDashboard,
 
-    allowedRoles: Object.values(UserRole),
+    children: [
+      {
+        title: "Overview",
+
+        href: "/dashboard",
+
+        icon: LayoutDashboard,
+
+        allowedRoles: Object.values(UserRole),
+      },
+
+      {
+        title: "Projects",
+
+        href: "/dashboard/projects",
+
+        icon: FolderKanban,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+        ],
+      },
+    ],
   },
 
   {

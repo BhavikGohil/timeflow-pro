@@ -1,9 +1,4 @@
-import {
-  FolderKanban,
-  Users,
-  Clock3,
-  ClipboardList,
-} from "lucide-react";
+import { FolderKanban, Users, Clock3, ClipboardList } from "lucide-react";
 
 import { PageContainer } from "@/components/layout/page-container";
 
@@ -11,10 +6,7 @@ import { MetricCard } from "@/components/dashboard/metric-card";
 
 export default function DashboardPage() {
   return (
-    <PageContainer
-      title="Dashboard"
-      description="Company overview"
-    >
+    <PageContainer title="Dashboard" description="Company overview">
       <div
         className="
         grid
@@ -30,12 +22,7 @@ export default function DashboardPage() {
           trend="+12%"
         />
 
-        <MetricCard
-          title="Users"
-          value="245"
-          icon={Users}
-          trend="+5%"
-        />
+        <MetricCard title="Users" value="245" icon={Users} trend="+5%" />
 
         <MetricCard
           title="Tasks"
@@ -44,12 +31,7 @@ export default function DashboardPage() {
           trend="+9%"
         />
 
-        <MetricCard
-          title="Hours"
-          value="1420"
-          icon={Clock3}
-          trend="+21%"
-        />
+        <MetricCard title="Hours" value="1420" icon={Clock3} trend="+21%" />
       </div>
     </PageContainer>
   );

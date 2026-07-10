@@ -15,17 +15,10 @@ export function AppSidebar() {
 
       children:
         group.children?.filter((item) =>
-          hasAccess(
-            currentUser.role,
-            item.allowedRoles,
-          ),
+          hasAccess(currentUser.role, item.allowedRoles),
         ) ?? [],
     }))
-    .filter(
-      (group) =>
-        group.href ||
-        group.children.length > 0,
-    );
+    .filter((group) => group.href || group.children.length > 0);
 
   return (
     <aside
@@ -38,18 +31,13 @@ export function AppSidebar() {
     "
     >
       <div className="h-16 border-b flex items-center px-6">
-        <span className="font-bold">
-          TimeTrack Pro
-        </span>
+        <span className="font-bold">TimeTrack Pro</span>
       </div>
 
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-6">
           {filteredNavigation.map((group) => (
-            <div
-              key={group.title}
-              className="space-y-2"
-            >
+            <div key={group.title} className="space-y-2">
               <h4
                 className="
                 text-xs
