@@ -24,34 +24,35 @@ model Department {
 }
 
 model User {
-  id                  String             @id @default(cuid())
-  employeeCode        String             @unique
-  firstName           String
-  lastName            String
-  email               String             @unique
-  passwordHash        String
-  designation         String?
-  avatarUrl           String?
-  avatarFileName      String?
-  role                UserRole           @default(EMPLOYEE)
-  status              UserStatus         @default(ACTIVE)
-  departmentId        String?
-  createdAt           DateTime           @default(now())
-  updatedAt           DateTime           @updatedAt
-  deletedAt           DateTime?
-  createdBy           String?
-  updatedBy           String?
-  forcePasswordChange Boolean            @default(false)
-  activityLogs        activity_logs[]
-  projectMemberships  ProjectMember[]
-  uploadedAttachments TaskAttachment[]
-  taskComments        TaskComment[]
-  assignedTasks       Task[]             @relation("AssignedTasks")
-  createdTasks        Task[]             @relation("CreatedTasks")
-  loginHistory        UserLoginHistory[]
-  department          Department?        @relation(fields: [departmentId], references: [id])
-  taskActivities      TaskActivity[]
-  projectActivities   ProjectActivity[]  @relation("UserProjectActivities")
+  id                       String             @id @default(cuid())
+  employeeCode             String             @unique
+  firstName                String
+  lastName                 String
+  email                    String             @unique
+  passwordHash             String
+  designation              String?
+  avatarUrl                String?
+  avatarFileName           String?
+  role                     UserRole           @default(EMPLOYEE)
+  status                   UserStatus         @default(ACTIVE)
+  departmentId             String?
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+  deletedAt                DateTime?
+  createdBy                String?
+  updatedBy                String?
+  forcePasswordChange      Boolean            @default(false)
+  activityLogs             activity_logs[]
+  projectMemberships       ProjectMember[]
+  uploadedAttachments      TaskAttachment[]
+  taskComments             TaskComment[]
+  assignedTasks            Task[]             @relation("AssignedTasks")
+  createdTasks             Task[]             @relation("CreatedTasks")
+  loginHistory             UserLoginHistory[]
+  department               Department?        @relation(fields: [departmentId], references: [id])
+  taskActivities           TaskActivity[]
+  projectActivities        ProjectActivity[]  @relation("UserProjectActivities")
+  uploadedProjectDocuments ProjectDocument[]
 
   @@index([email])
   @@index([departmentId])
@@ -96,6 +97,7 @@ model Project {
 
   members    ProjectMember[]
   tasks      Task[]
+  documents  ProjectDocument[]
   activities ProjectActivity[] @relation("ProjectActivities")
 
   client Client? @relation(fields: [clientId], references: [id])
@@ -150,6 +152,33 @@ model ProjectActivity {
   @@index([entityType])
   @@index([createdAt])
   @@map("project_activities")
+}
+
+model ProjectDocument {
+  id String @id @default(cuid())
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  uploadedBy String
+  user       User   @relation(fields: [uploadedBy], references: [id])
+
+  fileName     String
+  originalName String
+
+  fileUrl  String
+  fileSize Int
+  mimeType String
+
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projectId])
+  @@index([uploadedBy])
+  @@index([deletedAt])
+  @@map("project_documents")
 }
 
 model Task {
@@ -328,30 +357,17 @@ enum ProjectStatus {
 enum ProjectActivityType {
   PROJECT_CREATED
   PROJECT_UPDATED
-  PROJECT_ARCHIVED
 
   TASK_CREATED
   TASK_UPDATED
   TASK_COMPLETED
-  TASK_DELETED
 
   MEMBER_ADDED
   MEMBER_REMOVED
 
-  COMMENT_ADDED
-
-  ATTACHMENT_ADDED
-
   DOCUMENT_UPLOADED
-
-  TIMESHEET_SUBMITTED
-  TIMESHEET_APPROVED
-
-  INVOICE_CREATED
-
-  REPORT_EXPORTED
+  DOCUMENT_DELETED
 }
-
 
 enum TaskStatus {
   TODO

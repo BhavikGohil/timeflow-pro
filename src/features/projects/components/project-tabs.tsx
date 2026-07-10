@@ -6,7 +6,7 @@ import type { Project } from "../types/project.type";
 
 import OverviewTab from "./tabs/overview-tab";
 import TasksTab from "./tabs/tasks-tab";
-import DocumentsTab from "./tabs/documents-tab";
+import DocumentsTab from "@/features/project-documents/components/documents-tab";
 import BudgetTab from "./tabs/budget-tab";
 
 import ProjectMembersTab from "@/features/projects-members/components/project-members-tab";
