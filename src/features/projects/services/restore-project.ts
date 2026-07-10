@@ -4,8 +4,8 @@ import type { Project } from "../types/project.type";
 
 import type { ApiResponse } from "@/types/api-response";
 
-export async function restoreProject(id: string) {
-  const response = await api.patch<ApiResponse<Project>>(`/projects/${id}`);
+export async function restoreProject(projectId: string) {
+  const response = await api.patch<ApiResponse<Project>>(`/projects/${projectId}`);
 
   if (!response.data.success) {
     throw new Error(response.data.message);

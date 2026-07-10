@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTask } from "@/features/tasks/hooks/use-task";
 import TaskCommentsCard from "@/features/task-comments/components/task-comments-card";
 import TaskAttachments from "./task-attachments";
+import { TaskActivitySection } from "@/features/task-activities/components/task-activity-section";
 
 interface Props {
   projectId: string;
@@ -109,6 +110,8 @@ export default function TaskOverview({ projectId, taskId }: Props) {
       <TaskAttachments taskId={taskId} />
 
       <TaskCommentsCard taskId={taskId} />
+
+      <TaskActivitySection projectId={projectId} taskId={taskId} />
     </div>
   );
 }

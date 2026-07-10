@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/prisma";
+import { createProjectActivity } from "../project-activities/create-project-activity";
+import { ProjectActivityType } from "@prisma/client";
 
 interface ArchiveProjectOptions {
   id: string;
@@ -30,16 +32,21 @@ export async function archiveProject({ id, userId }: ArchiveProjectOptions) {
       },
     });
 
-    await tx.activity_logs.create({
-      data: {
+    await createProjectActivity(
+      {
+        projectId: project.id,
+        userId,
+        type: ProjectActivityType.PROJECT_ARCHIVED,
         entityType: "PROJECT",
-        entityId: id,
-        action: "PROJECT_ARCHIVED",
-        description: `Project "${project.name}" archived.`,
-        performedBy: userId,
+        entityId: project.id,
+        title: "Project archived",
+        description: `Archived project "${project.name}"`,
       },
-    });
+      tx
+    );
 
     return archivedProject;
   });
 }
+
+     

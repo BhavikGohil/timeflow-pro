@@ -1,36 +1,77 @@
-import path from "path";
+import { ProjectActivityType } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
-import { saveFile } from "@/lib/file-storage/save-file";
+
+import { createProjectActivity } from "@/server/services/project-activities/create-project-activity";
 
 interface Props {
-  taskId: string;
-  file: File;
+  checklistId: string;
+  userId: string;
+  title?: string;
+  completed?: boolean;
 }
 
-export async function uploadTaskAttachment({
-  taskId,
-  file,
+export async function updateTaskChecklist({
+  checklistId,
+  userId,
+  title,
+  completed,
 }: Props) {
-  const directory = path.join(
-    process.cwd(),
-    "public",
-    "uploads",
-    "tasks",
-    taskId,
-  );
+  return prisma.$transaction(async (tx) => {
+    const checklist = await tx.taskChecklist.findUnique({
+      where: {
+        id: checklistId,
+      },
+      include: {
+        task: {
+          select: {
+            id: true,
+            name: true,
+            projectId: true,
+          },
+        },
+      },
+    });
 
-  const fileName = await saveFile({
-    file,
-    directory,
-  });
+    if (!checklist) {
+      throw new Error("Checklist item not found.");
+    }
 
-  return prisma.taskAttachment.create({
-    data: {
-      taskId,
-      fileName,
-      fileUrl: `/uploads/tasks/${taskId}/${fileName}`,
-      fileSize: file.size,
-    },
+    const updatedChecklist = await tx.taskChecklist.update({
+      where: {
+        id: checklistId,
+      },
+      data: {
+        ...(title !== undefined && {
+          title,
+        }),
+
+        ...(completed !== undefined && {
+          completed,
+          completedAt: completed ? new Date() : null,
+        }),
+      },
+    });
+
+    if (completed !== undefined && completed !== checklist.completed) {
+      await createProjectActivity(
+        {
+          projectId: checklist.task.projectId,
+          userId,
+          type: ProjectActivityType.TASK_UPDATED,
+          entityType: "CHECKLIST",
+          entityId: checklist.id,
+          title: completed ? "Checklist completed" : "Checklist reopened",
+          description: `"${checklist.title}" in task "${checklist.task.name}"`,
+          metadata: {
+            taskId: checklist.task.id,
+            checklistId: checklist.id,
+          },
+        },
+        tx,
+      );
+    }
+
+    return updatedChecklist;
   });
 }

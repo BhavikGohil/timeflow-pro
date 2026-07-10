@@ -2,6 +2,10 @@ import { prisma } from "@/lib/prisma";
 
 import type { CreateProjectInput } from "@/features/projects/schemas/project.schema";
 
+import { createProjectActivity } from "@/server/services/project-activities/create-project-activity";
+
+import { ProjectActivityType } from "@prisma/client";
+
 interface CreateProjectOptions {
   data: CreateProjectInput;
   userId: string;
@@ -63,7 +67,7 @@ export async function createProject({ data, userId }: CreateProjectOptions) {
 
         estimatedHours: data.estimatedHours ?? null,
 
-        budget: data.budget == null ? null : data.budget,
+        budget: data.budget ?? null,
 
         isBillable: data.isBillable,
 
@@ -79,7 +83,6 @@ export async function createProject({ data, userId }: CreateProjectOptions) {
             name: true,
           },
         },
-
         _count: {
           select: {
             tasks: true,
@@ -89,15 +92,18 @@ export async function createProject({ data, userId }: CreateProjectOptions) {
       },
     });
 
-    await tx.activity_logs.create({
-      data: {
+    await createProjectActivity(
+      {
+        projectId: project.id,
+        userId,
+        type: ProjectActivityType.PROJECT_CREATED,
         entityType: "PROJECT",
         entityId: project.id,
-        action: "PROJECT_CREATED",
-        description: `Project "${project.name}" created.`,
-        performedBy: userId,
+        title: "Project created",
+        description: `Created project "${project.name}"`,
       },
-    });
+      tx,
+    );
 
     return project;
   });

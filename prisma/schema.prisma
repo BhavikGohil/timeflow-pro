@@ -50,6 +50,8 @@ model User {
   createdTasks        Task[]             @relation("CreatedTasks")
   loginHistory        UserLoginHistory[]
   department          Department?        @relation(fields: [departmentId], references: [id])
+  taskActivities      TaskActivity[]
+  projectActivities   ProjectActivity[]  @relation("UserProjectActivities")
 
   @@index([email])
   @@index([departmentId])
@@ -77,23 +79,26 @@ model Client {
 }
 
 model Project {
-  id             String          @id @default(cuid())
-  projectCode    String          @unique
+  id             String        @id @default(cuid())
+  projectCode    String        @unique
   name           String
   description    String?
   clientId       String?
   estimatedHours Int?
-  budget         Decimal?        @db.Decimal(12, 2)
-  isBillable     Boolean         @default(true)
-  status         ProjectStatus   @default(ACTIVE)
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  budget         Decimal?      @db.Decimal(12, 2)
+  isBillable     Boolean       @default(true)
+  status         ProjectStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
   deletedAt      DateTime?
   createdBy      String?
   updatedBy      String?
-  members        ProjectMember[]
-  client         Client?         @relation(fields: [clientId], references: [id])
-  tasks          Task[]
+
+  members    ProjectMember[]
+  tasks      Task[]
+  activities ProjectActivity[] @relation("ProjectActivities")
+
+  client Client? @relation(fields: [clientId], references: [id])
 
   @@index([clientId])
   @@index([status])
@@ -115,6 +120,36 @@ model ProjectMember {
   @@index([projectId])
   @@index([userId])
   @@map("project_members")
+}
+
+model ProjectActivity {
+  id String @id @default(cuid())
+
+  projectId String
+  userId    String
+
+  type ProjectActivityType
+
+  entityType String
+  entityId   String?
+
+  title       String
+  description String?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  project Project @relation("ProjectActivities", fields: [projectId], references: [id], onDelete: Cascade)
+
+  user User @relation("UserProjectActivities", fields: [userId], references: [id])
+
+  @@index([projectId, createdAt])
+  @@index([userId])
+  @@index([type])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("project_activities")
 }
 
 model Task {
@@ -194,18 +229,28 @@ model TaskAttachment {
 }
 
 model TaskActivity {
-  id        String   @id @default(cuid())
-  taskId    String
-  userId    String?
-  action    String
-  metadata  Json?
-  createdAt DateTime @default(now())
-  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  id String @id @default(cuid())
 
-  @@index([taskId])
+  taskId String
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type TaskActivityType
+
+  field String?
+
+  oldValue String? @db.Text
+  newValue String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
   @@index([userId])
+  @@index([type])
   @@index([createdAt])
-  @@map("task_activity")
+  @@map("task_activities")
 }
 
 model TaskChecklist {
@@ -280,6 +325,34 @@ enum ProjectStatus {
   ARCHIVED
 }
 
+enum ProjectActivityType {
+  PROJECT_CREATED
+  PROJECT_UPDATED
+  PROJECT_ARCHIVED
+
+  TASK_CREATED
+  TASK_UPDATED
+  TASK_COMPLETED
+  TASK_DELETED
+
+  MEMBER_ADDED
+  MEMBER_REMOVED
+
+  COMMENT_ADDED
+
+  ATTACHMENT_ADDED
+
+  DOCUMENT_UPLOADED
+
+  TIMESHEET_SUBMITTED
+  TIMESHEET_APPROVED
+
+  INVOICE_CREATED
+
+  REPORT_EXPORTED
+}
+
+
 enum TaskStatus {
   TODO
   IN_PROGRESS
@@ -294,4 +367,24 @@ enum TaskPriority {
   MEDIUM
   HIGH
   CRITICAL
+}
+
+enum TaskActivityType {
+  CREATED
+
+  TITLE_CHANGED
+  DESCRIPTION_CHANGED
+  STATUS_CHANGED
+  PRIORITY_CHANGED
+  DUE_DATE_CHANGED
+
+  ASSIGNEE_ADDED
+  ASSIGNEE_REMOVED
+
+  COMMENT_ADDED
+  COMMENT_UPDATED
+  COMMENT_DELETED
+
+  ATTACHMENT_ADDED
+  ATTACHMENT_DELETED
 }

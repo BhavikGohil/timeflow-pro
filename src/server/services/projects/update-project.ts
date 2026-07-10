@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
 import type { UpdateProjectInput } from "@/features/projects/schemas/project.schema";
+import { ProjectActivityType } from "@prisma/client";
+import { createProjectActivity } from "../project-activities/create-project-activity";
 
 interface UpdateProjectOptions {
   id: string;
@@ -128,15 +130,18 @@ export async function updateProject({
       },
     });
 
-    await tx.activity_logs.create({
-      data: {
+    await createProjectActivity(
+      {
+        projectId: project.id,
+        userId,
+        type: ProjectActivityType.PROJECT_UPDATED,
         entityType: "PROJECT",
         entityId: project.id,
-        action: "PROJECT_UPDATED",
-        description: `Project "${project.name}" updated.`,
-        performedBy: userId,
+        title: "Project updated",
+        description: `Updated project "${project.name}"`,
       },
-    });
+      tx,
+    );
 
     return project;
   });

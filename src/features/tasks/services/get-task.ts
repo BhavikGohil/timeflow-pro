@@ -8,7 +8,6 @@ interface Props {
   projectId: string;
   taskId: string;
 }
-
 export async function getTask({ projectId, taskId }: Props) {
   const response = await api.get<ApiResponse<Task>>(
     `/projects/${projectId}/tasks/${taskId}`,

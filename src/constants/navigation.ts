@@ -22,9 +22,7 @@ export const navigation: NavigationGroup[] = [
 
     icon: LayoutDashboard,
 
-    allowedRoles: Object.values(
-      UserRole,
-    ),
+    allowedRoles: Object.values(UserRole),
   },
 
   {
@@ -53,13 +51,31 @@ export const navigation: NavigationGroup[] = [
 
         icon: Building2,
 
-        allowedRoles: [
-          UserRole.ADMIN,
-        ],
+        allowedRoles: [UserRole.ADMIN],
       },
     ],
   },
 
+  {
+    title: "CRM",
+
+    children: [
+      {
+        title: "Clients",
+
+        href: "/clients",
+
+        icon: FolderKanban,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+          UserRole.EMPLOYEE,
+        ],
+      },
+    ],
+  },
   {
     title: "Projects",
 
@@ -107,9 +123,7 @@ export const navigation: NavigationGroup[] = [
 
         icon: Clock,
 
-        allowedRoles: Object.values(
-          UserRole,
-        ),
+        allowedRoles: Object.values(UserRole),
       },
 
       {
@@ -134,10 +148,7 @@ export const navigation: NavigationGroup[] = [
 
         icon: Receipt,
 
-        allowedRoles: [
-          UserRole.ADMIN,
-          UserRole.FINANCE_MANAGER,
-        ],
+        allowedRoles: [UserRole.ADMIN, UserRole.FINANCE_MANAGER],
       },
     ],
   },
@@ -149,8 +160,6 @@ export const navigation: NavigationGroup[] = [
 
     icon: Settings,
 
-    allowedRoles: [
-      UserRole.ADMIN,
-    ],
+    allowedRoles: [UserRole.ADMIN],
   },
 ];
