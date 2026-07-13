@@ -5,7 +5,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { getMembers } from "@/server/services/project-members/get-members";
 import { addMember } from "@/server/services/project-members/add-member";
 
-import { memberSchema } from "@/features/projects-members/schemas/member-schema";
+import { memberSchema } from "@/features/projects/members/schemas/member-schema";
 import { authOptions } from "@/auth";
 import { getServerSession } from "next-auth";
 

@@ -5,8 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
 
-import { ProjectActivityList } from "@/features/project-activities/components/project-activity-list";
-import { getProjectActivities } from "@/features/project-activities/services/get-project-activities";
+import { ProjectActivityList } from "@/features/projects/activities/components/project-activity-list";
+import { getProjectActivities } from "@/features/projects/activities/services/get-project-activities";
 
 interface Props {
   projectId: string;

@@ -1,10 +1,10 @@
-import { DashboardHeader } from "@/features/dashboard-projects/components/dashboard-header";
-import { OverviewCards } from "@/features/dashboard-projects/components/overview-cards";
-import { ProgressChartCard } from "@/features/dashboard-projects/components/progress-chart-card";
-import { RecentActivities } from "@/features/dashboard-projects/components/recent-activities";
-import { TaskStatusChart } from "@/features/dashboard-projects/components/task-status-chart";
-import { TeamSummary } from "@/features/dashboard-projects/components/team-summary";
-import { UpcomingDeadlines } from "@/features/dashboard-projects/components/upcoming-deadlines";
+import { DashboardHeader } from "@/features/projects/dashboard/components/dashboard-header";
+import { OverviewCards } from "@/features/projects/dashboard/components/overview-cards";
+import { ProgressChartCard } from "@/features/projects/dashboard/components/progress-chart-card";
+import { RecentActivities } from "@/features/projects/dashboard/components/recent-activities";
+import { TaskStatusChart } from "@/features/projects/dashboard/components/task-status-chart";
+import { TeamSummary } from "@/features/projects/dashboard/components/team-summary";
+import { UpcomingDeadlines } from "@/features/projects/dashboard/components/upcoming-deadlines";
 
 
 export default function ProjectDashboardPage() {

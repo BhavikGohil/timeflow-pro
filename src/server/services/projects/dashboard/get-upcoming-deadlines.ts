@@ -1,4 +1,4 @@
-import { UpcomingDeadlinesResponse } from "@/features/dashboard-projects/types/upcoming-deadlines.type";
+import { UpcomingDeadlinesResponse } from "@/features/projects/dashboard/types/upcoming-deadlines.type";
 import { prisma } from "@/lib/prisma";
 
 export async function getUpcomingDeadlines(): Promise<UpcomingDeadlinesResponse> {

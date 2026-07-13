@@ -1,13 +1,14 @@
 import { PageContainer } from "@/components/layout/page-container";
-import { ProjectActivityList } from "@/features/projects/activity/components/project-activity-list";
 
-export default function ProjectActivityPage() {
+import { CompletionTrendChart } from "@/features/projects/analytics/components/completion-trend-chart";
+
+export default function ProjectAnalyticsPage() {
   return (
     <PageContainer
-      title="Project Activity"
-      description="Track all project and task activities"
+      title="Project Analytics"
+      description="Analyze project progress, team productivity, and performance metrics."
     >
-      <ProjectActivityList />
+      <CompletionTrendChart />
     </PageContainer>
   );
 }

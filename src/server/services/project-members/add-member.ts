@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 import { ProjectActivityType } from "@prisma/client";
 
-import type { MemberFormData } from "@/features/projects-members/schemas/member-schema";
+import type { MemberFormData } from "@/features/projects/members/schemas/member-schema";
 
 import { createProjectActivity } from "@/server/services/project-activities/create-project-activity";
 

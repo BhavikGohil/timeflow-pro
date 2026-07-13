@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 
 import { useTasks } from "@/features/tasks/hooks/use-tasks";
-import { useMembers } from "@/features/projects-members/hooks/use-members";
+import { useMembers } from "@/features/projects/members/hooks/use-members";
 
 import TaskTable from "@/features/tasks/components/task-table";
 import CreateTaskDialog from "@/features/tasks/components/create-task-dialog";

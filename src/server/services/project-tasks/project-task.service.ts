@@ -6,7 +6,7 @@ import {
   CreateProjectTaskInput,
   TaskFilters,
   UpdateProjectTaskInput,
-} from "@/features/project-tasks/types/task.type";
+} from "@/features/projects/tasks/types/task.type";
 
 export async function getProjectTasks(projectId: string, filters: TaskFilters) {
   const page = filters.page ?? 1;

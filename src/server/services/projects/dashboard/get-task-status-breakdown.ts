@@ -1,6 +1,6 @@
 import { TaskStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { TaskStatusResponse } from "@/features/dashboard-projects/types/task-status.type";
+import { TaskStatusResponse } from "@/features/projects/dashboard/types/task-status.type";
 
 
 export async function getTaskStatusBreakdown(): Promise<TaskStatusResponse> {

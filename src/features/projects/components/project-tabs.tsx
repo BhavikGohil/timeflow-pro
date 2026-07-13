@@ -6,10 +6,10 @@ import type { Project } from "../types/project.type";
 
 import OverviewTab from "./tabs/overview-tab";
 import TasksTab from "./tabs/tasks-tab";
-import DocumentsTab from "@/features/project-documents/components/documents-tab";
+import DocumentsTab from "@/features/projects/documents/components/documents-tab";
 import BudgetTab from "./tabs/budget-tab";
 
-import ProjectMembersTab from "@/features/projects-members/components/project-members-tab";
+import ProjectMembersTab from "@/features/projects/members/components/project-members-tab";
 import ActivityTab from "./tabs/activity-tab";
 
 interface Props {

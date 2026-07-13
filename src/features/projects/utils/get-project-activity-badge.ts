@@ -1,4 +1,4 @@
-import { activityConfig } from "@/features/project-activities/config/activity-config";
+import { activityConfig } from "@/features/projects/activities/config/activity-config";
 
 
 export function getProjectActivityBadge(type: string) {

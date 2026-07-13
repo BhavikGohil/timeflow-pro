@@ -1,6 +1,6 @@
 import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { TeamSummaryResponse } from "@/features/dashboard-projects/schemas/team-summary.schema";
+import { TeamSummaryResponse } from "@/features/projects/dashboard/schemas/team-summary.schema";
 
 
 export async function getTeamSummary(): Promise<TeamSummaryResponse> {

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-import { UpdateProjectTaskInput } from "@/features/project-tasks/types/task.type";
+import { UpdateProjectTaskInput } from "@/features/projects/tasks/types/task.type";
 
 interface UpdateTaskOptions {
   projectId: string;

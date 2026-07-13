@@ -1,4 +1,4 @@
-import { TimelineOverviewResponse } from "@/features/dashboard-projects/types/timeline-overview.type";
+import { TimelineOverviewResponse } from "@/features/projects/dashboard/types/timeline-overview.type";
 import { prisma } from "@/lib/prisma";
 
 export async function getTimelineOverview(): Promise<TimelineOverviewResponse> {
