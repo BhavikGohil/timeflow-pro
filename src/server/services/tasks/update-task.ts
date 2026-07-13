@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import type { TaskFormData } from "@/features/tasks/schemas/task-schema";
 import { createTaskActivity } from "@/server/services/task-activities/create-task-activity";
 import { ProjectActivityType, TaskActivityType } from "@prisma/client";
-import { createProjectActivity } from "../project-activities/create-project-activity";
+import { createProjectActivity } from "../projects/activities/create-project-activity";
 
 interface Props {
   taskId: string;

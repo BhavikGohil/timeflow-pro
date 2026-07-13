@@ -1,19 +1,23 @@
+import { calculateSummary } from "./calculate-summary";
+import { getCompletionTrends } from "./get-completion-trends";
+import { getHoursTracking } from "./get-hours-tracking";
+import { getTaskVelocity } from "./get-task-velocity";
+import { getTeamPerformance } from "./get-team-performance";
+import { getWorkloadDistribution } from "./get-workload-distribution";
+
 export async function getProjectAnalytics() {
-  const today = new Date();
-
-  const completionTrend = Array.from({ length: 30 }, (_, index) => {
-    const date = new Date(today);
-
-    date.setDate(today.getDate() - (29 - index));
-
-    return {
-      date: date.toISOString().split("T")[0],
-      createdTasks: Math.floor(Math.random() * 8) + 2,
-      completedTasks: Math.floor(Math.random() * 8) + 1,
-    };
-  });
+  const completionTrend = await getCompletionTrends();
+  const velocity = await getTaskVelocity();
+  const teamPerformance = await getTeamPerformance();
+  const workloadDistribution = await getWorkloadDistribution();
+  const hoursTracking = await getHoursTracking();
 
   return {
+    summary: calculateSummary(completionTrend),
     completionTrend,
+    velocity,
+    teamPerformance,
+    workloadDistribution,
+    hoursTracking,
   };
 }

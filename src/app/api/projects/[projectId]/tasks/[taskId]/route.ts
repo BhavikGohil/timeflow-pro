@@ -5,7 +5,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { updateTask } from "@/server/services/tasks/update-task";
 import { deleteTask } from "@/server/services/tasks/delete-task";
 import { taskSchema } from "@/features/tasks/schemas/task-schema";
-import { getTask } from "@/server/services/project-tasks/get-task";
+import { getTask } from "@/server/services/projects/tasks/get-task";
 import { authOptions } from "@/auth";
 
 interface RouteContext {

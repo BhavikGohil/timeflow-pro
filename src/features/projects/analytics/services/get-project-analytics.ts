@@ -1,10 +1,15 @@
-import type { ProjectAnalyticsResponse } from "../types/analytics.type";
 import { api } from "@/lib/api";
+import type { ProjectAnalyticsResponse } from "../types/analytics.type";
+import { ApiResponse } from "@/types/api-response";
 
 export async function getProjectAnalytics() {
-  const { data } = await api.get<ProjectAnalyticsResponse>(
+  const response = await api.get<ApiResponse<ProjectAnalyticsResponse>>(
     "/projects/analytics",
   );
 
-  return data;
+  if (!response.data.success) {
+    throw new Error(response.data.message);
+  }
+
+  return response.data.data;
 }

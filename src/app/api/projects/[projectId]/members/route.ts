@@ -2,8 +2,8 @@ import { NextRequest } from "next/server";
 
 import { apiError, apiSuccess } from "@/lib/api-response";
 
-import { getMembers } from "@/server/services/project-members/get-members";
-import { addMember } from "@/server/services/project-members/add-member";
+import { getMembers } from "@/server/services/projects/members/get-members";
+import { addMember } from "@/server/services/projects/members/add-member";
 
 import { memberSchema } from "@/features/projects/members/schemas/member-schema";
 import { authOptions } from "@/auth";

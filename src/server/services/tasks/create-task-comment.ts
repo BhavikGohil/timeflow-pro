@@ -2,7 +2,7 @@ import { ProjectActivityType } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
 
-import { createProjectActivity } from "@/server/services/project-activities/create-project-activity";
+import { createProjectActivity } from "@/server/services/projects/activities/create-project-activity";
 
 interface Props {
   taskId: string;

@@ -3,8 +3,8 @@ import { NextRequest } from "next/server";
 import { apiError, apiSuccess } from "@/lib/api-response";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 
-import { getProjectDocuments } from "@/server/services/project-documents/get-project-documents";
-import { uploadProjectDocument } from "@/server/services/project-documents/upload-project-document";
+import { getProjectDocuments } from "@/server/services/projects/documents/get-project-documents";
+import { uploadProjectDocument } from "@/server/services/projects/documents/upload-project-document";
 
 interface RouteContext {
   params: Promise<{

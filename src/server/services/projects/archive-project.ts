@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { createProjectActivity } from "../project-activities/create-project-activity";
+import { createProjectActivity } from "./activities/create-project-activity";
 import { ProjectActivityType } from "@prisma/client";
 
 interface ArchiveProjectOptions {

@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 import type { CreateProjectInput } from "@/features/projects/schemas/project.schema";
 
-import { createProjectActivity } from "@/server/services/project-activities/create-project-activity";
+import { createProjectActivity } from "@/server/services/projects/activities/create-project-activity";
 
 import { ProjectActivityType } from "@prisma/client";
 

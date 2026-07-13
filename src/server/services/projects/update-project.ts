@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 import type { UpdateProjectInput } from "@/features/projects/schemas/project.schema";
 import { ProjectActivityType } from "@prisma/client";
-import { createProjectActivity } from "../project-activities/create-project-activity";
+import { createProjectActivity } from "./activities/create-project-activity";
 
 interface UpdateProjectOptions {
   id: string;

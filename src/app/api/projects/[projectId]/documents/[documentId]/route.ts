@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { apiError, apiSuccess } from "@/lib/api-response";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 
-import { deleteProjectDocument } from "@/server/services/project-documents/delete-project-document";
+import { deleteProjectDocument } from "@/server/services/projects/documents/delete-project-document";
 
 interface RouteContext {
   params: Promise<{

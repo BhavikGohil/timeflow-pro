@@ -2,8 +2,8 @@ import { NextRequest } from "next/server";
 
 import { apiError, apiSuccess } from "@/lib/api-response";
 
-import { updateAllocation } from "@/server/services/project-members/update-allocation";
-import { removeMember } from "@/server/services/project-members/remove-member";
+import { updateAllocation } from "@/server/services/projects/members/update-allocation";
+import { removeMember } from "@/server/services/projects/members/remove-member";
 
 import { memberSchema } from "@/features/projects/members/schemas/member-schema";
 import { authOptions } from "@/auth";

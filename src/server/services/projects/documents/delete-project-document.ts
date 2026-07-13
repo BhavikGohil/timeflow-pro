@@ -2,7 +2,7 @@ import { ProjectActivityType } from "@prisma/client";
 
 import { deleteFile } from "@/lib/file-storage/delete-file";
 import { prisma } from "@/lib/prisma";
-import { createProjectActivity } from "../project-activities/create-project-activity";
+import { createProjectActivity } from "../activities/create-project-activity";
 
 interface Props {
   projectId: string;

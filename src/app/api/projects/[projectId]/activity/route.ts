@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 
 import { apiError, apiSuccess } from "@/lib/api-response";
-import { getProjectActivities } from "@/server/services/project-activities/get-project-activities";
+import { getProjectActivities } from "@/server/services/projects/activities/get-project-activities";
 
 interface RouteContext {
   params: Promise<{
