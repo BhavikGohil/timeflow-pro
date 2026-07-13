@@ -1,6 +1,5 @@
+import { RecentActivityResponse } from "@/features/dashboard-projects/types/recent-activity.type";
 import { prisma } from "@/lib/prisma";
-
-import type { RecentActivityResponse } from "@/features/projects/dashboard/types/recent-activity.type";
 
 export async function getRecentActivities(): Promise<RecentActivityResponse> {
   const [projectActivities, taskActivities] = await Promise.all([

@@ -1,6 +1,5 @@
+import { TimelineOverviewResponse } from "@/features/dashboard-projects/types/timeline-overview.type";
 import { prisma } from "@/lib/prisma";
-
-import type { TimelineOverviewResponse } from "@/features/projects/dashboard/types/timeline-overview.type";
 
 export async function getTimelineOverview(): Promise<TimelineOverviewResponse> {
   const today = new Date();

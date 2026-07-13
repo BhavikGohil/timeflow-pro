@@ -1,6 +1,5 @@
+import { UpcomingDeadlinesResponse } from "@/features/dashboard-projects/types/upcoming-deadlines.type";
 import { prisma } from "@/lib/prisma";
-
-import type { UpcomingDeadlinesResponse } from "@/features/projects/dashboard/types/upcoming-deadlines.type";
 
 export async function getUpcomingDeadlines(): Promise<UpcomingDeadlinesResponse> {
   const today = new Date();

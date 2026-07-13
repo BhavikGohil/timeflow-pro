@@ -1,6 +1,7 @@
 import { ProjectStatus, TaskStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { ProjectDashboardSummary } from "@/features/projects/dashboard/schemas/dashboard.schema";
+import { ProjectDashboardSummary } from "@/features/dashboard-projects/types/dashboard.type";
+
 
 export async function getProjectDashboard(): Promise<ProjectDashboardSummary> {
   const [

@@ -1,8 +1,6 @@
 import { TaskStatus } from "@prisma/client";
-
 import { prisma } from "@/lib/prisma";
-
-import type { TaskStatusChartResponse } from "@/features/projects/dashboard/types/task-status-chart.type";
+import { TaskStatusChartResponse } from "@/features/dashboard-projects/types/task-status-chart.type";
 
 export async function getTaskStatusChart(): Promise<TaskStatusChartResponse> {
   const now = new Date();

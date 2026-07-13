@@ -1,9 +1,5 @@
+import { ProjectProgressChartItem, ProjectProgressChartResponse } from "@/features/dashboard-projects/types/progress-chart.type";
 import { prisma } from "@/lib/prisma";
-
-import type {
-  ProjectProgressChartItem,
-  ProjectProgressChartResponse,
-} from "@/features/projects/dashboard/types/progress-chart.type";
 
 export async function getProjectProgressChart(): Promise<ProjectProgressChartResponse> {
   const today = new Date();
