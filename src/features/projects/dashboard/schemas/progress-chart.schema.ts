@@ -2,9 +2,7 @@ import { z } from "zod";
 
 export const projectProgressChartItemSchema = z.object({
   month: z.string(),
-
   createdProjects: z.number(),
-
   completedProjects: z.number(),
 });
 
