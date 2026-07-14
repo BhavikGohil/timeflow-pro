@@ -14,7 +14,7 @@ export function ProjectActivityItem({ activity }: Props) {
       <Avatar>
         <AvatarImage src={activity.userAvatarUrl ?? undefined} />
 
-        <AvatarFallback>{activity.userName.charAt(0)}</AvatarFallback>
+        <AvatarFallback>{activity.userName}</AvatarFallback>
       </Avatar>
 
       <div className="flex-1">

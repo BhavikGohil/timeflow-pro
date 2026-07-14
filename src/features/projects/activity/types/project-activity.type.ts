@@ -1,11 +1,9 @@
-import { ProjectActivityType, TaskActivityType } from "@prisma/client";
+import { ProjectActivityType } from "@prisma/client";
 
 export interface ProjectActivityItem {
   id: string;
 
-  type: "PROJECT" | "TASK";
-
-  action: ProjectActivityType | TaskActivityType;
+  type: ProjectActivityType;
 
   title: string;
 

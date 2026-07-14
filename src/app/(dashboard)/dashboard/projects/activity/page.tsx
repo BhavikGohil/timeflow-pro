@@ -1,25 +1,20 @@
 import { PageContainer } from "@/components/layout/page-container";
-import { AnalyticsHeader } from "@/features/projects/analytics/components/analytics-header";
-import { AnalyticsOverview } from "@/features/projects/analytics/components/analytics-overview";
-import { AnalyticsSection } from "@/features/projects/analytics/components/analytics-section";
-import { CompletionTrendChart } from "@/features/projects/analytics/components/completion-trend-chart";
+import { ProjectActivityTimeline } from "@/features/projects/activity/components/project-activity-timeline";
 
-export default function ProjectAnalyticsPage() {
+import { ProjectNavTabs } from "@/features/projects/navigation/components/project-nav-tabs";
+
+
+export default function ProjectActivityPage() {
   return (
-   <PageContainer
-  title="Project Analytics"
-  description="Analyze project progress and team performance."
->
-  <AnalyticsSection>
-    <AnalyticsHeader
-      title="Overview"
-      description="Key performance indicators for all projects."
-    />
+    <PageContainer
+      title="Project Activity"
+      description="Track recent project updates, changes, and user actions."
+    >
+      <div className="space-y-6">
+        <ProjectNavTabs />
 
-    <AnalyticsOverview />
-
-    <CompletionTrendChart />
-  </AnalyticsSection>
-</PageContainer>
+        <ProjectActivityTimeline />
+      </div>
+    </PageContainer>
   );
 }

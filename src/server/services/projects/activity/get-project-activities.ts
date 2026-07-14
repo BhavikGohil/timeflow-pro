@@ -26,7 +26,26 @@ export async function getProjectActivities() {
   });
 
   return {
-    activities,
+    activities: activities.map((activity) => ({
+      id: activity.id,
+      type: activity.type,
+      // action: activity.action,
+      title: activity.title,
+      description: activity.description,
+
+      projectId: activity.project.id,
+      projectName: activity.project.name,
+
+      userId: activity.user?.id ?? "",
+
+      userName: activity.user
+        ? `${activity.user.firstName} ${activity.user.lastName}`.trim()
+        : "Unknown User",
+
+      userAvatarUrl: activity.user?.avatarUrl ?? null,
+
+      createdAt: activity.createdAt,
+    })),
 
     total: activities.length,
   };

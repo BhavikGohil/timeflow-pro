@@ -1,8 +1,10 @@
 import { PageContainer } from "@/components/layout/page-container";
+
 import { AnalyticsOverview } from "@/features/projects/analytics/components/analytics-overview";
 import { CompletionTrendChart } from "@/features/projects/analytics/components/completion-trend-chart";
 import { TaskVelocityChart } from "@/features/projects/analytics/components/task-velocity-chart";
 import { TeamPerformanceChart } from "@/features/projects/analytics/components/team-performance-chart";
+import { TeamSummary } from "@/features/projects/dashboard/components/team-summary";
 
 export default function ProjectAnalyticsPage() {
   return (
@@ -13,11 +15,17 @@ export default function ProjectAnalyticsPage() {
       <div className="space-y-6">
         <AnalyticsOverview />
 
-        <CompletionTrendChart />
+        <div className="grid gap-6 xl:grid-cols-2">
+          <CompletionTrendChart />
 
-        <TaskVelocityChart />
+          <TaskVelocityChart />
+        </div>
 
-        <TeamPerformanceChart />
+        <div className="grid gap-6 xl:grid-cols-2">
+          <TeamPerformanceChart />
+
+          <TeamSummary />
+        </div>
       </div>
     </PageContainer>
   );

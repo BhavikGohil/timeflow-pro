@@ -205,16 +205,21 @@ model Task {
   attachments    TaskAttachment[]
   checklists     TaskChecklist[]
   comments       TaskComment[]
-  assignedTo     User?            @relation("AssignedTasks", fields: [assignedToId], references: [id])
-  createdBy      User?            @relation("CreatedTasks", fields: [createdById], references: [id])
-  project        Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  isMilestone    Boolean          @default(false)
+  milestoneOrder Int?
+
+  assignedTo User?   @relation("AssignedTasks", fields: [assignedToId], references: [id])
+  createdBy  User?   @relation("CreatedTasks", fields: [createdById], references: [id])
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@index([projectId])
+  @@index([projectId, isMilestone])
   @@index([assignedToId])
   @@index([status])
   @@index([priority])
   @@index([dueDate])
   @@index([displayOrder])
+  @@index([isMilestone])
   @@index([deletedAt])
   @@map("tasks")
 }

@@ -3,14 +3,15 @@ import { OverviewCards } from "@/features/projects/dashboard/components/overview
 import { ProgressChartCard } from "@/features/projects/dashboard/components/progress-chart-card";
 import { RecentActivities } from "@/features/projects/dashboard/components/recent-activities";
 import { TaskStatusChart } from "@/features/projects/dashboard/components/task-status-chart";
-import { TeamSummary } from "@/features/projects/dashboard/components/team-summary";
 import { UpcomingDeadlines } from "@/features/projects/dashboard/components/upcoming-deadlines";
-
+import { ProjectNavTabs } from "@/features/projects/navigation/components/project-nav-tabs";
 
 export default function ProjectDashboardPage() {
   return (
     <div className="space-y-6">
       <DashboardHeader />
+
+      <ProjectNavTabs />
 
       <OverviewCards />
 
@@ -20,11 +21,7 @@ export default function ProjectDashboardPage() {
         <TaskStatusChart />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <UpcomingDeadlines />
-
-        <TeamSummary />
-      </div>
+      <UpcomingDeadlines />
 
       <RecentActivities />
     </div>
