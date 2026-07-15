@@ -17,13 +17,12 @@ export default function ProjectDashboardPage() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ProgressChartCard />
-
         <TaskStatusChart />
       </div>
-
-      <UpcomingDeadlines />
-
-      <RecentActivities />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <UpcomingDeadlines />
+        <RecentActivities />
+      </div>
     </div>
   );
 }

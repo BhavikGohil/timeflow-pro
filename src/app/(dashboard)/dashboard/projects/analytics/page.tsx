@@ -5,6 +5,7 @@ import { CompletionTrendChart } from "@/features/projects/analytics/components/c
 import { TaskVelocityChart } from "@/features/projects/analytics/components/task-velocity-chart";
 import { TeamPerformanceChart } from "@/features/projects/analytics/components/team-performance-chart";
 import { TeamSummary } from "@/features/projects/dashboard/components/team-summary";
+import { ProjectNavTabs } from "@/features/projects/navigation/components/project-nav-tabs";
 
 export default function ProjectAnalyticsPage() {
   return (
@@ -13,6 +14,8 @@ export default function ProjectAnalyticsPage() {
       description="Analyze project progress and team performance."
     >
       <div className="space-y-6">
+        <ProjectNavTabs />
+
         <AnalyticsOverview />
 
         <div className="grid gap-6 xl:grid-cols-2">
