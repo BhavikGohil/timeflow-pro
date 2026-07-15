@@ -20,7 +20,7 @@ export async function getUserSummary(userId: string) {
       where: {
         assignedToId: userId,
         deletedAt: null,
-        status: TaskStatus.DONE,
+        status: TaskStatus.COMPLETED,
       },
     }),
   ]);

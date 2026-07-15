@@ -1,0 +1,119 @@
+"use client";
+
+import { TaskStatus } from "@prisma/client";
+
+import { useProjectBoard } from "../hooks/use-project-board";
+import { useUpdateTaskStatus } from "../hooks/use-update-task-status";
+
+import { useBoardGroupingState } from "../hooks/use-board-grouping-state";
+import { useBoardGroupPersistence } from "../hooks/use-board-group-persistence";
+import { useBoardSearchState } from "../hooks/use-board-search-state";
+import { useBoardFilterState } from "../hooks/use-board-filter-state";
+
+import { useBoardSearch } from "../hooks/use-board-search";
+import { useBoardFilters } from "../hooks/use-board-filters";
+
+import { BoardHeader } from "./board-header";
+import { BoardSkeleton } from "./board-skeleton";
+import { BoardToolbar } from "./board-toolbar";
+import { BoardDragContext } from "./board-drag-context";
+import { ProjectBoardSwimlanes } from "./project-board-swimlanes";
+
+interface Props {
+  projectId: string;
+}
+
+export function ProjectBoard({ projectId }: Props) {
+  const { data, isLoading, error } = useProjectBoard(projectId);
+
+  const updateTask = useUpdateTaskStatus();
+
+  const { grouping, setGrouping } = useBoardGroupingState();
+
+  const { search, setSearch } = useBoardSearchState();
+
+  const { filters, setFilters } = useBoardFilterState();
+
+  useBoardGroupPersistence(grouping, setGrouping);
+
+  // Always provide hooks with a safe value
+  const columns = data?.columns ?? [];
+
+  const searchedColumns = useBoardSearch({
+    columns,
+    search,
+  });
+
+  const filteredColumns = useBoardFilters({
+    columns: searchedColumns,
+    filters,
+  });
+
+  if (isLoading) {
+    return <BoardSkeleton />;
+  }
+
+  if (error || !data) {
+    return (
+      <div className="rounded-lg border p-6 text-destructive">
+        Unable to load board.
+      </div>
+    );
+  }
+
+  function handleTaskMove(
+    taskId: string,
+    status: TaskStatus,
+    displayOrder: number,
+  ) {
+    updateTask.mutate({
+      taskId,
+      projectId,
+      status,
+      displayOrder,
+    });
+  }
+
+  const assignees = Array.from(
+    new Map(
+      data.columns
+        .flatMap((column) => column.tasks)
+        .filter((task) => task.assignee)
+        .map((task) => [
+          task.assignee!.id,
+          {
+            id: task.assignee!.id,
+            name: [task.assignee!.firstName, task.assignee!.lastName]
+              .filter(Boolean)
+              .join(" "),
+          },
+        ]),
+    ).values(),
+  );
+
+  return (
+    <div className="space-y-6">
+      <BoardHeader
+        title="Project Board"
+        taskCount={data.columns.reduce(
+          (total, column) => total + column.tasks.length,
+          0,
+        )}
+      />
+
+      <BoardToolbar
+        grouping={grouping}
+        onGroupingChange={setGrouping}
+        search={search}
+        onSearchChange={setSearch}
+        filters={filters}
+        assignees={assignees}
+        onFiltersChange={setFilters}
+      />
+
+      <BoardDragContext columns={filteredColumns} onTaskMove={handleTaskMove}>
+        <ProjectBoardSwimlanes columns={filteredColumns} grouping={grouping} />
+      </BoardDragContext>
+    </div>
+  );
+}

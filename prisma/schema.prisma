@@ -1,6 +1,5 @@
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["partialIndexes"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -53,6 +52,7 @@ model User {
   taskActivities           TaskActivity[]
   projectActivities        ProjectActivity[]  @relation("UserProjectActivities")
   uploadedProjectDocuments ProjectDocument[]
+  updatedTasks             Task[]             @relation("UpdatedTasks")
 
   @@index([email])
   @@index([departmentId])
@@ -94,6 +94,8 @@ model Project {
   deletedAt      DateTime?
   createdBy      String?
   updatedBy      String?
+  startDate      DateTime?
+  endDate        DateTime?
 
   members    ProjectMember[]
   tasks      Task[]
@@ -182,44 +184,56 @@ model ProjectDocument {
 }
 
 model Task {
-  id             String           @id @default(cuid())
-  projectId      String
-  name           String
-  description    String?
-  status         TaskStatus       @default(TODO)
-  priority       TaskPriority     @default(MEDIUM)
-  startDate      DateTime?
-  dueDate        DateTime?
-  completedAt    DateTime?
+  id String @id @default(cuid())
+
+  projectId String
+
+  name        String
+  description String?
+
+  status   TaskStatus   @default(TODO)
+  priority TaskPriority @default(MEDIUM)
+
+  startDate   DateTime?
+  dueDate     DateTime?
+  completedAt DateTime?
+
   estimatedHours Int?
   actualHours    Int?
-  progress       Int              @default(0)
-  displayOrder   Int              @default(0)
-  assignedToId   String?
-  createdById    String?
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  updatedBy      String?
-  deletedAt      DateTime?
-  activities     TaskActivity[]
-  attachments    TaskAttachment[]
-  checklists     TaskChecklist[]
-  comments       TaskComment[]
-  isMilestone    Boolean          @default(false)
+
+  progress Int @default(0)
+
+  displayOrder Int @default(0)
+
+  assignedToId String?
+  createdById  String?
+  updatedById  String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  isMilestone    Boolean @default(false)
   milestoneOrder Int?
 
-  assignedTo User?   @relation("AssignedTasks", fields: [assignedToId], references: [id])
-  createdBy  User?   @relation("CreatedTasks", fields: [createdById], references: [id])
-  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignedTo User? @relation("AssignedTasks", fields: [assignedToId], references: [id])
+  createdBy  User? @relation("CreatedTasks", fields: [createdById], references: [id])
+  updatedBy  User? @relation("UpdatedTasks", fields: [updatedById], references: [id])
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  activities  TaskActivity[]
+  attachments TaskAttachment[]
+  comments    TaskComment[]
+  checklists  TaskChecklist[]
 
   @@index([projectId])
+  @@index([projectId, status, displayOrder])
   @@index([projectId, isMilestone])
   @@index([assignedToId])
-  @@index([status])
+  @@index([updatedById])
   @@index([priority])
   @@index([dueDate])
-  @@index([displayOrder])
-  @@index([isMilestone])
   @@index([deletedAt])
   @@map("tasks")
 }
@@ -367,6 +381,7 @@ enum ProjectActivityType {
   TASK_CREATED
   TASK_UPDATED
   TASK_COMPLETED
+  TASK_MOVED
 
   MEMBER_ADDED
   MEMBER_REMOVED
@@ -394,12 +409,15 @@ enum TaskPriority {
 enum TaskActivityType {
   CREATED
 
-  TITLE_CHANGED
-  DESCRIPTION_CHANGED
+  TASK_MOVED
+
   STATUS_CHANGED
   PRIORITY_CHANGED
+  TITLE_CHANGED
+  DESCRIPTION_CHANGED
   DUE_DATE_CHANGED
 
+  ASSIGNEE_CHANGED
   ASSIGNEE_ADDED
   ASSIGNEE_REMOVED
 
@@ -409,4 +427,10 @@ enum TaskActivityType {
 
   ATTACHMENT_ADDED
   ATTACHMENT_DELETED
+  
+
+  CHECKLIST_UPDATED
+
+  MILESTONE_CREATED
+  MILESTONE_COMPLETED
 }
