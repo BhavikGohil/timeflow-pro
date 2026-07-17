@@ -8,6 +8,7 @@ import type { BoardTask } from "../types/project-board";
 import { TaskCard } from "./task-card";
 
 interface SortableTaskCardProps {
+  projectId: string;
   task: BoardTask;
   onTaskClick?: (task: BoardTask) => void;
 }

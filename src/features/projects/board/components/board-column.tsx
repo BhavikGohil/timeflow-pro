@@ -12,7 +12,7 @@ interface BoardColumnProps {
   projectId: string;
 }
 
-export function BoardColumn({ column }: BoardColumnProps) {
+export function BoardColumn({ column, projectId }: BoardColumnProps) {
   return (
     <div className="w-80 shrink-0 rounded-xl border bg-muted/30">
       <BoardColumnHeader
@@ -21,7 +21,7 @@ export function BoardColumn({ column }: BoardColumnProps) {
         wipLimit={getWipLimit(column.id)}
       />
 
-      <BoardColumnBody tasks={column.tasks} />
+      <BoardColumnBody tasks={column.tasks} projectId={projectId} />
     </div>
   );
 }

@@ -12,32 +12,36 @@ interface Params {
 
 export function useBoardFilters({ columns, filters }: Params) {
   return useMemo(() => {
+    if (!filters) {
+      return columns;
+    }
+
     return columns.map((column) => ({
       ...column,
 
       tasks: column.tasks.filter((task) => {
         if (
-          filters.priorities.length &&
+          filters.priorities?.length &&
           !filters.priorities.includes(task.priority)
         ) {
           return false;
         }
 
         if (
-          filters.statuses.length &&
+          filters.statuses?.length &&
           !filters.statuses.includes(task.status)
         ) {
           return false;
         }
 
         if (
-          filters.assignees.length &&
+          filters.assignees?.length &&
           (!task.assignee || !filters.assignees.includes(task.assignee.id))
         ) {
           return false;
         }
 
-        if (!filters.showCompleted && task.status === "COMPLETED") {
+        if (filters.showCompleted === false && task.status === "COMPLETED") {
           return false;
         }
 

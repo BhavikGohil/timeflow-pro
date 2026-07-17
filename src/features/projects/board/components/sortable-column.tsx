@@ -10,12 +10,14 @@ import type { BoardTask, BoardColumn } from "../types/project-board";
 import { DroppableColumn } from "./droppable-column";
 
 interface SortableColumnProps {
+  projectId: string;
   column: BoardColumn;
   wipLimit?: number;
   onTaskClick?: (task: BoardTask) => void;
 }
 
 export function SortableColumn({
+  projectId,
   column,
   wipLimit,
   onTaskClick,
@@ -26,6 +28,7 @@ export function SortableColumn({
       strategy={verticalListSortingStrategy}
     >
       <DroppableColumn
+        projectId={projectId}
         column={column}
         wipLimit={wipLimit}
         onTaskClick={onTaskClick}

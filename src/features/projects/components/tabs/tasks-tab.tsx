@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 
 import { useTasks } from "@/features/tasks/hooks/use-tasks";
@@ -8,14 +10,18 @@ import { useMembers } from "@/features/projects/members/hooks/use-members";
 import TaskTable from "@/features/tasks/components/task-table";
 import CreateTaskDialog from "@/features/tasks/components/create-task-dialog";
 
-import { useState } from "react";
+import { ProjectBoard } from "@/features/projects/board/components/project-board";
 
 interface Props {
   projectId: string;
 }
 
+type ViewMode = "board" | "table";
+
 export default function TasksTab({ projectId }: Props) {
   const [open, setOpen] = useState(false);
+
+  const [viewMode, setViewMode] = useState<ViewMode>("board");
 
   const { data: tasks = [], isLoading: tasksLoading } = useTasks(projectId);
 
@@ -35,11 +41,31 @@ export default function TasksTab({ projectId }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between">
+        <div className="flex gap-2">
+          <Button
+            variant={viewMode === "board" ? "default" : "outline"}
+            onClick={() => setViewMode("board")}
+          >
+            Board
+          </Button>
+
+          <Button
+            variant={viewMode === "table" ? "default" : "outline"}
+            onClick={() => setViewMode("table")}
+          >
+            Table
+          </Button>
+        </div>
+
         <Button onClick={() => setOpen(true)}>Create Task</Button>
       </div>
 
-      <TaskTable projectId={projectId} tasks={tasks} users={users} />
+      {viewMode === "board" ? (
+        <ProjectBoard projectId={projectId} />
+      ) : (
+        <TaskTable projectId={projectId} tasks={tasks} users={users} />
+      )}
 
       <CreateTaskDialog
         open={open}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { TaskStatus } from "@prisma/client";
 
 import { useProjectBoard } from "../hooks/use-project-board";
@@ -18,17 +19,15 @@ import { BoardSkeleton } from "./board-skeleton";
 import { BoardToolbar } from "./board-toolbar";
 import { BoardDragContext } from "./board-drag-context";
 import { ProjectBoardSwimlanes } from "./project-board-swimlanes";
-import { BoardTask } from "../types/project-board";
 import { EditTaskSheet } from "./edit-task-sheet";
-import { useState } from "react";
+
+import type { BoardTask } from "../types/project-board";
 
 interface Props {
   projectId: string;
 }
 
 export function ProjectBoard({ projectId }: Props) {
-  const { data, isLoading, error } = useProjectBoard(projectId);
-
   const updateTask = useUpdateTaskStatus();
 
   const { grouping, setGrouping } = useBoardGroupingState();
@@ -43,12 +42,10 @@ export function ProjectBoard({ projectId }: Props) {
 
   const [isEditOpen, setIsEditOpen] = useState(false);
 
-  function handleEditTask(task: BoardTask) {
-    setSelectedTask(task);
-    setIsEditOpen(true);
-  }
-  // Always provide hooks with a safe value
-  const columns = data?.columns ?? [];
+  const { data, isLoading, error } = useProjectBoard(projectId);
+
+  // Always provide hooks with safe values
+  const columns = data?.data?.columns ?? [];
 
   const searchedColumns = useBoardSearch({
     columns,
@@ -72,6 +69,11 @@ export function ProjectBoard({ projectId }: Props) {
     );
   }
 
+  function handleEditTask(task: BoardTask) {
+    setSelectedTask(task);
+    setIsEditOpen(true);
+  }
+
   function handleTaskMove(
     taskId: string,
     status: TaskStatus,
@@ -87,7 +89,7 @@ export function ProjectBoard({ projectId }: Props) {
 
   const assignees = Array.from(
     new Map(
-      data.columns
+      columns
         .flatMap((column) => column.tasks)
         .filter((task) => task.assignee)
         .map((task) => [
@@ -106,7 +108,7 @@ export function ProjectBoard({ projectId }: Props) {
     <div className="space-y-6">
       <BoardHeader
         title="Project Board"
-        taskCount={data.columns.reduce(
+        taskCount={columns.reduce(
           (total, column) => total + column.tasks.length,
           0,
         )}
@@ -124,11 +126,13 @@ export function ProjectBoard({ projectId }: Props) {
 
       <BoardDragContext columns={filteredColumns} onTaskMove={handleTaskMove}>
         <ProjectBoardSwimlanes
+          projectId={projectId}
           columns={filteredColumns}
           grouping={grouping}
           onTaskClick={handleEditTask}
         />
       </BoardDragContext>
+
       {selectedTask && (
         <EditTaskSheet
           projectId={projectId}

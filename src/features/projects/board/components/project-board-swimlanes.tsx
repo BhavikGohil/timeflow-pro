@@ -11,11 +11,13 @@ import { useSwimlaneCollapseState } from "../hooks/use-swimlane-collapse-state";
 import { SwimlaneGroup } from "./swimlane-group";
 
 interface ProjectBoardSwimlanesProps {
+  projectId: string;
   columns: BoardColumn[];
   grouping: BoardGrouping;
   onTaskClick?: (task: BoardTask) => void;
 }
 export function ProjectBoardSwimlanes({
+  projectId,
   columns,
   grouping,
   onTaskClick,
@@ -36,6 +38,7 @@ export function ProjectBoardSwimlanes({
           )}
 
           <SwimlaneGroup
+            projectId={projectId}
             lane={lane}
             collapsed={isCollapsed(lane.id)}
             onToggle={() => toggle(lane.id)}

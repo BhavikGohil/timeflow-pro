@@ -11,12 +11,13 @@ import { getWipLimit } from "../utils/get-wip-limit";
 import { WipWarning } from "./wip-warning";
 
 interface DroppableColumnProps {
+  projectId: string;
   column: BoardColumn;
   wipLimit?: number;
   onTaskClick?: (task: BoardTask) => void;
 }
-
 export function DroppableColumn({
+  projectId,
   column,
   wipLimit,
   onTaskClick,
@@ -52,6 +53,7 @@ export function DroppableColumn({
       />
 
       <BoardColumnBody
+        projectId={projectId}
         tasks={column.tasks}
         onTaskClick={onTaskClick}
       />

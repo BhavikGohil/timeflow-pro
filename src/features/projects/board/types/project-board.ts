@@ -39,12 +39,6 @@ export interface BoardColumn {
   tasks: BoardTask[];
 }
 
-export interface ProjectBoardResponse {
-  projectId: string;
-
-  columns: BoardColumn[];
-}
-
 export const BOARD_COLUMNS: Record<TaskStatus, string> = {
   TODO: "To Do",
 
@@ -58,3 +52,15 @@ export const BOARD_COLUMNS: Record<TaskStatus, string> = {
 
   CANCELLED: "Cancelled",
 };
+
+
+export interface ProjectBoardData {
+  projectId: string;
+  columns: BoardColumn[];
+}
+
+export interface ProjectBoardResponse {
+  success: boolean;
+  message: string;
+  data: ProjectBoardData;
+}

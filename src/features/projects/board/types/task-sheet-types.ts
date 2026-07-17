@@ -64,7 +64,3 @@ export interface TaskHoursEditorProps extends EditorProps {
   onEstimatedHoursChange: (hours: number | null) => void;
   onActualHoursChange: (hours: number | null) => void;
 }
-export interface TaskDescriptionEditorProps extends EditorProps {
-  value: string;
-  onChange: (value: string) => void;
-}

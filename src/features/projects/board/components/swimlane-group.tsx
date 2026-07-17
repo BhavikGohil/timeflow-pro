@@ -8,6 +8,7 @@ import { SwimlaneHeader } from "./swimlane-header";
 import { SwimlaneMetrics } from "./swimlane-metrics";
 
 interface SwimlaneGroupProps {
+  projectId: string;
   lane: Swimlane;
   collapsed: boolean;
   onToggle: () => void;
@@ -15,6 +16,7 @@ interface SwimlaneGroupProps {
 }
 
 export function SwimlaneGroup({
+  projectId,
   lane,
   collapsed,
   onToggle,
@@ -44,6 +46,7 @@ export function SwimlaneGroup({
             {lane.columns.map((column) => (
               <SortableColumn
                 key={`${lane.id}-${column.id}`}
+                projectId={projectId}
                 column={column}
                 onTaskClick={onTaskClick}
               />

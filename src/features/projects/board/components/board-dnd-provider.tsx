@@ -2,27 +2,35 @@
 
 import {
   DndContext,
-  DragEndEvent,
-  DragStartEvent,
+  type DragEndEvent,
+  type DragStartEvent,
   PointerSensor,
   closestCorners,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { ReactNode, useState } from "react";
+
+import { type ReactNode, useState } from "react";
+
 import type { BoardTask } from "../types/project-board";
+
 import { BoardDragOverlay } from "./board-drag-overlay";
 
 interface BoardDndProviderProps {
   children: ReactNode;
+
   tasks: BoardTask[];
+
   onDragEnd: (event: DragEndEvent) => void;
+
+  onTaskClick?: (task: BoardTask) => void;
 }
 
 export function BoardDndProvider({
   children,
   tasks,
   onDragEnd,
+  onTaskClick,
 }: BoardDndProviderProps) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -46,16 +54,21 @@ export function BoardDndProvider({
     onDragEnd(event);
   }
 
+  function handleDragCancel() {
+    setActiveTask(null);
+  }
+
   return (
     <DndContext
       sensors={sensors}
       collisionDetection={closestCorners}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
     >
       {children}
 
-      <BoardDragOverlay task={activeTask} />
+      <BoardDragOverlay task={activeTask} onTaskClick={onTaskClick} />
     </DndContext>
   );
 }

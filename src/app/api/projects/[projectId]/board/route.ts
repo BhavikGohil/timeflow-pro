@@ -1,23 +1,30 @@
-import { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
-import { apiError, apiSuccess } from "@/lib/api-response";
+import { getProjectBoard } from "@/server/services/projects/board/get-project-board";
 
-import { getProjectBoard } from "@/features/projects/board/services/get-project-board";
-
-interface RouteContext {
-  params: Promise<{
-    projectId: string;
-  }>;
-}
-
-export async function GET(request: NextRequest, { params }: RouteContext) {
+export async function GET(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
-    const { projectId } = await params;
+    const { id } = await params;
 
-    const board = await getProjectBoard(projectId);
+    const board = await getProjectBoard(id);
 
-    return apiSuccess(board);
-  } catch {
-    return apiError("Unable to load project board");
+    return NextResponse.json({
+      success: true,
+      message: "Success",
+      data: board,
+    });
+  } catch (error) {
+    console.error("PROJECT BOARD ERROR:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Unable to load project board",
+      },
+      { status: 500 },
+    );
   }
 }
