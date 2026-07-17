@@ -21,7 +21,7 @@ export function BoardColumnBody({ projectId, tasks, onTaskClick }: Props) {
   }
 
   return (
-    <div className="space-y-3 p-4">
+   <div className="flex-1 overflow-y-auto p-4 space-y-3">
       {tasks.map((task) => (
         <SortableTaskCard
           key={task.id}

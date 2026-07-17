@@ -30,7 +30,7 @@ export function ProjectBoardSwimlanes({
   const { isCollapsed, toggle } = useSwimlaneCollapseState();
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 overflow-x-auto overflow-y-hidden pb-2">
       {swimlanes.map((lane, index) => (
         <Fragment key={lane.id}>
           {index > 0 && (

@@ -41,8 +41,8 @@ export function SwimlaneGroup({
       </div>
 
       {!collapsed && (
-        <div className="overflow-x-auto">
-          <div className="flex min-w-max gap-6">
+        <div className="overflow-x-auto overflow-y-hidden">
+          <div className="flex w-max gap-6">
             {lane.columns.map((column) => (
               <SortableColumn
                 key={`${lane.id}-${column.id}`}

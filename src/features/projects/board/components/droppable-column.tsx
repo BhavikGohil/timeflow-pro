@@ -33,7 +33,7 @@ export function DroppableColumn({
     <div
       ref={setNodeRef}
       className={[
-        "w-80 shrink-0 rounded-xl border transition-colors",
+        "w-80 flex-none rounded-xl border flex flex-col h-[70vh] transition-colors",
 
         isOver && "border-primary bg-primary/5",
 

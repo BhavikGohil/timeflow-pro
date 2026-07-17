@@ -25,7 +25,7 @@ export function AppSidebar() {
       className="
       hidden
       md:flex
-      w-72
+      w-50
       border-r
       flex-col
     "

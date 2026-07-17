@@ -31,10 +31,7 @@ export function AppHeader() {
       </div>
 
       <div className="flex items-center gap-3">
-        <Input
-          placeholder="Search..."
-          className="hidden lg:flex w-64"
-        />
+        <Input placeholder="Search..." className="hidden lg:flex w-64" />
 
         <ThemeToggle />
 

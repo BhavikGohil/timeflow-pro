@@ -1,9 +1,6 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { TaskStatus } from "@prisma/client";
-
-import { apiError, apiSuccess } from "@/lib/api-response";
-
-import { updateTaskStatus } from "@/features/projects/board/services/update-task-status";
+import { updateTaskStatus } from "@/server/services/tasks/update-task-status";
 
 interface RouteContext {
   params: Promise<{
@@ -11,27 +8,37 @@ interface RouteContext {
   }>;
 }
 
-interface UpdateTaskStatusBody {
-  status: TaskStatus;
-  displayOrder?: number;
-}
-
-export async function PATCH(request: NextRequest, { params }: RouteContext) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: RouteContext,
+) {
   try {
     const { taskId } = await params;
 
-    const body = (await request.json()) as UpdateTaskStatusBody;
+    const body = await request.json();
 
-    const task = await updateTaskStatus({
+    const result = await updateTaskStatus({
       taskId,
-      status: body.status,
+      status: body.status as TaskStatus,
       displayOrder: body.displayOrder,
     });
 
-    return apiSuccess(task);
+    return NextResponse.json({
+      success: true,
+      message: "Task updated successfully",
+      data: result,
+    });
   } catch (error) {
-    console.error(error);
+    console.error("UPDATE TASK STATUS ERROR", error);
 
-    return apiError("Unable to update task status");
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Unable to update task status",
+      },
+      {
+        status: 500,
+      },
+    );
   }
 }

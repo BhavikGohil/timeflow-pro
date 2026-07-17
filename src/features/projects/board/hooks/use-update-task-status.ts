@@ -37,9 +37,18 @@ export function useUpdateTaskStatus() {
     },
 
     onMutate: async (variables) => {
-      await queryClient.cancelQueries({
-        queryKey: ["project-board", variables.projectId],
-      });
+      // await queryClient.cancelQueries({
+      //   queryKey: ["project-board", variables.projectId],
+      // });
+      await Promise.all([
+        queryClient.cancelQueries({
+          queryKey: ["project-board", variables.projectId],
+        }),
+
+        queryClient.cancelQueries({
+          queryKey: ["projects", variables.projectId, "tasks"],
+        }),
+      ]);
 
       const previousBoard = queryClient.getQueryData<ProjectBoardResponse>([
         "project-board",
@@ -76,10 +85,16 @@ export function useUpdateTaskStatus() {
       }
     },
 
-    onSettled: (_data, _error, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ["project-board", variables.projectId],
-      });
+    onSettled: async (_data, _error, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["project-board", variables.projectId],
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: ["projects", variables.projectId, "tasks"],
+        }),
+      ]);
     },
   });
 }

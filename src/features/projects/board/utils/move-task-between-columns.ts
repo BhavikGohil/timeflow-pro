@@ -16,7 +16,7 @@ export function moveTaskBetweenColumns({
   destinationStatus,
   displayOrder,
 }: MoveTaskBetweenColumnsParams): ProjectBoardResponse {
-  const sourceColumn = board.columns.find((column) =>
+  const sourceColumn = board.data.columns.find((column) =>
     column.tasks.some((task) => task.id === taskId),
   );
 
@@ -30,50 +30,55 @@ export function moveTaskBetweenColumns({
     return board;
   }
 
-  if (sourceColumn.id === destinationStatus) {
-    return {
-      ...board,
-      columns: board.columns.map((column) =>
-        column.id === sourceColumn.id
-          ? {
+  const updatedColumns =
+    sourceColumn.id === destinationStatus
+      ? board.data.columns.map((column) =>
+          column.id === sourceColumn.id
+            ? {
+                ...column,
+                tasks: reorderWithinColumn(column.tasks, taskId, displayOrder),
+              }
+            : column,
+        )
+      : board.data.columns.map((column) => {
+          // Remove task from source column
+          if (column.id === sourceColumn.id) {
+            return {
               ...column,
-              tasks: reorderWithinColumn(column.tasks, taskId, displayOrder),
-            }
-          : column,
-      ),
-    };
-  }
-  return {
-    ...board,
-    columns: board.columns.map((column) => {
-      // Remove task from source column
-      if (column.id === sourceColumn.id) {
-        return {
-          ...column,
-          tasks: reorderColumn(
-            column.tasks.filter((task) => task.id !== taskId),
-          ),
-        };
-      }
+              tasks: reorderColumn(
+                column.tasks.filter((task) => task.id !== taskId),
+              ),
+            };
+          }
 
-      // Insert task into destination column
-      if (column.id === destinationStatus) {
-        const tasks = [...column.tasks];
+          // Insert task into destination column
+          if (column.id === destinationStatus) {
+            const tasks = [...column.tasks];
 
-        const insertIndex = Math.min(Math.max(displayOrder, 0), tasks.length);
+            const insertIndex = Math.min(
+              Math.max(displayOrder, 0),
+              tasks.length,
+            );
 
-        tasks.splice(insertIndex, 0, {
-          ...movingTask,
-          status: destinationStatus,
+            tasks.splice(insertIndex, 0, {
+              ...movingTask,
+              status: destinationStatus,
+            });
+
+            return {
+              ...column,
+              tasks: reorderColumn(tasks),
+            };
+          }
+
+          return column;
         });
 
-        return {
-          ...column,
-          tasks: reorderColumn(tasks),
-        };
-      }
-
-      return column;
-    }),
+  return {
+    ...board,
+    data: {
+      ...board.data,
+      columns: updatedColumns,
+    },
   };
 }
