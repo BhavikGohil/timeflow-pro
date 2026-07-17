@@ -7,9 +7,13 @@ import { SortableTaskCard } from "./sortable-task-card";
 
 interface Props {
   tasks: BoardTask[];
+  onTaskClick?: (task: BoardTask) => void;
 }
 
-export function BoardColumnBody({ tasks }: Props) {
+export function BoardColumnBody({
+  tasks,
+  onTaskClick,
+}: Props) {
   if (tasks.length === 0) {
     return (
       <div className="p-4">
@@ -21,7 +25,11 @@ export function BoardColumnBody({ tasks }: Props) {
   return (
     <div className="space-y-3 p-4">
       {tasks.map((task) => (
-        <SortableTaskCard key={task.id} task={task} />
+        <SortableTaskCard
+          key={task.id}
+          task={task}
+          onTaskClick={onTaskClick}
+        />
       ))}
     </div>
   );

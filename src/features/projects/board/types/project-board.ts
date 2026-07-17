@@ -2,10 +2,13 @@ import type { TaskPriority, TaskStatus } from "@prisma/client";
 
 export interface BoardTask {
   id: string;
+
   name: string;
+
   description: string | null;
 
   status: TaskStatus;
+
   priority: TaskPriority;
 
   progress: number;
@@ -15,6 +18,10 @@ export interface BoardTask {
   displayOrder: number;
 
   isMilestone: boolean;
+
+  estimatedHours: number | null;
+
+  actualHours: number | null;
 
   assignee: {
     id: string;

@@ -48,7 +48,18 @@ export async function getProjectBoard(projectId: string) {
 
         isMilestone: task.isMilestone,
 
-        assignee: task.assignedTo,
+        estimatedHours: task.estimatedHours,
+
+        actualHours: task.actualHours,
+
+        assignee: task.assignedTo
+          ? {
+              id: task.assignedTo.id,
+              firstName: task.assignedTo.firstName,
+              lastName: task.assignedTo.lastName,
+              avatarUrl: task.assignedTo.avatarUrl,
+            }
+          : null,
       })),
     ),
   };

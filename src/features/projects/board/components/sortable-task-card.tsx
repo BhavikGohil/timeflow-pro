@@ -1,7 +1,6 @@
 "use client";
 
 import { useSortable } from "@dnd-kit/sortable";
-
 import { CSS } from "@dnd-kit/utilities";
 
 import type { BoardTask } from "../types/project-board";
@@ -10,9 +9,10 @@ import { TaskCard } from "./task-card";
 
 interface SortableTaskCardProps {
   task: BoardTask;
+  onTaskClick?: (task: BoardTask) => void;
 }
 
-export function SortableTaskCard({ task }: SortableTaskCardProps) {
+export function SortableTaskCard({ task, onTaskClick }: SortableTaskCardProps) {
   const {
     attributes,
     listeners,
@@ -32,7 +32,7 @@ export function SortableTaskCard({ task }: SortableTaskCardProps) {
 
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
-      <TaskCard task={task} />
+      <TaskCard task={task} onClick={onTaskClick} />
     </div>
   );
 }

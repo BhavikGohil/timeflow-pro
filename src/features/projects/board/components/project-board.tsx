@@ -18,6 +18,9 @@ import { BoardSkeleton } from "./board-skeleton";
 import { BoardToolbar } from "./board-toolbar";
 import { BoardDragContext } from "./board-drag-context";
 import { ProjectBoardSwimlanes } from "./project-board-swimlanes";
+import { BoardTask } from "../types/project-board";
+import { EditTaskSheet } from "./edit-task-sheet";
+import { useState } from "react";
 
 interface Props {
   projectId: string;
@@ -36,6 +39,14 @@ export function ProjectBoard({ projectId }: Props) {
 
   useBoardGroupPersistence(grouping, setGrouping);
 
+  const [selectedTask, setSelectedTask] = useState<BoardTask | null>(null);
+
+  const [isEditOpen, setIsEditOpen] = useState(false);
+
+  function handleEditTask(task: BoardTask) {
+    setSelectedTask(task);
+    setIsEditOpen(true);
+  }
   // Always provide hooks with a safe value
   const columns = data?.columns ?? [];
 
@@ -112,8 +123,26 @@ export function ProjectBoard({ projectId }: Props) {
       />
 
       <BoardDragContext columns={filteredColumns} onTaskMove={handleTaskMove}>
-        <ProjectBoardSwimlanes columns={filteredColumns} grouping={grouping} />
+        <ProjectBoardSwimlanes
+          columns={filteredColumns}
+          grouping={grouping}
+          onTaskClick={handleEditTask}
+        />
       </BoardDragContext>
+      {selectedTask && (
+        <EditTaskSheet
+          projectId={projectId}
+          task={selectedTask}
+          open={isEditOpen}
+          onOpenChange={(open) => {
+            setIsEditOpen(open);
+
+            if (!open) {
+              setSelectedTask(null);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }
