@@ -53,6 +53,7 @@ model User {
   projectActivities        ProjectActivity[]  @relation("UserProjectActivities")
   uploadedProjectDocuments ProjectDocument[]
   updatedTasks             Task[]             @relation("UpdatedTasks")
+  timeEntries              TimeEntry[]
 
   @@index([email])
   @@index([departmentId])
@@ -102,7 +103,8 @@ model Project {
   documents  ProjectDocument[]
   activities ProjectActivity[] @relation("ProjectActivities")
 
-  client Client? @relation(fields: [clientId], references: [id])
+  client      Client?     @relation(fields: [clientId], references: [id])
+  timeEntries TimeEntry[]
 
   @@index([clientId])
   @@index([status])
@@ -222,6 +224,8 @@ model Task {
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
+  timeEntries TimeEntry[]
+
   activities  TaskActivity[]
   attachments TaskAttachment[]
   comments    TaskComment[]
@@ -277,19 +281,19 @@ model TaskAttachment {
 }
 
 model TaskActivity {
-  id        String @id @default(cuid())
+  id String @id @default(cuid())
 
-  taskId    String
-  userId    String
+  taskId String
+  userId String
 
-  type      TaskActivityType
+  type TaskActivityType
 
-  field     String?
+  field String?
 
-  oldValue  String? @db.Text
-  newValue  String? @db.Text
+  oldValue String? @db.Text
+  newValue String? @db.Text
 
-  metadata  Json?
+  metadata Json?
 
   createdAt DateTime @default(now())
 
@@ -346,6 +350,59 @@ model UserLoginHistory {
   @@index([userId])
   @@index([loginAt])
   @@map("user_login_history")
+}
+
+model TimeEntry {
+  id String @id @default(cuid())
+
+  projectId String
+  taskId    String?
+  userId    String
+
+  description String?
+
+  startTime DateTime
+  endTime   DateTime?
+
+  durationSeconds Int @default(0)
+
+  status TimeEntryStatus @default(RUNNING)
+
+  source TimeEntrySource @default(TIMER)
+
+  billable Boolean @default(true)
+
+  hourlyRate Decimal? @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project         Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task            Task?            @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timeEntryBreaks TimeEntryBreak[]
+
+  @@index([projectId])
+  @@index([taskId])
+  @@index([userId])
+  @@index([status])
+  @@index([startTime])
+  @@map("time_entries")
+}
+
+model TimeEntryBreak {
+  id          String @id @default(cuid())
+  timeEntryId String
+
+  startedAt DateTime
+  endedAt   DateTime?
+
+  createdAt DateTime @default(now())
+
+  timeEntry TimeEntry @relation(fields: [timeEntryId], references: [id], onDelete: Cascade)
+
+  @@index([timeEntryId])
+  @@map("time_entry_breaks")
 }
 
 enum UserRole {
@@ -433,10 +490,20 @@ enum TaskActivityType {
 
   ATTACHMENT_ADDED
   ATTACHMENT_DELETED
-  
 
   CHECKLIST_UPDATED
 
   MILESTONE_CREATED
   MILESTONE_COMPLETED
+}
+
+enum TimeEntryStatus {
+  RUNNING
+  PAUSED
+  COMPLETED
+}
+
+enum TimeEntrySource {
+  TIMER
+  MANUAL
 }
