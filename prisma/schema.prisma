@@ -277,28 +277,24 @@ model TaskAttachment {
 }
 
 model TaskActivity {
-  id String @id @default(cuid())
+  id        String @id @default(cuid())
 
-  taskId String
-  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  taskId    String
+  userId    String
 
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      TaskActivityType
 
-  type TaskActivityType
+  field     String?
 
-  field String?
+  oldValue  String? @db.Text
+  newValue  String? @db.Text
 
-  oldValue String? @db.Text
-  newValue String? @db.Text
+  metadata  Json?
 
   createdAt DateTime @default(now())
 
-  @@index([taskId, createdAt])
-  @@index([userId])
-  @@index([type])
-  @@index([createdAt])
-  @@map("task_activities")
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model TaskChecklist {
@@ -382,6 +378,16 @@ enum ProjectActivityType {
   TASK_UPDATED
   TASK_COMPLETED
   TASK_MOVED
+  TASK_DELETED
+
+  COMMENT_ADDED
+  COMMENT_UPDATED
+  COMMENT_DELETED
+
+  ATTACHMENT_UPLOADED
+  ATTACHMENT_DELETED
+
+  CHECKLIST_UPDATED
 
   MEMBER_ADDED
   MEMBER_REMOVED

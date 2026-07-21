@@ -13,9 +13,11 @@ export function useDeleteTaskAttachment() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ attachmentId }: Variables) =>
-      deleteTaskAttachment(attachmentId),
-
+    mutationFn: ({ taskId, attachmentId }: Variables) =>
+      deleteTaskAttachment({
+        taskId,
+        attachmentId,
+      }),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: ["tasks", variables.taskId, "attachments"],

@@ -1,9 +1,6 @@
 import { NextRequest } from "next/server";
 
-import {
-  apiError,
-  apiSuccess,
-} from "@/lib/api-response";
+import { apiError, apiSuccess } from "@/lib/api-response";
 
 import { getProject } from "@/server/services/projects/get-project";
 import { updateProject } from "@/server/services/projects/update-project";
@@ -11,6 +8,7 @@ import { archiveProject } from "@/server/services/projects/archive-project";
 import { restoreProject } from "@/server/services/projects/restore-project";
 
 import { updateProjectSchema } from "@/features/projects/schemas/project.schema";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 
 interface RouteContext {
   params: Promise<{
@@ -18,10 +16,7 @@ interface RouteContext {
   }>;
 }
 
-export async function GET(
-  request: NextRequest,
-  { params }: RouteContext,
-) {
+export async function GET(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
@@ -32,110 +27,89 @@ export async function GET(
     return apiSuccess(project);
   } catch (error) {
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong",
+      error instanceof Error ? error.message : "Something went wrong",
       404,
     );
   }
 }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: RouteContext,
-) {
+export async function PUT(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
     const body = await request.json();
 
-    const data =
-      updateProjectSchema.parse(body);
+    const data = updateProjectSchema.parse(body);
 
-    /**
-     * Replace with auth user
-     */
-    const userId = "system";
+    const currentUser = await getCurrentUser();
 
-    const project =
-      await updateProject({
-        id: projectId,
-        data,
-        userId,
-      });
+    if (!currentUser) {
+      return apiError("Unauthorized", 401);
+    }
 
-    return apiSuccess(
-      project,
-      "Project updated successfully.",
-    );
+    const userId = currentUser.id;
+
+    const project = await updateProject({
+      id: projectId,
+      data,
+      userId,
+    });
+
+    return apiSuccess(project, "Project updated successfully.");
   } catch (error) {
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong",
+      error instanceof Error ? error.message : "Something went wrong",
       400,
     );
   }
 }
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: RouteContext,
-) {
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
-    /**
-     * Replace with auth user
-     */
-    const userId = "system";
+    const currentUser = await getCurrentUser();
 
-    const project =
-      await archiveProject({
-        id: projectId,
-        userId,
-      });
+    if (!currentUser) {
+      return apiError("Unauthorized", 401);
+    }
 
-    return apiSuccess(
-      project,
-      "Project archived successfully.",
-    );
+    const userId = currentUser.id;
+
+    const project = await archiveProject({
+      id: projectId,
+      userId,
+    });
+
+    return apiSuccess(project, "Project archived successfully.");
   } catch (error) {
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong",
+      error instanceof Error ? error.message : "Something went wrong",
     );
   }
 }
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: RouteContext,
-) {
+export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
-    /**
-     * Replace with auth user
-     */
-    const userId = "system";
+    const currentUser = await getCurrentUser();
 
-    const project =
-      await restoreProject({
-        id: projectId,
-        userId,
-      });
+    if (!currentUser) {
+      return apiError("Unauthorized", 401);
+    }
 
-    return apiSuccess(
-      project,
-      "Project restored successfully.",
-    );
+    const userId = currentUser.id;
+
+    const project = await restoreProject({
+      id: projectId,
+      userId,
+    });
+
+    return apiSuccess(project, "Project restored successfully.");
   } catch (error) {
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong",
+      error instanceof Error ? error.message : "Something went wrong",
     );
   }
 }

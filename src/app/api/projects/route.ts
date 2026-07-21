@@ -3,6 +3,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { createProject } from "@/server/services/projects/create-project";
 import { createProjectSchema } from "@/features/projects/schemas/project.schema";
 import { getProjects } from "@/server/services/projects/get-projects";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 
 export async function GET(request: NextRequest) {
   try {
@@ -39,10 +40,13 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const data = createProjectSchema.parse(body);
-    /**
-     * Replace this with your authenticated user
-     */
-    const userId = "system";
+    const currentUser = await getCurrentUser();
+
+    if (!currentUser) {
+      return apiError("Unauthorized", 401);
+    }
+
+    const userId = currentUser.id;
     const project = await createProject({
       data,
       userId,

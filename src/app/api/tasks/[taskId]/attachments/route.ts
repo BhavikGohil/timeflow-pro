@@ -1,9 +1,7 @@
 import { NextRequest } from "next/server";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
-
-import { uploadTaskAttachment } from "@/server/services/tasks/upload-task-attachment";
 import { getTaskAttachments } from "@/server/services/tasks/get-task-attachments";
+import { uploadTaskAttachment } from "@/server/services/tasks/upload-task-attachment";
 
 interface RouteContext {
   params: Promise<{

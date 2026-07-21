@@ -5,8 +5,8 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { getTaskComments } from "@/server/services/tasks/get-task-comments";
 import { createTaskComment } from "@/server/services/tasks/create-task-comment";
 
-import { taskCommentSchema } from "@/features/tasks/schemas/task-comment-schema";
-import { prisma } from "@/lib/prisma";
+import { taskCommentSchema } from "@/features/task-comments/schemas/task-comment-schema";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 
 interface RouteContext {
   params: Promise<{
@@ -39,22 +39,13 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
 
     const data = taskCommentSchema.parse(body);
 
-    // TODO:
-    // Replace with authenticated user's id
-    const user = await prisma.user.findFirst({
-      where: {
-        deletedAt: null,
-      },
-      select: {
-        id: true,
-      },
-    });
+    const currentUser = await getCurrentUser();
 
-    if (!user) {
-      throw new Error("No user found.");
+    if (!currentUser) {
+      return apiError("Unauthorized", 401);
     }
 
-    const userId = user.id;
+    const userId = currentUser.id;
 
     const comment = await createTaskComment({
       taskId,
