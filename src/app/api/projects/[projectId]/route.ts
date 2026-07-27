@@ -1,14 +1,11 @@
 import { NextRequest } from "next/server";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
-
 import { getProject } from "@/server/services/projects/get-project";
 import { updateProject } from "@/server/services/projects/update-project";
 import { archiveProject } from "@/server/services/projects/archive-project";
 import { restoreProject } from "@/server/services/projects/restore-project";
-
 import { updateProjectSchema } from "@/features/projects/schemas/project.schema";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
 
 interface RouteContext {
   params: Promise<{
@@ -41,7 +38,13 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
 
     const data = updateProjectSchema.parse(body);
 
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);
@@ -68,7 +71,13 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);
@@ -93,7 +102,13 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser; 
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);

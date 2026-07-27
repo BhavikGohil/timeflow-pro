@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-
-import type { TaskStatus } from "../types/task.type";
+import { TaskStatus } from "@prisma/client";
 
 interface Props {
   status: TaskStatus;

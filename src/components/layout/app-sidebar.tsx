@@ -14,9 +14,11 @@ export function AppSidebar() {
       ...group,
 
       children:
-        group.children?.filter((item) =>
-          hasAccess(currentUser.role, item.allowedRoles),
-        ) ?? [],
+        group.children?.filter((item) => {
+          if (!currentUser.role) return false;
+
+          return hasAccess(currentUser.role, item.allowedRoles ?? [])
+        }) ?? [],
     }))
     .filter((group) => group.href || group.children.length > 0);
 

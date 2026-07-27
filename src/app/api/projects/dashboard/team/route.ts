@@ -1,11 +1,16 @@
 import { apiError, apiSuccess } from "@/lib/api-response";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
 import { getTeamSummary } from "@/server/services/projects/dashboard/get-team-summary";
 
 export async function GET() {
   try {
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
 
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
     if (!currentUser) {
       return apiError("Unauthorized", 401);
     }

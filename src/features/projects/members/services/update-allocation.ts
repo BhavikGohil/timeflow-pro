@@ -3,7 +3,7 @@ import { api } from "@/lib/api";
 import type { ApiResponse } from "@/types/api-response";
 
 export async function updateAllocation(
-  id: string,
+  projectId: string,
   memberId: string,
   allocationPercentage: number,
 ) {

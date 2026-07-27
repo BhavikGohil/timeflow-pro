@@ -7,15 +7,10 @@ export interface Department {
 }
 
 export async function getDepartments() {
-  const response =
-    await api.get<
-      ApiResponse<Department[]>
-    >("/departments");
+  const response = await api.get<ApiResponse<Department[]>>("/departments");
 
   if (!response.data.success) {
-    throw new Error(
-      response.data.message,
-    );
+    throw new Error(response.data.message);
   }
 
   return response.data.data;

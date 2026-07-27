@@ -139,6 +139,16 @@ export const navigation: NavigationGroup[] = [
 
     children: [
       {
+        title: "Time Tracking",
+
+        href: "/time",
+
+        icon: Clock,
+
+        allowedRoles: Object.values(UserRole),
+      },
+
+      {
         title: "Timesheets",
 
         href: "/timesheets",
@@ -146,6 +156,20 @@ export const navigation: NavigationGroup[] = [
         icon: Clock,
 
         allowedRoles: Object.values(UserRole),
+      },
+
+      {
+        title: "Approvals",
+
+        href: "/time/approvals",
+
+        icon: CheckSquare,
+
+        allowedRoles: [
+          UserRole.ADMIN,
+          UserRole.PROJECT_MANAGER,
+          UserRole.TEAM_LEAD,
+        ],
       },
 
       {

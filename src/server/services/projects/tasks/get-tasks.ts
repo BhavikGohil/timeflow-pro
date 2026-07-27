@@ -68,8 +68,10 @@ export async function getTasks({
         assignedTo: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             email: true,
+            avatarUrl: true,
           },
         },
       },

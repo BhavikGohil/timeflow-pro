@@ -1,18 +1,18 @@
 import { apiError, apiSuccess } from "@/lib/api-response";
 
 import { authorize } from "@/lib/auth/authorize";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { permissions } from "@/lib/auth/permissions";
 
 import { bulkDeleteDepartmentSchema } from "@/features/departments/schemas/bulk-delete-department.schema";
 
 import { bulkDeleteDepartments } from "@/server/services/departments/bulk-delete-departments";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 export async function POST(request: Request) {
   try {
-    const session = await getCurrentUser();
+   const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.departments.delete);
+    authorize(currentUser.role, permissions.departments.delete);
 
     const body = await request.json();
 
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     const result = await bulkDeleteDepartments(
       validation.data.ids,
-      session.id,
+      currentUser.id,
     );
 
     return apiSuccess(

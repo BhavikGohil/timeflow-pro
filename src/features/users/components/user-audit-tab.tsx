@@ -10,7 +10,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
 import type { ActivityLog } from "@prisma/client";
 
 interface Props {

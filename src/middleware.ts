@@ -1,14 +1,36 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
+const PUBLIC_ROUTES = [
+  "/login",
+  "/forgot-password",
+  "/reset-password",
+  "/unauthorized",
+  "/forbidden",
+];
+
 export default withAuth(
   function middleware(req) {
-    const { token } = req.nextauth;
+    const token = req.nextauth.token;
     const { pathname } = req.nextUrl;
 
-    // Redirect authenticated users away from auth pages
-    if (token && (pathname === "/login" || pathname === "/forgot-password")) {
+    // Already logged in → don't allow auth pages
+    if (token && PUBLIC_ROUTES.includes(pathname)) {
       return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
+
+    
+    if (pathname.startsWith("/users") && token?.role !== "ADMIN") {
+      return NextResponse.redirect(new URL("/forbidden", req.url));
+    }
+    
+    if (pathname.startsWith("/departments")) {
+      if (
+        token?.role !== "ADMIN" &&
+        token?.role !== "PROJECT_MANAGER"
+      ) {
+        return NextResponse.redirect(new URL("/forbidden", req.url));
+      }
     }
 
     return NextResponse.next();
@@ -18,14 +40,14 @@ export default withAuth(
       authorized: ({ token, req }) => {
         const { pathname } = req.nextUrl;
 
-        // Public paths always allowed
-        const publicPaths = ["/login", "/forgot-password", "/reset-password", "/unauthorized", "/forbidden"];
-        if (publicPaths.includes(pathname)) return true;
+        if (PUBLIC_ROUTES.includes(pathname)) {
+          return true;
+        }
 
-        // Everything else requires a valid JWT
         return !!token;
       },
     },
+
     pages: {
       signIn: "/login",
     },
@@ -34,12 +56,14 @@ export default withAuth(
 
 export const config = {
   matcher: [
-    /*
-     * Match all paths except:
-     *  - _next/static / _next/image (static assets)
-     *  - favicon.ico
-     *  - /api/auth/* (handled by NextAuth itself)
-     */
-    "/((?!_next/static|_next/image|favicon.ico|api/auth).*)",
+    "/dashboard/:path*",
+    "/users/:path*",
+    "/departments/:path*",
+    "/clients/:path*",
+    "/projects/:path*",
+    "/settings/:path*",
+
+    // Protect API except NextAuth
+    "/api/((?!auth).*)",
   ],
 };

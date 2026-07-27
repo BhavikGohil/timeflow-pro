@@ -1,6 +1,10 @@
 import { TaskStatus } from "@prisma/client";
 
-import type { ProjectBoardResponse } from "../types/project-board";
+import type {
+  BoardColumn,
+  BoardTask,
+  ProjectBoardResponse,
+} from "../types/project-board";
 
 export interface BoardSummary {
   totalTasks: number;
@@ -15,25 +19,27 @@ export interface BoardSummary {
 }
 
 export function getBoardSummary(board: ProjectBoardResponse): BoardSummary {
-  const tasks = board.columns.flatMap((column) => column.tasks);
+  const tasks: BoardTask[] = board.data.columns.flatMap(
+    (column: BoardColumn) => column.tasks,
+  );
 
   const totalTasks = tasks.length;
 
   const completedTasks = tasks.filter(
-    (task) => task.status === TaskStatus.COMPLETED,
+    (task: BoardTask) => task.status === TaskStatus.COMPLETED,
   ).length;
 
   const estimatedHours = tasks.reduce(
-    (sum, task) => sum + (task.estimatedHours ?? 0),
+    (sum: number, task: BoardTask) => sum + (task.estimatedHours ?? 0),
     0,
   );
 
   const actualHours = tasks.reduce(
-    (sum, task) => sum + (task.actualHours ?? 0),
+    (sum: number, task: BoardTask) => sum + (task.actualHours ?? 0),
     0,
   );
 
-  const overdueTasks = tasks.filter((task) => {
+  const overdueTasks = tasks.filter((task: BoardTask) => {
     if (!task.dueDate) {
       return false;
     }
@@ -50,7 +56,6 @@ export function getBoardSummary(board: ProjectBoardResponse): BoardSummary {
     estimatedHours,
     actualHours,
     overdueTasks,
-
     progress:
       totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100),
   };

@@ -1,30 +1,14 @@
-"use server";
+import { api } from "@/lib/api";
 
-import { prisma } from "@/lib/prisma";
+export interface ResumeTimerInput {
+  id: string;
+  userId: string;
+}
 
-export async function resumeTimer(id: string) {
-  const timer = await prisma.timeEntry.findUnique({
-    where: {
-      id,
-    },
+export async function resumeTimer({ id, userId }: ResumeTimerInput) {
+  const { data } = await api.patch(`/time/${id}/resume`, {
+    userId,
   });
 
-  if (!timer) {
-    throw new Error("Timer not found.");
-  }
-
-  if (timer.status !== "PAUSED") {
-    return timer;
-  }
-
-  return prisma.timeEntry.update({
-    where: {
-      id,
-    },
-    data: {
-      startTime: new Date(),
-      endTime: null,
-      status: "RUNNING",
-    },
-  });
+  return data.data;
 }

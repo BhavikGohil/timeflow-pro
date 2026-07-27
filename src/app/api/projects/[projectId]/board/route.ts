@@ -4,12 +4,12 @@ import { getProjectBoard } from "@/server/services/projects/board/get-project-bo
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ projectId: string }> },
 ) {
   try {
-    const { id } = await params;
+    const { projectId } = await params;
 
-    const board = await getProjectBoard(id);
+    const board = await getProjectBoard(projectId);
 
     return NextResponse.json({
       success: true,

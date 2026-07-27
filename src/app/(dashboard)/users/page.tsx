@@ -19,7 +19,7 @@ export default function UsersPage() {
           <p className="text-muted-foreground">Manage organization users.</p>
         </div>
         <PermissionGuard
-          role={user.role}
+          role={user.role!}
           allowedRoles={permissions.users.create}
         >
           <Button onClick={() => setCreateOpen(true)}>Create User</Button>

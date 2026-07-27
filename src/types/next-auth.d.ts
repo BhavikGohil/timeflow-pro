@@ -7,7 +7,7 @@ declare module "next-auth" {
     employeeCode: string;
     firstName: string;
     lastName: string;
-    avatarUrl?: string | null;
+    avatarUrl: string | null;
     role: UserRole;
   }
 
@@ -17,7 +17,7 @@ declare module "next-auth" {
       employeeCode: string;
       firstName: string;
       lastName: string;
-      avatarUrl?: string | null;
+      avatarUrl: string | null;
       role: UserRole;
     } & DefaultSession["user"];
   }
@@ -29,7 +29,7 @@ declare module "next-auth/jwt" {
     employeeCode: string;
     firstName: string;
     lastName: string;
-    avatarUrl?: string | null;
+    avatarUrl: string | null;
     role: UserRole;
   }
 }

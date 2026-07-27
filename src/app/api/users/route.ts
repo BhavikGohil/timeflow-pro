@@ -1,22 +1,18 @@
 import { NextRequest } from "next/server";
 import { UserRole, UserStatus } from "@prisma/client";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
-
 import { userSchema } from "@/features/users/schemas/user.schema";
-
 import { createUser } from "@/server/services/users/create-user";
 import { getUsers } from "@/server/services/users/get-users";
-
 import { permissions } from "@/lib/auth/permissions";
 import { authorize } from "@/lib/auth/authorize";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getCurrentUser();
+   const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.users.view);
+    authorize(currentUser.role, permissions.users.view);
 
     const { searchParams } = request.nextUrl;
 
@@ -73,9 +69,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: Request) {
   try {
-    const session = await getCurrentUser();
+   const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.users.create);
+    authorize(currentUser.role, permissions.users.create);
 
     const body = await request.json();
 
@@ -88,7 +84,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = await createUser(validation.data, session.id);
+    const user = await createUser(validation.data, currentUser.id);
 
     return apiSuccess(user, "User created successfully", 201);
   } catch (error) {

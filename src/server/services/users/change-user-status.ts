@@ -41,7 +41,7 @@ export async function changeUserStatus({
       },
     });
 
-    await tx.activity_logs.create({
+    await tx.activityLog.create({
       data: {
         userId,
         entityType: "User",

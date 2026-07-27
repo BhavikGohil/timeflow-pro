@@ -1,3 +1,5 @@
+import type { TaskPriority, TaskStatus } from "@prisma/client";
+
 export interface TaskComment {
   id: string;
 
@@ -51,9 +53,9 @@ export interface Task {
 
   description?: string | null;
 
-  status: string;
+  status: TaskStatus;
 
-  priority: string;
+  priority: TaskPriority;
 
   progress: number;
 
@@ -82,14 +84,10 @@ export interface Task {
   };
 
   comments: TaskComment[];
-
   attachments: TaskAttachment[];
-
   checklists: TaskChecklist[];
-
   activities: TaskActivity[];
 
   createdAt: string;
-
   updatedAt: string;
 }

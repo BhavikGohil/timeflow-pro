@@ -1,11 +1,11 @@
 import { UserRole } from "@prisma/client";
 
 export function hasAccess(
-  role: UserRole,
-  allowedRoles?: UserRole[],
+  role: UserRole | null,
+  allowedRoles: UserRole[],
 ) {
-  if (!allowedRoles) {
-    return true;
+  if (!role) {
+    return false;
   }
 
   return allowedRoles.includes(role);

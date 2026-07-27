@@ -1,10 +1,8 @@
 import { NextRequest } from "next/server";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
-
 import { getProjectDocuments } from "@/server/services/projects/documents/get-project-documents";
 import { uploadProjectDocument } from "@/server/services/projects/documents/upload-project-document";
+import { requireAdmin } from "@/lib/auth/require-admin";
 
 interface RouteContext {
   params: Promise<{
@@ -32,7 +30,13 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   try {
     const { projectId } = await params;
 
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);

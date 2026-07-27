@@ -9,13 +9,13 @@ import { getDepartments } from "@/server/services/departments/get-departments";
 
 import { permissions } from "@/lib/auth/permissions";
 import { authorize } from "@/lib/auth/authorize";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getCurrentUser();
+     const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.departments.view);
+    authorize(currentUser.role, permissions.departments.view);
 
     const { searchParams } = request.nextUrl;
 
@@ -28,16 +28,11 @@ export async function GET(request: NextRequest) {
     const deletedParam = searchParams.get("deleted");
 
     const deleted =
-      deletedParam === undefined
-        ? undefined
-        : deletedParam === "true";
+      deletedParam === undefined ? undefined : deletedParam === "true";
 
     const sortBy = searchParams.get("sortBy") ?? undefined;
 
-    const sortOrder =
-      searchParams.get("sortOrder") === "asc"
-        ? "asc"
-        : "desc";
+    const sortOrder = searchParams.get("sortOrder") === "asc" ? "asc" : "desc";
 
     const data = await getDepartments({
       page,
@@ -58,40 +53,29 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: Request) {
   try {
-    const session = await getCurrentUser();
+    const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.departments.create);
+    authorize(currentUser.role, permissions.departments.create);
 
     const body = await request.json();
 
-    const validation =
-      createDepartmentSchema.safeParse(body);
+    const validation = createDepartmentSchema.safeParse(body);
 
     if (!validation.success) {
       return apiError(
-        validation.error.issues[0]?.message ??
-          "Validation failed",
+        validation.error.issues[0]?.message ?? "Validation failed",
         400,
       );
     }
 
-    const department = await createDepartment(
-      validation.data,
-      session.id,
-    );
+    const department = await createDepartment(validation.data, currentUser.id);
 
-    return apiSuccess(
-      department,
-      "Department created successfully",
-      201,
-    );
+    return apiSuccess(department, "Department created successfully", 201);
   } catch (error) {
     console.error("CREATE DEPARTMENT ERROR:", error);
 
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Failed to create department",
+      error instanceof Error ? error.message : "Failed to create department",
       500,
     );
   }

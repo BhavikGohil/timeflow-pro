@@ -26,17 +26,14 @@ export interface User {
 
   role: UserRole;
   status: UserStatus;
+
+  createdAt: string;
+  updatedAt: string;
+
+  deletedAt?: string | null;
+
+  createdBy?: string | null;
+  updatedBy?: string | null;
+
+  forcePasswordChange?: boolean;
 }
-
-export type CreateUserPayload = {
-  employeeCode: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  designation?: string | null;
-  departmentId?: string | null;
-  role: UserRole;
-  status: UserStatus;
-};
-
-export type UpdateUserPayload = Partial<CreateUserPayload>;

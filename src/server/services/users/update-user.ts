@@ -35,6 +35,15 @@ export async function updateUser(
     }
   }
 
+  console.log("currentUserId:", currentUserId);
+
+  const currentUser = await prisma.user.findUnique({
+    where: {
+      id: currentUserId,
+    },
+  });
+
+  console.log("Current user exists:", currentUser);
   return prisma.$transaction(async (tx) => {
     const existingUser = await tx.user.findUnique({
       where: { id },
@@ -87,13 +96,10 @@ export async function updateUser(
         data: {
           userId: currentUserId,
           performedBy: currentUserId,
-          action: ActivityAction.STATUS_CHANGED,
-
+          action: ActivityAction.ROLE_CHANGED, // <-- intentionally ROLE_CHANGED
           entityType: "USER",
-
           entityId: updatedUser.id,
-
-          description: `Status changed from ${existingUser.status} to ${data.status}`,
+          description: "TEST",
         },
       });
     }

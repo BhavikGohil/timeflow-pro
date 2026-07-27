@@ -1,17 +1,22 @@
 import { NextRequest } from "next/server";
 import { UserStatus } from "@prisma/client";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
 import { changeUserStatus } from "@/server/services/users/change-user-status";
 import { changeUserStatusSchema } from "@/features/users/schemas/change-status.schema";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
 
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);
@@ -36,9 +41,7 @@ export async function PATCH(
     return apiSuccess(user, "User status updated successfully.");
   } catch (error) {
     return apiError(
-      error instanceof Error
-        ? error.message
-        : "Unable to update user status.",
+      error instanceof Error ? error.message : "Unable to update user status.",
       500,
     );
   }

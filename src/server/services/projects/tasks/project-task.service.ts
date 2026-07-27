@@ -53,14 +53,16 @@ export async function getProjectTasks(projectId: string, filters: TaskFilters) {
         assignedTo: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             email: true,
           },
         },
         createdBy: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
           },
         },
       },

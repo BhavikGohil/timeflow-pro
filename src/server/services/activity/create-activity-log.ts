@@ -5,7 +5,8 @@ interface CreateActivityLogParams {
   action: string;
   entityType: string;
   entityId?: string;
-  description: string;
+  description?: string;
+  performedBy: string;
 }
 
 export async function createActivityLog({
@@ -14,15 +15,23 @@ export async function createActivityLog({
   entityType,
   entityId,
   description,
-  
+  performedBy,
 }: CreateActivityLogParams) {
   return prisma.activityLog.create({
     data: {
-      userId,
       action,
       entityType,
       entityId,
       description,
+      performedBy,
+
+      ...(userId && {
+        user: {
+          connect: {
+            id: userId,
+          },
+        },
+      }),
     },
   });
 }

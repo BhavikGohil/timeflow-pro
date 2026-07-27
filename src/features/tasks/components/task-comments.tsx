@@ -1,14 +1,15 @@
 "use client";
 
-import type { TaskComment } from "../types/task.type";
+import { useTaskComments } from "../hooks/use-task-comments";
 import TaskCommentForm from "./task-comment-form";
 
 interface Props {
   taskId: string;
-  comments: TaskComment[];
 }
 
-export default function TaskComments({ taskId, comments }: Props) {
+export default function TaskComments({ taskId }: Props) {
+  const { data: comments = [] } = useTaskComments(taskId);
+
   return (
     <div className="space-y-6 rounded-lg border p-6">
       <div className="flex items-center justify-between">

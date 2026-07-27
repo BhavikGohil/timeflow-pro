@@ -1,18 +1,15 @@
 import { apiError, apiSuccess } from "@/lib/api-response";
-
 import { authorize } from "@/lib/auth/authorize";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { permissions } from "@/lib/auth/permissions";
-
 import { UserStatus } from "@prisma/client";
-
 import { bulkUpdateUserStatus } from "@/server/services/users/bulk-update-user-status";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 export async function POST(request: Request) {
   try {
-    const session = await getCurrentUser();
+    const currentUser = await requireCurrentUser();
 
-    authorize(session.role, permissions.users.update);
+    authorize(currentUser.role, permissions.users.update);
 
     const body = await request.json();
 

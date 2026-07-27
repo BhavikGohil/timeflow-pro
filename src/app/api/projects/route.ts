@@ -3,7 +3,7 @@ import { apiError, apiSuccess } from "@/lib/api-response";
 import { createProject } from "@/server/services/projects/create-project";
 import { createProjectSchema } from "@/features/projects/schemas/project.schema";
 import { getProjects } from "@/server/services/projects/get-projects";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
 
 export async function GET(request: NextRequest) {
   try {
@@ -40,7 +40,13 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const data = createProjectSchema.parse(body);
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);

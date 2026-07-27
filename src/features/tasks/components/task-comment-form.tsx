@@ -4,8 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-
-import { useCreateTaskComment } from "../hooks/use-create-task-comment";
+import { useCreateTaskComment } from "@/features/task-comments/hooks/use-create-task-comment";
 
 interface Props {
   taskId: string;

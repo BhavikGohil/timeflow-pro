@@ -15,7 +15,7 @@ export function TaskTimelineSummary({ summary }: Props) {
 
       <SummaryCard label="Overdue" value={summary.overdue} />
 
-      <SummaryCard label="Progress" value={`${summary.progress}%`} />
+      {/* <SummaryCard label="Progress" value={`${summary.progress}%`} /> */}
     </div>
   );
 }

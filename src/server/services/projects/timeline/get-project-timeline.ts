@@ -74,7 +74,7 @@ export async function getProjectTimeline(): Promise<ProjectTimelineResponse> {
 
       projectId: task.project.id,
 
-      projectName: task.project.name,
+      projectName: task.projectName,
 
       progress: task.progress,
 

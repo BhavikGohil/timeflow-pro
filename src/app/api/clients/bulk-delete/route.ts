@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { apiError, apiSuccess } from "@/lib/api-response";
 import { bulkDeleteClients } from "@/server/services/clients/bulk-delete-clients";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 const schema = z.object({
   ids: z.array(z.string()).min(1),
@@ -10,7 +10,7 @@ const schema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const currentUser = await getCurrentUser();
+    const currentUser = await requireCurrentUser();
 
     const body = await request.json();
 

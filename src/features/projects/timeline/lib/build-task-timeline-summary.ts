@@ -20,13 +20,9 @@ export function buildTaskTimelineSummary(
 
   return {
     total: tasks.length,
-
     completed,
-
     inProgress,
-
     overdue,
-
     progress: calculateTaskTimelineProgress(tasks),
   };
 }

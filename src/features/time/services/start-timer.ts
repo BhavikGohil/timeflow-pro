@@ -1,36 +1,15 @@
-"use server";
+import { api } from "@/lib/api";
 
-import { prisma } from "@/lib/prisma";
-
-interface StartTimerInput {
+export interface StartTimerInput {
   projectId: string;
   taskId?: string;
   userId: string;
   description?: string;
+  billable?: boolean;
 }
 
 export async function startTimer(input: StartTimerInput) {
-  // Prevent multiple running timers
-  const runningTimer = await prisma.timeEntry.findFirst({
-    where: {
-      userId: input.userId,
-      status: "RUNNING",
-    },
-  });
+  const { data } = await api.post("/time/start", input);
 
-  if (runningTimer) {
-    throw new Error("A timer is already running.");
-  }
-
-  return prisma.timeEntry.create({
-    data: {
-      projectId: input.projectId,
-      taskId: input.taskId,
-      userId: input.userId,
-      description: input.description,
-      startTime: new Date(),
-      status: "RUNNING",
-      source: "TIMER",
-    },
-  });
+  return data.data;
 }

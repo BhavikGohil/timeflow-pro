@@ -21,31 +21,27 @@ export async function updateTask({
       projectId,
 
       name: data.name,
-
       description: data.description,
-
       priority: data.priority,
-
       status: data.status,
-
       estimatedHours: data.estimatedHours,
-
       assignedToId: data.assignedToId,
-
-      updatedBy: data.updatedBy,
+      updatedById: data.updatedById,
     },
     include: {
       assignedTo: {
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
         },
       },
       createdBy: {
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
         },
       },
     },

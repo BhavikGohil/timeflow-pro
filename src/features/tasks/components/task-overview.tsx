@@ -9,13 +9,15 @@ import { useTask } from "@/features/tasks/hooks/use-task";
 import TaskCommentsCard from "@/features/task-comments/components/task-comments-card";
 import TaskAttachments from "./task-attachments";
 import { TaskActivitySection } from "@/features/task-activities/components/task-activity-section";
+import { TaskTimer } from "./task-timer";
 
 interface Props {
   projectId: string;
   taskId: string;
+  userId: string;
 }
 
-export default function TaskOverview({ projectId, taskId }: Props) {
+export default function TaskOverview({ projectId, taskId, userId }: Props) {
   const { data: task, isLoading } = useTask({
     projectId,
     taskId,
@@ -106,7 +108,15 @@ export default function TaskOverview({ projectId, taskId }: Props) {
           </div>
         </CardContent>
       </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Time Tracking</CardTitle>
+        </CardHeader>
 
+        <CardContent>
+          <TaskTimer projectId={projectId} taskId={taskId} userId={userId} />
+        </CardContent>
+      </Card>
       <TaskAttachments taskId={taskId} />
 
       <TaskCommentsCard taskId={taskId} />

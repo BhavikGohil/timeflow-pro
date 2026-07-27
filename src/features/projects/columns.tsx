@@ -5,14 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 
-
 import { ProjectRowActions } from "./components/project-row-actions";
+import { ProjectDetails } from "./types/project.type";
 
 interface ColumnsProps {
-  onView: (project: ProjectDetails) => void;
-
   onEdit: (project: ProjectDetails) => void;
-
   onDelete: (project: ProjectDetails) => void;
 }
 
@@ -36,7 +33,6 @@ function getStatusVariant(status: string) {
 }
 
 export const columns = ({
-  onView,
   onEdit,
   onDelete,
 }: ColumnsProps): ColumnDef<ProjectDetails>[] => [
@@ -213,7 +209,6 @@ export const columns = ({
     cell: ({ row }) => (
       <ProjectRowActions
         project={row.original}
-        onView={onView}
         onEdit={onEdit}
         onDelete={onDelete}
       />

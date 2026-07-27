@@ -1,7 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-
-import type { TaskPriority } from "../types/task.type";
-
+import type { TaskPriority } from "@prisma/client";
 interface Props {
   priority: TaskPriority;
 }

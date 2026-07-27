@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-
 import type {
   ColumnFiltersState,
   PaginationState,
@@ -9,16 +8,10 @@ import type {
   SortingState,
   VisibilityState,
 } from "@tanstack/react-table";
-
 import { DataTable } from "@/components/tables/data-table";
-
-
-
 import type { Project } from "../types/project.type";
-
 import { useProjects } from "../hooks/use-projects";
 import { useArchiveProject } from "../hooks/use-archive-project";
-
 import { columns } from "../columns";
 import { ProjectBulkActions } from "./project-bulk-actions";
 import EditProjectDialog from "./edit-project-dialog";
@@ -72,7 +65,7 @@ export function ProjectTable() {
   });
 
   const projectColumns = columns({
-    onView: (project) => setViewProject(project),
+    // onView: (project) => setViewProject(project),
 
     onEdit: (project) => setEditProject(project),
 

@@ -2,24 +2,31 @@ import { TaskPriority, TaskStatus } from "@prisma/client";
 
 export interface ProjectTask {
   id: string;
+
   projectId: string;
 
-  title: string;
+  name: string;
+
   description: string | null;
 
   status: TaskStatus;
+
   priority: TaskPriority;
 
   startDate: string | null;
+
   dueDate: string | null;
 
   estimatedHours: number | null;
+
   actualHours: number | null;
 
-  assigneeId: string | null;
-  assigneeName: string | null;
+  progress: number;
+
+  assignedToId: string | null;
 
   createdAt: string;
+
   updatedAt: string;
 }
 
@@ -38,7 +45,11 @@ export interface CreateProjectTaskInput {
 }
 
 export interface UpdateProjectTaskInput extends Partial<CreateProjectTaskInput> {
-  updatedBy?: string | null;
+  updatedById?: string | null;
+
+  actualHours?: number | null;
+
+  progress?: number;
 }
 
 export interface TaskFilters {

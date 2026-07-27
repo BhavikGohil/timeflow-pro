@@ -1,12 +1,9 @@
 import { NextRequest } from "next/server";
-
 import { apiError, apiSuccess } from "@/lib/api-response";
-
 import { getTaskComments } from "@/server/services/tasks/get-task-comments";
 import { createTaskComment } from "@/server/services/tasks/create-task-comment";
-
 import { taskCommentSchema } from "@/features/task-comments/schemas/task-comment-schema";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
 
 interface RouteContext {
   params: Promise<{
@@ -39,7 +36,13 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
 
     const data = taskCommentSchema.parse(body);
 
-    const currentUser = await getCurrentUser();
+    const auth = await requireAdmin();
+
+    if (auth.error) {
+      return auth.error;
+    }
+
+    const currentUser = auth.currentUser;
 
     if (!currentUser) {
       return apiError("Unauthorized", 401);

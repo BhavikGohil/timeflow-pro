@@ -34,7 +34,7 @@ export async function restoreProject({ id, userId }: RestoreProjectOptions) {
       },
     });
 
-    await tx.activity_logs.create({
+    await tx.activityLog.create({
       data: {
         entityType: "PROJECT",
         entityId: id,

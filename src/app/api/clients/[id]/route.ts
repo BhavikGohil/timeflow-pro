@@ -2,9 +2,9 @@ import { NextRequest } from "next/server";
 import { apiError, apiSuccess } from "@/lib/api-response";
 import { getClient } from "@/server/services/clients/get-client";
 import { updateClientSchema } from "@/features/clients/schemas/client-schema";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { updateClient } from "@/server/services/clients/update-client";
 import { deleteClient } from "@/server/services/clients/delete-client";
+import { requireCurrentUser } from "@/lib/auth/require-current-user";
 
 interface RouteContext {
   params: Promise<{
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
-    const currentUser = await getCurrentUser();
+    const currentUser = await requireCurrentUser();
 
     const { id } = await params;
 
@@ -48,7 +48,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
   try {
-    const currentUser = await getCurrentUser();
+   const currentUser = await requireCurrentUser();
 
     const { id } = await params;
 

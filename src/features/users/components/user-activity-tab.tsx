@@ -1,19 +1,25 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { ActivityLog, User } from "@prisma/client";
+// import type { ActivityLog, User } from "@prisma/client";
 
-type Activity = ActivityLog & {
-  user: User | null;
-};
+interface Activity {
+  id: string;
+  action: string;
+  entityType: string;
+  createdAt: string | Date;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  } | null;
+}
 
 interface Props {
   activities: Activity[];
 }
 
-export default function UserActivityTab({
-  activities,
-}: Props) {
+export default function UserActivityTab({ activities }: Props) {
   return (
     <Card>
       <CardHeader>
@@ -22,19 +28,12 @@ export default function UserActivityTab({
 
       <CardContent>
         {activities.length === 0 ? (
-          <p className="text-muted-foreground">
-            No activity found.
-          </p>
+          <p className="text-muted-foreground">No activity found.</p>
         ) : (
           <div className="space-y-4">
             {activities.map((activity) => (
-              <div
-                key={activity.id}
-                className="border-b pb-3 last:border-none"
-              >
-                <p className="font-medium">
-                  {activity.action}
-                </p>
+              <div key={activity.id} className="border-b pb-3 last:border-none">
+                <p className="font-medium">{activity.action}</p>
 
                 <p className="text-sm text-muted-foreground">
                   {activity.entityType}

@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/prisma";
+import { ActivityAction } from "@/features/activity/types/activity-action";
 
 interface ResetUserPasswordParams {
   userId: string;
@@ -14,61 +15,50 @@ export async function resetUserPassword({
   password,
   updatedBy,
 }: ResetUserPasswordParams) {
-  const user =
-    await prisma.user.findUnique({
-      where: {
-        id: userId,
-      },
-    });
+  const user = await prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+  });
 
   if (!user) {
-    throw new Error(
-      "User not found.",
-    );
+    throw new Error("User not found.");
   }
 
-  const passwordHash =
-    await bcrypt.hash(
-      password,
-      12,
-    );
+  const passwordHash = await bcrypt.hash(password, 12);
 
-  const updatedUser =
-    await prisma.user.update({
-      where: {
-        id: userId,
-      },
+  const updatedUser = await prisma.user.update({
+    where: {
+      id: userId,
+    },
 
-      data: {
-        passwordHash,
-
-        // add this field in schema later
-        // forcePasswordChange,
-        updatedBy,
-      },
-
-      select: {
-        id: true,
-        email: true,
-      },
-    });
-
-  await prisma.activity_logs.create({
     data: {
-      action:
-        "PASSWORD_RESET",
+      passwordHash,
 
-      entityType:
-        "User",
+      // add this field in schema later
+      // forcePasswordChange,
+      updatedBy,
+    },
 
-      entityId:
-        userId,
+    select: {
+      id: true,
+      email: true,
+    },
+  });
 
-      description:
-        "User password reset by admin.",
+  await prisma.activityLog.create({
+    data: {
+      userId: updatedBy,
 
-      performedBy:
-        updatedBy ?? "SYSTEM",
+      performedBy: updatedBy ?? "SYSTEM",
+
+      action: ActivityAction.PASSWORD_RESET,
+
+      entityType: "USER",
+
+      entityId: userId,
+
+      description: "User password reset by admin.",
     },
   });
 

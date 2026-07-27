@@ -19,13 +19,9 @@ interface UserOption {
 
 interface Props {
   projectId: string;
-
   task: Task | null;
-
   users: UserOption[];
-
   open: boolean;
-
   onOpenChange: (open: boolean) => void;
 }
 
@@ -52,7 +48,7 @@ export default function EditTaskDialog({
           defaultValues={{
             name: task.name,
             description: task.description ?? "",
-            assignedToId: task.assignedToId ?? "",
+            assignedToId: task.assignedTo?.id ?? "",
             status: task.status,
             priority: task.priority,
             estimatedHours: task.estimatedHours ?? undefined,

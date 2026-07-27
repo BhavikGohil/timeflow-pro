@@ -38,4 +38,9 @@ export interface TaskTimelineSummary {
   inProgress: number;
 
   overdue: number;
+
+  /**
+   * Overall completion percentage (0–100)
+   */
+  progress: number;
 }

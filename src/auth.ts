@@ -8,6 +8,8 @@ import { loginSchema } from "@/features/auth/schemas/login.schema";
 import { recordLogin } from "@/server/services/auth/record-login";
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET,
+
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -77,6 +79,11 @@ export const authOptions: NextAuthOptions = {
 
   session: {
     strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+  },
+
+  jwt: {
+    maxAge: 30 * 24 * 60 * 60, // 30 days
   },
 
   pages: {
@@ -99,12 +106,14 @@ export const authOptions: NextAuthOptions = {
     },
 
     async session({ session, token }) {
-      session.user.id = token.id;
-      session.user.employeeCode = token.employeeCode;
-      session.user.role = token.role;
-      session.user.firstName = token.firstName;
-      session.user.lastName = token.lastName;
-      session.user.avatarUrl = token.avatarUrl;
+      if (session.user) {
+        session.user.id = token.id as string;
+        session.user.employeeCode = token.employeeCode as string;
+        session.user.role = token.role;
+        session.user.firstName = token.firstName as string;
+        session.user.lastName = token.lastName as string;
+        session.user.avatarUrl = token.avatarUrl as string | null;
+      }
 
       return session;
     },
@@ -112,13 +121,19 @@ export const authOptions: NextAuthOptions = {
 
   events: {
     async signIn({ user }) {
-      await recordLogin({
-        userId: user.id,
-        ipAddress: null,
-        browser: null,
-        device: null,
-        country: null,
-      });
+      try {
+        await recordLogin({
+          userId: user.id,
+          ipAddress: null,
+          browser: null,
+          device: null,
+          country: null,
+        });
+      } catch (error) {
+        console.error("Failed to record login:", error);
+      }
     },
   },
+
+  debug: process.env.NODE_ENV === "development",
 };

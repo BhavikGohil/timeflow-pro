@@ -1,8 +1,7 @@
 "use client";
 
+import { getTaskComments } from "@/features/task-comments/services/get-task-comments";
 import { useQuery } from "@tanstack/react-query";
-
-import { getTaskComments } from "../services/get-task-comments";
 
 export function useTaskComments(taskId: string) {
   return useQuery({

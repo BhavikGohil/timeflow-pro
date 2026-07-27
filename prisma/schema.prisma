@@ -41,7 +41,7 @@ model User {
   createdBy                String?
   updatedBy                String?
   forcePasswordChange      Boolean            @default(false)
-  activityLogs             activity_logs[]
+  activityLogs             ActivityLog[]
   projectMemberships       ProjectMember[]
   uploadedAttachments      TaskAttachment[]
   taskComments             TaskComment[]
@@ -53,7 +53,9 @@ model User {
   projectActivities        ProjectActivity[]  @relation("UserProjectActivities")
   uploadedProjectDocuments ProjectDocument[]
   updatedTasks             Task[]             @relation("UpdatedTasks")
-  timeEntries              TimeEntry[]
+  timeEntries              TimeEntry[]        @relation("UserTimeEntries")
+
+  approvedTimeEntries TimeEntry[] @relation("ApprovedTimeEntries")
 
   @@index([email])
   @@index([departmentId])
@@ -320,7 +322,7 @@ model TaskChecklist {
   @@map("task_checklists")
 }
 
-model activity_logs {
+model ActivityLog {
   id          String   @id @default(cuid())
   entityType  String
   entityId    String?
@@ -355,43 +357,72 @@ model UserLoginHistory {
 model TimeEntry {
   id String @id @default(cuid())
 
+  // Relations
   projectId String
   taskId    String?
   userId    String
 
+  // Details
   description String?
 
-  startTime DateTime
-  endTime   DateTime?
+  // Timer
+  startTime     DateTime
+  lastResumedAt DateTime?
+  endTime       DateTime?
 
   durationSeconds Int @default(0)
 
+  // Status
   status TimeEntryStatus @default(RUNNING)
 
-  source TimeEntrySource @default(TIMER)
+  // Approval
+  approvalStatus TimeApprovalStatus @default(PENDING)
 
-  billable Boolean @default(true)
+  approvedAt   DateTime?
+  approvedById String?
 
+  rejectedAt      DateTime?
+  rejectionReason String?
+
+  // Billing
+  billable   Boolean  @default(true)
   hourlyRate Decimal? @db.Decimal(10, 2)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  // Source
+  source TimeEntrySource @default(TIMER)
 
-  project         Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  task            Task?            @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  timeEntryBreaks TimeEntryBreak[]
+  // Lock
+  locked Boolean @default(false)
+
+  // Audit
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  task Task? @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  user User @relation("UserTimeEntries", fields: [userId], references: [id], onDelete: Cascade)
+
+  approvedBy User?            @relation("ApprovedTimeEntries", fields: [approvedById], references: [id], onDelete: SetNull)
+  breaks     TimeEntryBreak[]
 
   @@index([projectId])
   @@index([taskId])
   @@index([userId])
   @@index([status])
+  @@index([approvalStatus])
+  @@index([approvedById])
   @@index([startTime])
+  @@index([createdAt])
   @@map("time_entries")
 }
 
 model TimeEntryBreak {
-  id          String @id @default(cuid())
+  id String @id @default(cuid())
+
   timeEntryId String
 
   startedAt DateTime
@@ -501,6 +532,12 @@ enum TimeEntryStatus {
   RUNNING
   PAUSED
   COMPLETED
+}
+
+enum TimeApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 enum TimeEntrySource {

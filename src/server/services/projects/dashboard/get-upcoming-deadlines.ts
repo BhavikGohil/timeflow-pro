@@ -58,7 +58,7 @@ export async function getUpcomingDeadlines(): Promise<UpcomingDeadlinesResponse>
 
       projectId: task.project.id,
 
-      projectName: task.project.name,
+      projectName: task.projectName,
 
       assigneeId: task.assignedTo?.id ?? null,
 
