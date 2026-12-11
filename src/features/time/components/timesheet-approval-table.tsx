@@ -16,7 +16,7 @@ import { getTimesheetColumns } from "./timesheet-columns";
 import { PendingTimesheet } from "../types/pending-timesheet.type";
 
 interface Props {
-  entries: PendingTimesheet[]
+  entries: PendingTimesheet[];
 }
 
 export default function TimesheetApprovalTable({ entries }: Props) {

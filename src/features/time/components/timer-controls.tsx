@@ -1,46 +1,34 @@
 "use client";
 
+import { Pause, Play, Square } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
-import { useStartTimer } from "../hooks/use-start-timer";
-import { useStopTimer } from "../hooks/use-stop-timer";
+import { useActiveTimer } from "../hooks/use-active-timer";
 
-interface Props {
-  taskId: string;
-  activeTimerId?: string | null;
-}
+export function TimerControls() {
+  const { data: timer } = useActiveTimer();
 
-export function TimerControls({ taskId, activeTimerId }: Props) {
-  const startMutation = useStartTimer();
-
-  const stopMutation = useStopTimer();
-
-  if (activeTimerId) {
+  if (!timer) {
     return (
-      <Button
-        variant="destructive"
-        onClick={() =>
-          stopMutation.mutate({
-            id: activeTimerId,
-          })
-        }
-        disabled={stopMutation.isPending}
-      >
-        Stop Timer
+      <Button className="w-full">
+        <Play className="mr-2 h-4 w-4" />
+        Start Timer
       </Button>
     );
   }
 
   return (
-    <Button
-      onClick={() =>
-        startMutation.mutate({
-          taskId,
-        })
-      }
-      disabled={startMutation.isPending}
-    >
-      Start Timer
-    </Button>
+    <div className="flex gap-3">
+      <Button variant="secondary" className="flex-1">
+        <Pause className="mr-2 h-4 w-4" />
+        Pause
+      </Button>
+
+      <Button variant="destructive" className="flex-1">
+        <Square className="mr-2 h-4 w-4" />
+        Stop
+      </Button>
+    </div>
   );
 }

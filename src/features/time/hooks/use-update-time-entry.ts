@@ -10,17 +10,17 @@ export function useUpdateTimeEntry() {
   return useMutation({
     mutationFn: updateTimeEntry,
 
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ["time-entry", variables.id],
-      });
-
+    onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["time-entries"],
       });
 
       queryClient.invalidateQueries({
         queryKey: ["time-summary"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["active-timer"],
       });
     },
   });

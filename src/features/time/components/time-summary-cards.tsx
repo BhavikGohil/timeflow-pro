@@ -3,7 +3,7 @@
 import { TodayTimeCard } from "./today-time-card";
 import { WeeklyTimeCard } from "./weekly-time-card";
 import { BillableSummary } from "./billable-summary";
-import { ActiveTimerCard } from "./active-timer-card";
+// import { ActiveTimerCard } from "./active-timer-card";
 
 interface Props {
   userId: string;
@@ -18,7 +18,7 @@ export function TimeSummaryCards({ userId }: Props) {
 
       <BillableSummary userId={userId} />
 
-      <ActiveTimerCard />
+      {/* <ActiveTimerCard /> */}
     </div>
   );
 }

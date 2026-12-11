@@ -7,10 +7,7 @@ import {
   FolderKanban,
   CheckSquare,
   Clock,
-  FileBarChart,
-  Receipt,
-  Settings,
-} from "lucide-react";
+  } from "lucide-react";
 
 import { NavigationGroup } from "@/types/navigation";
 
@@ -116,21 +113,21 @@ export const navigation: NavigationGroup[] = [
           UserRole.EMPLOYEE,
         ],
       },
+      // To do
+      // {
+      //   title: "Tasks",
 
-      {
-        title: "Tasks",
+      //   href: "/tasks",
 
-        href: "/tasks",
+      //   icon: CheckSquare,
 
-        icon: CheckSquare,
-
-        allowedRoles: [
-          UserRole.ADMIN,
-          UserRole.PROJECT_MANAGER,
-          UserRole.TEAM_LEAD,
-          UserRole.EMPLOYEE,
-        ],
-      },
+      //   allowedRoles: [
+      //     UserRole.ADMIN,
+      //     UserRole.PROJECT_MANAGER,
+      //     UserRole.TEAM_LEAD,
+      //     UserRole.EMPLOYEE,
+      //   ],
+      // },
     ],
   },
 
@@ -149,12 +146,9 @@ export const navigation: NavigationGroup[] = [
       },
 
       {
-        title: "Timesheets",
-
-        href: "/timesheets",
-
+        title: "Time Entries",
+        href: "/time/entries",
         icon: Clock,
-
         allowedRoles: Object.values(UserRole),
       },
 
@@ -171,41 +165,41 @@ export const navigation: NavigationGroup[] = [
           UserRole.TEAM_LEAD,
         ],
       },
+      // To do
+      // {
+      //   title: "Reports",
 
-      {
-        title: "Reports",
+      //   href: "/reports",
 
-        href: "/reports",
+      //   icon: FileBarChart,
 
-        icon: FileBarChart,
+      //   allowedRoles: [
+      //     UserRole.ADMIN,
+      //     UserRole.FINANCE_MANAGER,
+      //     UserRole.PROJECT_MANAGER,
+      //     UserRole.TEAM_LEAD,
+      //   ],
+      // },
 
-        allowedRoles: [
-          UserRole.ADMIN,
-          UserRole.FINANCE_MANAGER,
-          UserRole.PROJECT_MANAGER,
-          UserRole.TEAM_LEAD,
-        ],
-      },
+      // {
+      //   title: "Billing",
 
-      {
-        title: "Billing",
+      //   href: "/billing",
 
-        href: "/billing",
+      //   icon: Receipt,
 
-        icon: Receipt,
-
-        allowedRoles: [UserRole.ADMIN, UserRole.FINANCE_MANAGER],
-      },
+      //   allowedRoles: [UserRole.ADMIN, UserRole.FINANCE_MANAGER],
+      // },
     ],
   },
+ // To do
+  // {
+  //   title: "Settings",
 
-  {
-    title: "Settings",
+  //   href: "/settings",
 
-    href: "/settings",
+  //   icon: Settings,
 
-    icon: Settings,
-
-    allowedRoles: [UserRole.ADMIN],
-  },
+  //   allowedRoles: [UserRole.ADMIN],
+  // },
 ];

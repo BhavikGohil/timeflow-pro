@@ -1,4 +1,4 @@
-import { TimeEntryStatus } from "@prisma/client";
+import { TimeApprovalStatus, TimeEntryStatus } from "@prisma/client";
 
 export interface TimeEntry {
   id: string;
@@ -9,6 +9,9 @@ export interface TimeEntry {
   durationSeconds: number;
 
   status: TimeEntryStatus;
+  approvalStatus?: TimeApprovalStatus;
+
+  description?: string | null;
 
   billable: boolean;
 
@@ -17,4 +20,6 @@ export interface TimeEntry {
 
   taskId: string | null;
   taskName: string | null;
+
+  hourlyRate?: number | null;
 }

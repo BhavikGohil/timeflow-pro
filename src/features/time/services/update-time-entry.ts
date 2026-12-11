@@ -9,7 +9,7 @@ interface Props {
 }
 
 export async function updateTimeEntry({ id, ...payload }: Props) {
-  const { data } = await api.patch(`/time/${id}`, payload);
+  const { data } = await api.patch(`/time/entries/${id}`, payload);
 
   return data.data;
 }

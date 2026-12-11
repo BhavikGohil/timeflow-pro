@@ -7,13 +7,13 @@ interface DeleteTimeEntryInput {
   deletedBy: string;
 }
 
-export async function deleteTimeEntry({
-  id,
-  deletedBy,
-}: DeleteTimeEntryInput) {
+export async function deleteTimeEntry({ id, deletedBy }: DeleteTimeEntryInput) {
   // Find the time entry with related user/project/task
-  const entry = await prisma.timeEntry.findUnique({
-    where: { id },
+  const entry = await prisma.timeEntry.findFirst({
+    where: {
+      id,
+      deletedAt: null,
+    },
     include: {
       user: true,
       project: true,
@@ -25,6 +25,13 @@ export async function deleteTimeEntry({
     throw new Error("Time entry not found.");
   }
 
+  if (entry.locked) {
+    throw new Error("Locked time entries cannot be deleted.");
+  }
+
+  if (entry.approvalStatus === "APPROVED") {
+    throw new Error("Approved time entries cannot be deleted.");
+  }
   // Permission check
   // Allow only:
   // 1. Owner of the time entry
@@ -47,9 +54,9 @@ export async function deleteTimeEntry({
       entityType: "TIME_ENTRY",
       entityId: id,
       action: "DELETE",
-      description: `Deleted time entry for project "${entry.project.name}"${
-        entry.task ? ` / task "${entry.task.name}"` : ""
-      }.`,
+      description: `Deleted ${entry.project.name}${
+        entry.task ? ` / ${entry.task.name}` : ""
+      } time entry.`,
       performedBy: deletedBy,
       userId: deletedBy,
     },

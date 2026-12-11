@@ -2,7 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-import { ActiveTimer } from "./active-timer";
+import { ActiveTimer } from "../components/active-timer";
+import { TimerControls } from "./timer-controls";
 
 export function ActiveTimerCard() {
   return (
@@ -11,8 +12,10 @@ export function ActiveTimerCard() {
         <CardTitle>Active Timer</CardTitle>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="space-y-6">
         <ActiveTimer />
+
+        <TimerControls />
       </CardContent>
     </Card>
   );
