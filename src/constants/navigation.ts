@@ -7,7 +7,7 @@ import {
   FolderKanban,
   CheckSquare,
   Clock,
-  } from "lucide-react";
+} from "lucide-react";
 
 import { NavigationGroup } from "@/types/navigation";
 
@@ -192,7 +192,7 @@ export const navigation: NavigationGroup[] = [
       // },
     ],
   },
- // To do
+  // To do
   // {
   //   title: "Settings",
 
