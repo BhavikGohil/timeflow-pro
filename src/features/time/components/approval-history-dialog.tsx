@@ -41,7 +41,7 @@ export function ApprovalHistoryDialog({ id, open, onOpenChange }: Props) {
         {history.data && (
           <ApprovalHistoryCard
             approvedAt={history.data.approvedAt}
-            approvedBy={history.data.approvedBy?.name}
+            approvedBy={history.data.approvedBy ? `${history.data.approvedBy.firstName} ${history.data.approvedBy.lastName}` : null}
             rejectedAt={history.data.rejectedAt}
             rejectionReason={history.data.rejectionReason}
           />

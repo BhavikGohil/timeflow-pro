@@ -34,7 +34,7 @@ export async function getProjectActivities() {
       description: activity.description,
 
       projectId: activity.project.id,
-      projectName: activity.projectName,
+      projectName: activity.project.name,
 
       userId: activity.user?.id ?? "",
 

@@ -1,14 +1,14 @@
+
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
 
 import { formatDuration } from "../lib/duration";
-import { TimeEntry } from "../types/time-entry";
+import type { MonthlyTimesheet } from "../types/monthly-timesheet";
 
-
-export const monthlyTimesheetColumns: ColumnDef<TimeEntry>[] = [
+export const monthlyTimesheetColumns: ColumnDef<MonthlyTimesheet>[] = [
   {
     accessorKey: "date",
     header: "Date",

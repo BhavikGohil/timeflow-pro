@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -22,22 +23,17 @@ interface Props {
 
 export function MonthlyTimesheetTable({ data }: Props) {
   const [sorting, setSorting] = useState<SortingState>([]);
-
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-
   const [globalFilter, setGlobalFilter] = useState("");
-
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
-
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   return (
-    <DataTable
+    <DataTable<MonthlyTimesheet>
       columns={monthlyTimesheetColumns}
       data={data}
       loading={false}

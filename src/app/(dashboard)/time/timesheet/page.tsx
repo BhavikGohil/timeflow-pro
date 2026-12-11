@@ -1,6 +1,6 @@
 import { TimesheetPageHeader } from "@/features/time/components/timesheet-page-header";
 import { TimesheetSummary } from "@/features/time/components/timesheet-summary";
-import { TimeEntryFilterBar } from "@/features/time/components/time-entry-filter-bar";
+// import { TimeEntryFilterBar } from "@/features/time/components/time-entry-filter-bar";
 import { TimesheetTable } from "@/features/time/components/timesheet-table";
 
 export default function TimesheetPage() {
@@ -10,7 +10,7 @@ export default function TimesheetPage() {
 
       <TimesheetSummary />
 
-      <TimeEntryFilterBar />
+      {/* <TimeEntryFilterBar /> */}
 
       <TimesheetTable />
     </div>

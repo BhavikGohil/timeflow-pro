@@ -72,7 +72,7 @@ export async function getRecentActivities(): Promise<RecentActivityResponse> {
 
       projectId: activity.project.id,
 
-      projectName: activity.projectName,
+      projectName: activity.project.name,
 
       userId: activity.user.id,
 
@@ -94,7 +94,7 @@ export async function getRecentActivities(): Promise<RecentActivityResponse> {
 
       projectId: activity.task.project.id,
 
-      projectName: activity.task.projectName,
+      projectName: activity.task.project.name,
 
       userId: activity.user.id,
 

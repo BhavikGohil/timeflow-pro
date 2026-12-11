@@ -30,7 +30,7 @@ export async function getTaskTimeline(): Promise<TaskTimelineItem[]> {
   return tasks.map((task) => ({
     id: task.id,
     projectId: task.projectId,
-    projectName: task.projectName,
+    projectName: task.project.name,
     name: task.name,
     description: task.description,
     status: task.status,

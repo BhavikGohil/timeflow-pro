@@ -1,3 +1,4 @@
+
 import { prisma } from "@/lib/prisma";
 
 export interface TimesheetApprovalHistory {
@@ -10,7 +11,8 @@ export interface TimesheetApprovalHistory {
 
   approvedBy: {
     id: string;
-    name: string;
+    firstName: string;
+    lastName: string;
     avatarUrl: string | null;
   } | null;
 }
@@ -23,24 +25,18 @@ export async function getTimesheetApprovalHistory(
       id: timeEntryId,
       deletedAt: null,
     },
-
     select: {
       id: true,
-
       approvalStatus: true,
-
       approvedAt: true,
-
       rejectedAt: true,
-
       rejectionReason: true,
-
       locked: true,
-
       approvedBy: {
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           avatarUrl: true,
         },
       },

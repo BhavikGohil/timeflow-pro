@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -8,17 +9,20 @@ import { Button } from "@/components/ui/button";
 import { DeleteTimeEntryDialog } from "./delete-time-entry-dialog";
 import { EditTimeEntryDialog } from "./edit-time-entry-dialog";
 
+import type { TimeEntry } from "../types/time-entry";
+
 interface Props {
+  entry: TimeEntry;
   locked: boolean;
-
-  editForm: React.ReactNode;
-
   onDelete: () => Promise<void>;
 }
 
-export function TimeEntryRowActions({ locked, editForm, onDelete }: Props) {
+export function TimeEntryRowActions({
+  entry,
+  locked,
+  onDelete,
+}: Props) {
   const [editOpen, setEditOpen] = useState(false);
-
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   return (
@@ -43,9 +47,11 @@ export function TimeEntryRowActions({ locked, editForm, onDelete }: Props) {
         </Button>
       </div>
 
-      <EditTimeEntryDialog open={editOpen} onOpenChange={setEditOpen}>
-        {editForm}
-      </EditTimeEntryDialog>
+      <EditTimeEntryDialog
+        open={editOpen}
+        entry={entry}
+        onOpenChange={setEditOpen}
+      />
 
       <DeleteTimeEntryDialog
         open={deleteOpen}

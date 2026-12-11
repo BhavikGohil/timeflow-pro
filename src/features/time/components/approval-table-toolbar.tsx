@@ -1,14 +1,14 @@
 "use client";
 
 import { ApprovalSearch } from "./approval-search";
-import { ApprovalFilter, ApprovalStatusFilter } from "./approval-status-filter";
+import {  ApprovalStatusFilter } from "./approval-status-filter";
 
 interface Props {
   search: string;
   onSearchChange: (value: string) => void;
 
-  status: ApprovalFilter;
-  onStatusChange: (value: ApprovalFilter) => void;
+  status: string;
+  onStatusChange: (value: string) => void;
 
   children?: React.ReactNode;
 }

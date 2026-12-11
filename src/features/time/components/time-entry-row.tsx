@@ -18,7 +18,7 @@ export function TimeEntryRow({ entry }: Props) {
     <tr>
       <td>{entry.project?.name}</td>
 
-      <td>{entry.taskName}</td>
+      <td>{entry.task?.name}</td>
 
       <td>{formatDuration(entry.durationSeconds)}</td>
 
